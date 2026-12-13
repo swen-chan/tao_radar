@@ -10,6 +10,25 @@ export type LiquidityTier = 'Deep' | 'Medium' | 'Shallow';
 
 export type IpRoutingMode = 'Offchain_Routing' | 'Onchain_Axon';
 
+export type SubnetCategory =
+  | 'Inference & LLM'
+  | 'Training & RL'
+  | 'Compute & Infra'
+  | 'Agents & Coding'
+  | 'DeFi & Trading'
+  | 'Data & Search'
+  | 'Media & Vision'
+  | 'Security & Privacy'
+  | 'Science & Robotics'
+  | 'Unclassified';
+
+export type FlagFilterKey =
+  | 'Sybil_Farm'
+  | 'IP_Cluster'
+  | 'Owner_Dominated_Challenge_Needed'
+  | 'Hardware_Oligopoly'
+  | 'NO_RISK_FLAGS';
+
 export type PerspectiveMode = 'staker' | 'miner';
 
 export type SortKey =
@@ -20,6 +39,18 @@ export type SortKey =
   | 'miner_entry_score';
 
 export type SortDirection = 'asc' | 'desc';
+
+export interface MultiFilterState {
+  risks: RiskLevel[];
+  categories: SubnetCategory[];
+  liquidityTiers: LiquidityTier[];
+  accessGrades: MinerEntryGrade[];
+  routingModes: IpRoutingMode[];
+  flags: FlagFilterKey[];
+  minTaoIn: string;
+  maxTop3Pct: string;
+  minActiveMiners: string;
+}
 
 export interface DistributionBucket {
   count: number;
@@ -45,6 +76,11 @@ export interface SubnetRecord {
   netuid: number;
   name: string;
   symbol?: string;
+  category?: SubnetCategory;
+  website_url?: string | null;
+  github_repo?: string | null;
+  taostats_url?: string | null;
+  description?: string | null;
   owner_coldkey: string;
   block: number;
   total_uids: number;
@@ -92,6 +128,7 @@ export interface ScanMeta {
   miner_entry_distribution: Record<MinerEntryGrade, DistributionBucket>;
   architecture_distribution: Record<IpRoutingMode, DistributionBucket>;
   liquidity_distribution?: Record<LiquidityTier, DistributionBucket>;
+  category_distribution?: Record<string, DistributionBucket>;
   tag_counts?: Record<string, number>;
 }
 

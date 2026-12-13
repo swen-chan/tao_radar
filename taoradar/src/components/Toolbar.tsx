@@ -1,4 +1,4 @@
-import { Search, X } from 'lucide-react';
+import { Search, SlidersHorizontal, X } from 'lucide-react';
 import type { PerspectiveMode, SubnetRecord } from '../types/subnet';
 import { RISK_STYLES } from '../lib/format';
 
@@ -20,6 +20,9 @@ interface ToolbarProps {
   onSearchChange: (val: string) => void;
   perspective: PerspectiveMode;
   onPerspectiveChange: (mode: PerspectiveMode) => void;
+  filtersExpanded: boolean;
+  onToggleFilters: () => void;
+  activeFilterCount: number;
   subnetsById: Map<number, SubnetRecord>;
   activeNetuid: number | null;
   onQuickOpen: (subnet: SubnetRecord) => void;
@@ -30,23 +33,26 @@ export function Toolbar({
   onSearchChange,
   perspective,
   onPerspectiveChange,
+  filtersExpanded,
+  onToggleFilters,
+  activeFilterCount,
   subnetsById,
   activeNetuid,
   onQuickOpen,
 }: ToolbarProps) {
   return (
-    <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-      {/* Left: Search + Perspective Pill */}
-      <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+    <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+      {/* Left: Search + Perspective Pill + Multi-Filter Toggle */}
+      <div className="flex flex-wrap items-center gap-2.5">
         {/* Search input */}
-        <div className="relative w-full sm:w-[250px]">
+        <div className="relative w-full sm:w-[240px]">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6E7681]" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Filter NetUID or name..."
-            aria-label="Search subnets by NetUID or name"
+            placeholder="Filter NetUID, name, sector..."
+            aria-label="Search subnets by NetUID, name, or sector"
             className="h-9 w-full rounded-lg border border-white/[0.08] bg-[#11141B] pl-8.5 pr-8 text-[13px] text-[#E6EDF3] placeholder-[#6E7681] transition-colors focus:border-white/[0.2] focus:bg-[#141821] focus:outline-none"
           />
           {searchQuery && (
@@ -94,6 +100,26 @@ export function Toolbar({
             Miner Access
           </button>
         </div>
+
+        {/* Multi-Dimensional Filter Toggle Button */}
+        <button
+          type="button"
+          onClick={onToggleFilters}
+          aria-expanded={filtersExpanded}
+          className={`inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border px-3 text-[12px] font-medium transition-all duration-150 ${
+            filtersExpanded || activeFilterCount > 0
+              ? 'border-white/[0.2] bg-[#161B24] text-[#F0F6FC]'
+              : 'border-white/[0.08] bg-[#11141B] text-[#8B949E] hover:border-white/[0.16] hover:bg-[#161B24] hover:text-[#E6EDF3]'
+          }`}
+        >
+          <SlidersHorizontal className="h-3.5 w-3.5" />
+          <span>Filters</span>
+          {activeFilterCount > 0 && (
+            <span className="rounded bg-white/[0.1] px-1.5 py-0.2 font-mono text-[10px] text-[#F0F6FC] tabular-nums">
+              {activeFilterCount}
+            </span>
+          )}
+        </button>
       </div>
 
       {/* Right: 5 understated quick benchmark jump chips */}

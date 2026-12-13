@@ -1,8 +1,9 @@
 import { useEffect } from 'react';
-import { Copy, ShieldAlert, X } from 'lucide-react';
-import type { SubnetRecord } from '../types/subnet';
+import { Copy, ExternalLink, ShieldAlert, X } from 'lucide-react';
+import type { SubnetCategory, SubnetRecord } from '../types/subnet';
 import {
   ACCESS_STYLES,
+  CATEGORY_ACCENT,
   RISK_STYLES,
   formatNumber,
   formatPct,
@@ -41,9 +42,14 @@ export function EvidenceDrawer({
     ? (ACCESS_STYLES[subnet.miner_entry_grade] ?? ACCESS_STYLES.Closed)
     : ACCESS_STYLES.Closed;
 
+  const category: SubnetCategory = subnet?.category ?? 'Unclassified';
+  const catColor = CATEGORY_ACCENT[category] ?? '#6E7681';
   const topColdkeys = subnet?.top_evidence?.top_coldkeys ?? [];
   const clusteredIps = subnet?.top_evidence?.clustered_ips ?? [];
   const tags = subnet?.tags ?? [];
+  const taostatsUrl =
+    subnet?.taostats_url ||
+    (subnet ? `https://taostats.io/subnets/${subnet.netuid}` : '');
 
   return (
     <div
@@ -105,6 +111,51 @@ export function EvidenceDrawer({
                   </span>
                 </div>
 
+                {/* Category + External Links */}
+                <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded border border-white/[0.08] bg-white/[0.02] px-2 py-0.5 text-[11px] text-[#C9D1D9]">
+                    <span
+                      className="h-1.5 w-1.5 rounded-full"
+                      style={{ backgroundColor: catColor }}
+                    />
+                    <span>{category}</span>
+                  </span>
+
+                  {subnet.website_url && (
+                    <a
+                      href={subnet.website_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 rounded border border-white/[0.08] bg-[#161B24] px-2 py-0.5 font-mono text-[11px] text-[#C9D1D9] transition-colors hover:border-white/[0.18] hover:text-white"
+                    >
+                      <span>Website</span>
+                      <ExternalLink className="h-3 w-3 text-[#8B949E]" />
+                    </a>
+                  )}
+
+                  {subnet.github_repo && (
+                    <a
+                      href={subnet.github_repo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 rounded border border-white/[0.08] bg-[#161B24] px-2 py-0.5 font-mono text-[11px] text-[#C9D1D9] transition-colors hover:border-white/[0.18] hover:text-white"
+                    >
+                      <span>GitHub</span>
+                      <ExternalLink className="h-3 w-3 text-[#8B949E]" />
+                    </a>
+                  )}
+
+                  <a
+                    href={taostatsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 rounded border border-white/[0.08] bg-[#161B24] px-2 py-0.5 font-mono text-[11px] text-[#8B949E] transition-colors hover:border-white/[0.18] hover:text-[#E6EDF3]"
+                  >
+                    <span>Taostats</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
+
                 {/* Objective block + owner coldkey */}
                 <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-[#8B949E] tabular-nums">
                   <span>Block #{subnet.block}</span>
@@ -135,6 +186,18 @@ export function EvidenceDrawer({
 
             {/* Scrollable Body */}
             <div className="flex-1 space-y-6 overflow-y-auto px-5 py-5">
+              {/* Verbatim On-Chain Identity Description (only if published on-chain) */}
+              {subnet.description && (
+                <section className="rounded-lg border border-white/[0.08] bg-[#0D1016] px-3.5 py-2.5">
+                  <div className="mb-1 font-mono text-[10px] uppercase tracking-[0.05em] text-[#6E7681]">
+                    SubnetIdentitiesV3 · On-Chain Description
+                  </div>
+                  <p className="text-[12px] leading-relaxed text-[#C9D1D9]">
+                    {subnet.description}
+                  </p>
+                </section>
+              )}
+
               {/* 1. Core Metrics Grid */}
               <section>
                 <div className="mb-2.5 flex items-center justify-between">
@@ -311,7 +374,6 @@ export function EvidenceDrawer({
                             </div>
                           </div>
 
-                          {/* Slim horizontal progress bar */}
                           <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.05]">
                             <div
                               className="h-full rounded-full transition-all duration-300"
@@ -359,7 +421,6 @@ export function EvidenceDrawer({
                   </div>
                 ) : (
                   <div className="space-y-3 rounded-xl border border-white/[0.08] bg-[#0D1016] p-3.5">
-                    {/* Objective Axon IP stats strip */}
                     <div className="grid grid-cols-3 gap-2 font-mono text-[11px] tabular-nums">
                       <div className="rounded-md border border-white/[0.06] bg-[#11141B] px-2.5 py-1.5">
                         <div className="text-[10px] text-[#6E7681]">Unique / Valid</div>

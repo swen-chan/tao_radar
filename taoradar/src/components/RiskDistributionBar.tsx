@@ -5,24 +5,23 @@ import { RISK_ORDER, RISK_STYLES } from '../lib/format';
 
 interface RiskDistributionBarProps {
   meta: ScanMeta;
-  selectedRisk: RiskLevel | null;
-  onSelectRisk: (risk: RiskLevel | null) => void;
+  selectedRisks: RiskLevel[];
+  onToggleRisk: (risk: RiskLevel) => void;
+  onClearRisks: () => void;
 }
 
 export function RiskDistributionBar({
   meta,
-  selectedRisk,
-  onSelectRisk,
+  selectedRisks,
+  onToggleRisk,
+  onClearRisks,
 }: RiskDistributionBarProps) {
   const [hoveredRisk, setHoveredRisk] = useState<RiskLevel | null>(null);
 
   const total = meta.total_active_subnets || 1;
   const offchainPct = meta.architecture_distribution?.Offchain_Routing?.pct ?? 0;
   const onchainPct = meta.architecture_distribution?.Onchain_Axon?.pct ?? 0;
-
-  const handleToggle = (risk: RiskLevel) => {
-    onSelectRisk(selectedRisk === risk ? null : risk);
-  };
+  const hasSelection = selectedRisks.length > 0;
 
   return (
     <section className="rounded-xl border border-white/[0.08] bg-[#11141B] p-4 sm:p-5">
@@ -32,13 +31,13 @@ export function RiskDistributionBar({
           <h2 className="text-[12px] font-medium uppercase tracking-[0.06em] text-[#8B949E]">
             Network Risk Distribution
           </h2>
-          {selectedRisk && (
+          {hasSelection && (
             <button
               type="button"
-              onClick={() => onSelectRisk(null)}
-              className="inline-flex items-center gap-1 rounded-full border border-white/[0.1] bg-white/[0.04] px-2 py-0.5 text-[11px] text-[#C9D1D9] transition-colors hover:bg-white/[0.08]"
+              onClick={onClearRisks}
+              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-white/[0.1] bg-white/[0.04] px-2 py-0.5 text-[11px] text-[#C9D1D9] transition-colors hover:bg-white/[0.08]"
             >
-              <span>Filter: {selectedRisk}</span>
+              <span>Risk: {selectedRisks.join(', ')}</span>
               <X className="h-3 w-3 text-[#8B949E]" />
             </button>
           )}
@@ -68,15 +67,15 @@ export function RiskDistributionBar({
             const bucket = meta.risk_distribution?.[risk] ?? { count: 0, pct: 0 };
             const widthPct = (bucket.count / total) * 100;
             const style = RISK_STYLES[risk];
-            const isSelected = selectedRisk === risk;
+            const isSelected = selectedRisks.includes(risk);
             const isHovered = hoveredRisk === risk;
-            const isDimmed = selectedRisk !== null && !isSelected;
+            const isDimmed = hasSelection && !isSelected;
 
             return (
               <button
                 key={risk}
                 type="button"
-                onClick={() => handleToggle(risk)}
+                onClick={() => onToggleRisk(risk)}
                 onMouseEnter={() => setHoveredRisk(risk)}
                 onMouseLeave={() => setHoveredRisk(null)}
                 style={{
@@ -84,7 +83,7 @@ export function RiskDistributionBar({
                   backgroundColor: isHovered || isSelected ? style.barHover : style.bar,
                   opacity: isDimmed ? 0.28 : isHovered || isSelected ? 1 : 0.82,
                 }}
-                title={`${risk}: ${bucket.count} subnets (${bucket.pct.toFixed(1)}%) — Click to filter`}
+                title={`${risk}: ${bucket.count} subnets (${bucket.pct.toFixed(1)}%) — Click to toggle filter`}
                 className={`h-full cursor-pointer transition-all duration-200 focus:outline-none ${
                   isSelected ? 'ring-1 ring-inset ring-white/50' : ''
                 }`}
@@ -99,14 +98,14 @@ export function RiskDistributionBar({
         {RISK_ORDER.map((risk) => {
           const bucket = meta.risk_distribution?.[risk] ?? { count: 0, pct: 0 };
           const style = RISK_STYLES[risk];
-          const isSelected = selectedRisk === risk;
+          const isSelected = selectedRisks.includes(risk);
           const isHovered = hoveredRisk === risk;
 
           return (
             <button
               key={risk}
               type="button"
-              onClick={() => handleToggle(risk)}
+              onClick={() => onToggleRisk(risk)}
               onMouseEnter={() => setHoveredRisk(risk)}
               onMouseLeave={() => setHoveredRisk(null)}
               style={{

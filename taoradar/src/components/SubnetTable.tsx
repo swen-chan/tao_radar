@@ -1,16 +1,26 @@
-import { ArrowDown, ArrowUp, ArrowUpDown, ChevronRight } from 'lucide-react';
+import {
+  ArrowDown,
+  ArrowUp,
+  ArrowUpDown,
+  ChevronRight,
+  ExternalLink,
+} from 'lucide-react';
 import type {
   PerspectiveMode,
   SortDirection,
   SortKey,
+  SubnetCategory,
   SubnetRecord,
 } from '../types/subnet';
 import {
   ACCESS_STYLES,
+  CATEGORY_ACCENT,
+  CATEGORY_SHORT,
   RISK_STYLES,
   formatPct,
   formatTao,
   getFlagMeta,
+  getSubnetPrimaryUrl,
 } from '../lib/format';
 
 interface SubnetTableProps {
@@ -31,7 +41,9 @@ interface SortIconProps {
 
 function SortIcon({ active, dir }: SortIconProps) {
   if (!active) {
-    return <ArrowUpDown className="h-3 w-3 text-[#484F58] transition-colors group-hover:text-[#8B949E]" />;
+    return (
+      <ArrowUpDown className="h-3 w-3 text-[#484F58] transition-colors group-hover:text-[#8B949E]" />
+    );
   }
   return dir === 'desc' ? (
     <ArrowDown className="h-3 w-3 text-[#E6EDF3]" />
@@ -56,11 +68,11 @@ export function SubnetTable({
   return (
     <div className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#11141B]">
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[820px] border-collapse text-left">
+        <table className="w-full min-w-[860px] border-collapse text-left">
           <thead>
             <tr className="border-b border-white/[0.08] bg-[#0E1117] text-[11px] font-medium uppercase tracking-[0.05em] text-[#8B949E]">
-              {/* 1. Subnet */}
-              <th className="w-[21%] py-3 pl-5 pr-3">
+              {/* 1. Subnet + Sector */}
+              <th className="w-[24%] py-3 pl-5 pr-3">
                 <button
                   type="button"
                   onClick={() => onSort('netuid')}
@@ -73,7 +85,7 @@ export function SubnetTable({
 
               {/* 2. Risk */}
               <th
-                className={`w-[18%] px-3 py-3 transition-colors duration-200 ${
+                className={`w-[17%] px-3 py-3 transition-colors duration-200 ${
                   isStaker ? 'text-[#C9D1D9]' : ''
                 }`}
               >
@@ -89,7 +101,7 @@ export function SubnetTable({
 
               {/* 3. dTAO Pool */}
               <th
-                className={`w-[16%] px-3 py-3 text-right transition-colors duration-200 ${
+                className={`w-[15%] px-3 py-3 text-right transition-colors duration-200 ${
                   isStaker ? 'text-[#C9D1D9]' : ''
                 }`}
               >
@@ -105,7 +117,7 @@ export function SubnetTable({
 
               {/* 4. Miners / Coldkeys */}
               <th
-                className={`w-[16%] px-3 py-3 text-right transition-colors duration-200 ${
+                className={`w-[15%] px-3 py-3 text-right transition-colors duration-200 ${
                   isMiner ? 'text-[#C9D1D9]' : ''
                 }`}
               >
@@ -122,7 +134,7 @@ export function SubnetTable({
 
               {/* 5. Access */}
               <th
-                className={`w-[12%] px-3 py-3 transition-colors duration-200 ${
+                className={`w-[11%] px-3 py-3 transition-colors duration-200 ${
                   isMiner ? 'text-[#C9D1D9]' : ''
                 }`}
               >
@@ -137,7 +149,7 @@ export function SubnetTable({
               </th>
 
               {/* 6. Flags */}
-              <th className="w-[17%] py-3 pl-3 pr-5">Flags</th>
+              <th className="w-[18%] py-3 pl-3 pr-5">Flags</th>
             </tr>
           </thead>
 
@@ -148,22 +160,24 @@ export function SubnetTable({
                   colSpan={6}
                   className="py-16 text-center font-mono text-[13px] text-[#6E7681]"
                 >
-                  No subnets match the current filter.
+                  No subnets match the current filters.
                 </td>
               </tr>
             ) : (
               subnets.map((subnet) => {
-                const riskStyle = RISK_STYLES[subnet.risk_level] ?? RISK_STYLES['Medium Risk'];
+                const riskStyle =
+                  RISK_STYLES[subnet.risk_level] ?? RISK_STYLES['Medium Risk'];
                 const accessStyle =
                   ACCESS_STYLES[subnet.miner_entry_grade] ?? ACCESS_STYLES.Closed;
                 const isSelected = activeNetuid === subnet.netuid;
+                const category: SubnetCategory = subnet.category ?? 'Unclassified';
+                const catColor = CATEGORY_ACCENT[category] ?? '#6E7681';
+                const catLabel = CATEGORY_SHORT[category] ?? category;
+                const primaryLink = getSubnetPrimaryUrl(subnet);
 
-                // Prioritize risk/structural flags; show Offchain_Routing only if no other flags exist
                 const allTags = Array.isArray(subnet.tags) ? subnet.tags : [];
                 const riskTags = allTags.filter((t) => t !== 'Offchain_Routing');
-                const visibleTags = (
-                  riskTags.length > 0 ? riskTags : allTags
-                )
+                const visibleTags = (riskTags.length > 0 ? riskTags : allTags)
                   .map(getFlagMeta)
                   .sort((a, b) => a.priority - b.priority);
 
@@ -178,14 +192,12 @@ export function SubnetTable({
                         onSelectSubnet(subnet);
                       }
                     }}
-                    className={`group h-[58px] cursor-pointer transition-colors duration-150 focus:outline-none ${
-                      isSelected
-                        ? 'bg-[#161B24]'
-                        : 'hover:bg-[#161B24]'
+                    className={`group h-[60px] cursor-pointer transition-colors duration-150 focus:outline-none ${
+                      isSelected ? 'bg-[#161B24]' : 'hover:bg-[#161B24]'
                     }`}
                   >
-                    {/* 1. Subnet */}
-                    <td className="py-2.5 pl-5 pr-3">
+                    {/* 1. Subnet (Clickable name -> website/taostats + Sector tag) */}
+                    <td className="py-2 pl-5 pr-3">
                       <div className="flex items-center gap-2.5">
                         <span
                           className={`inline-flex w-11 shrink-0 items-center justify-center rounded border py-0.5 font-mono text-[11px] font-medium tabular-nums transition-colors ${
@@ -196,9 +208,38 @@ export function SubnetTable({
                         >
                           SN{subnet.netuid}
                         </span>
-                        <span className="truncate text-[13px] font-medium text-[#E6EDF3] group-hover:text-white">
-                          {subnet.name || `SN${subnet.netuid}`}
-                        </span>
+
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5">
+                            <a
+                              href={primaryLink.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              title={
+                                primaryLink.isOfficial
+                                  ? `Open official website: ${primaryLink.url}`
+                                  : `Open on Taostats: ${primaryLink.url}`
+                              }
+                              className="group/link inline-flex max-w-[180px] items-center gap-1 truncate text-[13px] font-medium text-[#E6EDF3] transition-colors hover:text-white hover:underline hover:decoration-white/30 hover:underline-offset-2"
+                            >
+                              <span className="truncate">
+                                {subnet.name || `SN${subnet.netuid}`}
+                              </span>
+                              <ExternalLink className="h-3 w-3 shrink-0 text-[#484F58] transition-colors group-hover/link:text-[#C9D1D9]" />
+                            </a>
+                          </div>
+
+                          <div className="mt-0.5 flex items-center gap-1.5">
+                            <span
+                              className="h-1.5 w-1.5 shrink-0 rounded-full"
+                              style={{ backgroundColor: catColor, opacity: 0.75 }}
+                            />
+                            <span className="truncate text-[11px] text-[#8B949E]">
+                              {catLabel}
+                            </span>
+                          </div>
+                        </div>
                       </div>
                     </td>
 
@@ -252,7 +293,9 @@ export function SubnetTable({
                       >
                         <span>{subnet.active_miners}</span>
                         <span className="mx-1 text-[#484F58]">/</span>
-                        <span className="text-[#8B949E]">{subnet.unique_coldkeys}</span>
+                        <span className="text-[#8B949E]">
+                          {subnet.unique_coldkeys}
+                        </span>
                       </div>
                       <div className="font-mono text-[10px] text-[#6E7681] tabular-nums">
                         Top3 {formatPct(subnet.top3_coldkey_share, 1)}
@@ -319,12 +362,14 @@ export function SubnetTable({
       </div>
 
       {/* Subtle table footer */}
-      <div className="flex items-center justify-between border-t border-white/[0.06] bg-[#0E1117] px-5 py-2.5 font-mono text-[11px] text-[#6E7681] tabular-nums">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] bg-[#0E1117] px-5 py-2.5 font-mono text-[11px] text-[#6E7681] tabular-nums">
         <span>
           Showing <span className="text-[#C9D1D9]">{subnets.length}</span> of{' '}
           {totalCount} active subnets
         </span>
-        <span>Click any row to inspect on-chain evidence</span>
+        <span>
+          Click subnet name to open website · Click row to inspect on-chain evidence
+        </span>
       </div>
     </div>
   );

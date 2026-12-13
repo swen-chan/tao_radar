@@ -1,4 +1,9 @@
-import type { MinerEntryGrade, RiskLevel } from '../types/subnet';
+import type {
+  MinerEntryGrade,
+  RiskLevel,
+  SubnetCategory,
+  SubnetRecord,
+} from '../types/subnet';
 
 export const RISK_ORDER: RiskLevel[] = [
   'Healthy',
@@ -6,6 +11,45 @@ export const RISK_ORDER: RiskLevel[] = [
   'Challenge Needed',
   'High Risk',
 ];
+
+export const CATEGORY_ORDER: SubnetCategory[] = [
+  'Inference & LLM',
+  'Training & RL',
+  'Compute & Infra',
+  'Agents & Coding',
+  'DeFi & Trading',
+  'Data & Search',
+  'Media & Vision',
+  'Security & Privacy',
+  'Science & Robotics',
+  'Unclassified',
+];
+
+export const CATEGORY_SHORT: Record<SubnetCategory, string> = {
+  'Inference & LLM': 'Inference',
+  'Training & RL': 'Training & RL',
+  'Compute & Infra': 'Compute',
+  'Agents & Coding': 'Agents',
+  'DeFi & Trading': 'DeFi',
+  'Data & Search': 'Data',
+  'Media & Vision': 'Media',
+  'Security & Privacy': 'Security',
+  'Science & Robotics': 'Science',
+  Unclassified: 'Unclassified',
+};
+
+export const CATEGORY_ACCENT: Record<SubnetCategory, string> = {
+  'Inference & LLM': '#93C5FD',
+  'Training & RL': '#C4B5FD',
+  'Compute & Infra': '#67E8F9',
+  'Agents & Coding': '#6EE7B7',
+  'DeFi & Trading': '#FCD34D',
+  'Data & Search': '#A5B4FC',
+  'Media & Vision': '#F9A8D4',
+  'Security & Privacy': '#FCA5A5',
+  'Science & Robotics': '#5EEAD4',
+  Unclassified: '#6E7681',
+};
 
 export interface RiskVisualToken {
   label: RiskLevel;
@@ -140,6 +184,22 @@ export function getFlagMeta(tag: string): FlagMeta {
       priority: 99,
     }
   );
+}
+
+export function getSubnetPrimaryUrl(subnet: SubnetRecord): {
+  url: string;
+  isOfficial: boolean;
+} {
+  if (subnet.website_url) {
+    return { url: subnet.website_url, isOfficial: true };
+  }
+  if (subnet.github_repo) {
+    return { url: subnet.github_repo, isOfficial: true };
+  }
+  return {
+    url: subnet.taostats_url || `https://taostats.io/subnets/${subnet.netuid}`,
+    isOfficial: false,
+  };
 }
 
 export function formatTao(value: number | null | undefined, decimals = 1): string {

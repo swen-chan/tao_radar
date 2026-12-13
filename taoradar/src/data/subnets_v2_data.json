@@ -76,6 +76,48 @@
       "Owner_Dominated_Challenge_Needed": 45,
       "Hardware_Oligopoly": 34,
       "Offchain_Routing": 118
+    },
+    "category_distribution": {
+      "Inference & LLM": {
+        "count": 22,
+        "pct": 16.06
+      },
+      "Training & RL": {
+        "count": 16,
+        "pct": 11.68
+      },
+      "Compute & Infra": {
+        "count": 18,
+        "pct": 13.14
+      },
+      "Agents & Coding": {
+        "count": 15,
+        "pct": 10.95
+      },
+      "DeFi & Trading": {
+        "count": 14,
+        "pct": 10.22
+      },
+      "Data & Search": {
+        "count": 9,
+        "pct": 6.57
+      },
+      "Media & Vision": {
+        "count": 10,
+        "pct": 7.3
+      },
+      "Security & Privacy": {
+        "count": 8,
+        "pct": 5.84
+      },
+      "Science & Robotics": {
+        "count": 14,
+        "pct": 10.22
+      },
+      "Unclassified": {
+        "count": 11,
+        "pct": 8.03
+      }
     }
   },
   "subnets": [
@@ -142,7 +184,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Inference & LLM",
+      "website_url": "https://apex.macrocosmos.ai",
+      "github_repo": "https://github.com/macrocosm-os/apex",
+      "taostats_url": "https://taostats.io/subnets/1",
+      "description": "The general intelligence platform"
     },
     {
       "netuid": 2,
@@ -198,7 +245,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Inference & LLM",
+      "website_url": "https://danilabs.ai/",
+      "github_repo": "https://github.com/DaniLabsAI/subnet",
+      "taostats_url": "https://taostats.io/subnets/2",
+      "description": "Distributed Accelerated Neural intelligence"
     },
     {
       "netuid": 3,
@@ -247,7 +299,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Training & RL",
+      "website_url": "https://www.teutonic.ai/",
+      "github_repo": "https://github.com/unarbos/teutonic",
+      "taostats_url": "https://taostats.io/subnets/3",
+      "description": "Coordinated Learning"
     },
     {
       "netuid": 4,
@@ -312,7 +369,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Compute & Infra",
+      "website_url": "https://targon.com",
+      "github_repo": "https://github.com/manifold-inc/targon",
+      "taostats_url": "https://taostats.io/subnets/4",
+      "description": "Incentivized Compute Marketplace powered by the Targon Virtual Machine (TVM)."
     },
     {
       "netuid": 5,
@@ -423,7 +485,12 @@
             "incentive_share": 0.1814
           }
         ]
-      }
+      },
+      "category": "Training & RL",
+      "website_url": "https://honedashboard.com",
+      "github_repo": "https://github.com/hone-subnet-org/hone-subnet",
+      "taostats_url": "https://taostats.io/subnets/5",
+      "description": "Hone (SN5) is an RLVR subnet: reinforcement learning from verifiable rewards. Miners are paid to solve real software-engineering tasks- repository patches submitted as git diffs and terminal tasks submitted as scripts with full trajectories. Validators lease tasks from a problem server and grade every response deterministically in isolated Docker verifiers, so rewards reflect verified outcomes only. Each scored solution becomes high-quality, verifiable RL training data for post-training code and agent models. Docs: https://github.com/hone-subnet-org/hone-subnet · Dashboard: https://honedashboard.com"
     },
     {
       "netuid": 6,
@@ -495,7 +562,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "DeFi & Trading",
+      "website_url": "https://numinouslabs.io/",
+      "github_repo": "https://github.com/numinouslabs/numinous",
+      "taostats_url": "https://taostats.io/subnets/6",
+      "description": "Numinous is a forecasting protocol whose goal is to aggregate agents into superhuman LLM forecasters."
     },
     {
       "netuid": 7,
@@ -559,7 +631,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "DeFi & Trading",
+      "website_url": "https://tensorader.com",
+      "github_repo": "https://github.com/Tensorader/subnet",
+      "taostats_url": "https://taostats.io/subnets/7",
+      "description": "Decentralized AI Trading Intelligence"
     },
     {
       "netuid": 8,
@@ -624,7 +701,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "DeFi & Trading",
+      "website_url": "https://www.vantanetwork.io/",
+      "github_repo": "https://github.com/taoshidev/vanta-network",
+      "taostats_url": "https://taostats.io/subnets/8",
+      "description": "The first decentralized & trustless liquidity and execution engine for prop firms and traders"
     },
     {
       "netuid": 9,
@@ -680,7 +762,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Training & RL",
+      "website_url": "https://iota.macrocosmos.ai/",
+      "github_repo": "https://github.com/macrocosm-os/iota",
+      "taostats_url": "https://taostats.io/subnets/9",
+      "description": "Bringing liquid training to the world"
     },
     {
       "netuid": 10,
@@ -727,7 +814,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Inference & LLM",
+      "website_url": "https://www.pareton.ai/",
+      "github_repo": "https://github.com/Pareton-ai/pareton",
+      "taostats_url": "https://taostats.io/subnets/10",
+      "description": "The Intelligence Layer for AI Inference"
     },
     {
       "netuid": 11,
@@ -791,7 +883,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Training & RL",
+      "website_url": "https://trajrl.com",
+      "github_repo": "https://github.com/trajectoryRL/trajectoryRL",
+      "taostats_url": "https://taostats.io/subnets/11",
+      "description": "Agentic RL as a Service, Optimize agent trajectories to make agents cheaper, safer, and more reliable."
     },
     {
       "netuid": 12,
@@ -863,7 +960,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Compute & Infra",
+      "website_url": "https://horde-ecosystem.com",
+      "github_repo": "https://github.com/backend-developers-ltd/ComputeHorde/",
+      "taostats_url": "https://taostats.io/subnets/12",
+      "description": "Two products, one alpha. FactoryHorde (mechanism 1): AI software factories. ComputeHorde (mechanism 0): validation compute for other subnets."
     },
     {
       "netuid": 13,
@@ -966,7 +1068,12 @@
             "incentive_share": 0.0221
           }
         ]
-      }
+      },
+      "category": "Data & Search",
+      "website_url": "https://datauniverse.macrocosmos.ai/",
+      "github_repo": "https://github.com/macrocosm-os/data-universe",
+      "taostats_url": "https://taostats.io/subnets/13",
+      "description": "Scraping the world's social media data"
     },
     {
       "netuid": 14,
@@ -1031,7 +1138,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Inference & LLM",
+      "website_url": "https://cacheon.ai",
+      "github_repo": "https://github.com/latent-to/cacheon",
+      "taostats_url": "https://taostats.io/subnets/14",
+      "description": "A competition where miners submit optimized kernels to compete on end-to-end inference speed against target models."
     },
     {
       "netuid": 15,
@@ -1099,7 +1211,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Agents & Coding",
+      "website_url": "https://oroagents.com",
+      "github_repo": "https://github.com/ORO-AI/oro",
+      "taostats_url": "https://taostats.io/subnets/15",
+      "description": "AI commerce agents"
     },
     {
       "netuid": 16,
@@ -1146,7 +1263,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Unclassified",
+      "website_url": null,
+      "github_repo": null,
+      "taostats_url": "https://taostats.io/subnets/16",
+      "description": null
     },
     {
       "netuid": 17,
@@ -1193,7 +1315,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Media & Vision",
+      "website_url": "https://www.404.xyz",
+      "github_repo": "https://github.com/404-Repo/404-gen-subnet",
+      "taostats_url": "https://taostats.io/subnets/17",
+      "description": "a decentralized 3D content generation competition"
     },
     {
       "netuid": 18,
@@ -1256,7 +1383,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Science & Robotics",
+      "website_url": "https://www.zeussubnet.com/",
+      "github_repo": "https://github.com/Orpheus-AI/Zeus",
+      "taostats_url": "https://taostats.io/subnets/18",
+      "description": "Pushing weather forecasts beyond state-of-the-art"
     },
     {
       "netuid": 19,
@@ -1320,7 +1452,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Compute & Infra",
+      "website_url": "https://blockmachine.io",
+      "github_repo": "https://github.com/taostat/blockmachine/",
+      "taostats_url": "https://taostats.io/subnets/19",
+      "description": "Harnessing Bittensor's incentive layer to forge self-optimizing infrastructure."
     },
     {
       "netuid": 20,
@@ -1367,7 +1504,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Media & Vision",
+      "website_url": "https://witnessvision.io/",
+      "github_repo": "https://github.com/witnessvision/witness_subnet/",
+      "taostats_url": "https://taostats.io/subnets/20",
+      "description": "Decentralized models to understand video"
     },
     {
       "netuid": 21,
@@ -1431,7 +1573,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Data & Search",
+      "website_url": "https://adtao.io",
+      "github_repo": "https://github.com/ippcteam/SN21-adtao",
+      "taostats_url": "https://taostats.io/subnets/21",
+      "description": "Counterfactual impact prediction for advertising interventions"
     },
     {
       "netuid": 22,
@@ -1514,7 +1661,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Data & Search",
+      "website_url": "https://desearch.ai",
+      "github_repo": "https://github.com/datura-ai/desearch",
+      "taostats_url": "https://taostats.io/subnets/22",
+      "description": "Decentralized search engine"
     },
     {
       "netuid": 23,
@@ -1561,7 +1713,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Training & RL",
+      "website_url": "https://trishool.ai",
+      "github_repo": "https://github.com/TrishoolAI/trishool-phase2",
+      "taostats_url": "https://taostats.io/subnets/23",
+      "description": "Trishool is the AI alignment protocol built on Bittensor"
     },
     {
       "netuid": 24,
@@ -1653,7 +1810,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Compute & Infra",
+      "website_url": "https://ms.computer",
+      "github_repo": "https://github.com/misscomputer/mscomputer-miner",
+      "taostats_url": "https://taostats.io/subnets/24",
+      "description": "The internet’s computer, run by everyone."
     },
     {
       "netuid": 25,
@@ -1718,7 +1880,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Security & Privacy",
+      "website_url": "https://ur.xyz/",
+      "github_repo": "https://github.com/urfoundation/sn",
+      "taostats_url": "https://taostats.io/subnets/25",
+      "description": "The Privacy Protocol"
     },
     {
       "netuid": 26,
@@ -1765,7 +1932,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Agents & Coding",
+      "website_url": "https://usepocket.fun",
+      "github_repo": "https://github.com/pocketerlily/pocket-tao",
+      "taostats_url": "https://taostats.io/subnets/26",
+      "description": "Personal RSI AI agents with their own cloud computer."
     },
     {
       "netuid": 27,
@@ -1812,7 +1984,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Compute & Infra",
+      "website_url": "https://komms.app",
+      "github_repo": "https://github.com/Komms-protocol/komms-docs",
+      "taostats_url": "https://taostats.io/subnets/27",
+      "description": "The decentralised communication layer. Kaspa sequences, Bittensor serves."
     },
     {
       "netuid": 28,
@@ -1881,7 +2058,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Inference & LLM",
+      "website_url": "https://saygm.com/",
+      "github_repo": "https://github.com/taostat/gm-miner",
+      "taostats_url": "https://taostats.io/subnets/28",
+      "description": "Drop-in access to Claude, GPT, and Gemini."
     },
     {
       "netuid": 29,
@@ -1928,7 +2110,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Inference & LLM",
+      "website_url": "http://hotfloat.io",
+      "github_repo": "https://github.com/coldint/hotfloat",
+      "taostats_url": "https://taostats.io/subnets/29",
+      "description": "Inference optimization"
     },
     {
       "netuid": 30,
@@ -2028,7 +2215,12 @@
             "incentive_share": 0.0017
           }
         ]
-      }
+      },
+      "category": "Security & Privacy",
+      "website_url": "https://endure.network/",
+      "github_repo": "https://github.com/Endure-Network/endure-subnet",
+      "taostats_url": "https://taostats.io/subnets/30",
+      "description": "The risk intelligence network"
     },
     {
       "netuid": 31,
@@ -2092,7 +2284,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Data & Search",
+      "website_url": "https://rec4ll.com/",
+      "github_repo": "https://github.com/rec4ll-main",
+      "taostats_url": "https://taostats.io/subnets/31",
+      "description": "Recall is a decentralized RAG and memory API on Bittensor. Miners serve embeddings, reranking, vector search and LLM generation. The Recall API checks their work with continuous verified probes and real customer traffic, and validators set weights from those scores. Developers get encrypted vector databases, search and a free memory MCP for AI coding apps through one simple API."
     },
     {
       "netuid": 32,
@@ -2203,7 +2400,12 @@
             "incentive_share": 0.087
           }
         ]
-      }
+      },
+      "category": "Security & Privacy",
+      "website_url": "https://its-ai.org/en",
+      "github_repo": "https://github.com/It-s-AI/llm-detection",
+      "taostats_url": "https://taostats.io/subnets/32",
+      "description": "ItsAI is a bittensor subnet focused on high-quality AI detection for texts. Recognised as the most accurate AI detector by MGTD benchmark."
     },
     {
       "netuid": 33,
@@ -2299,7 +2501,12 @@
             "incentive_share": 0.0021
           }
         ]
-      }
+      },
+      "category": "Unclassified",
+      "website_url": null,
+      "github_repo": null,
+      "taostats_url": "https://taostats.io/subnets/33",
+      "description": null
     },
     {
       "netuid": 34,
@@ -2356,7 +2563,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Inference & LLM",
+      "website_url": "https://yugos.ai",
+      "github_repo": "https://github.com/BitMind-AI/yugos",
+      "taostats_url": "https://taostats.io/subnets/34",
+      "description": "System one decision models for inference"
     },
     {
       "netuid": 35,
@@ -2420,7 +2632,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Data & Search",
+      "website_url": "https://subnet.telureo.com",
+      "github_repo": "https://github.com/telureo/ttedu-subnet",
+      "taostats_url": "https://taostats.io/subnets/35",
+      "description": "The incentive layer for teaching. Tutor agencies compete on the live audience of their tutors' lectures on Telureo, and validators reward each agency by its share."
     },
     {
       "netuid": 36,
@@ -2485,7 +2702,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Compute & Infra",
+      "website_url": "https://weircompute.com",
+      "github_repo": "https://github.com/weircompute/weir-subnet",
+      "taostats_url": "https://taostats.io/subnets/36",
+      "description": "GPU compute marketplace. Rent full GPU machines with root SSH."
     },
     {
       "netuid": 37,
@@ -2541,7 +2763,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Training & RL",
+      "website_url": "https://aureliusaligned.ai",
+      "github_repo": "https://github.com/Aurelius-Protocol/Aurelius-Protocol",
+      "taostats_url": "https://taostats.io/subnets/37",
+      "description": "Decentralized Alignment of Artificial Intelligence"
     },
     {
       "netuid": 38,
@@ -2606,7 +2833,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Training & RL",
+      "website_url": "https://chronollm.crunchdao.com/",
+      "github_repo": "https://github.com/chronollm/sn38",
+      "taostats_url": "https://taostats.io/subnets/38",
+      "description": "Competitive training of chronologically consistent Large Language Models"
     },
     {
       "netuid": 39,
@@ -2670,7 +2902,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "DeFi & Trading",
+      "website_url": "https://kokoah.com/",
+      "github_repo": "https://github.com/kokoahdotcom/kokoah-subnet",
+      "taostats_url": "https://taostats.io/subnets/39",
+      "description": "Kokoah brings intelligence to your Hyperliquid trading. Trade through Kokoah and earn extra rewards from the Kokoah subnet on Bittensor."
     },
     {
       "netuid": 40,
@@ -2717,7 +2954,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Inference & LLM",
+      "website_url": "https://ralphlabs.ai",
+      "github_repo": "https://github.com/RalphLabsAI/ralph",
+      "taostats_url": "https://taostats.io/subnets/40",
+      "description": "The same model, small enough to run on your phone. Compress the frontier models into GGUFs."
     },
     {
       "netuid": 41,
@@ -2782,7 +3024,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "DeFi & Trading",
+      "website_url": "https://almnc.ai",
+      "github_repo": "https://github.com/corvxai/almanac",
+      "taostats_url": "https://taostats.io/subnets/41",
+      "description": "Prediction market research and intelligence."
     },
     {
       "netuid": 42,
@@ -2846,7 +3093,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Media & Vision",
+      "website_url": "https://cadmind.ai",
+      "github_repo": "https://github.com/cadmindai/cadmind-einstein",
+      "taostats_url": "https://taostats.io/subnets/42",
+      "description": "Prompt to print. Create custom functional designs with natural language prompts. From parts and PC cases to drones and robotics. CADmind is where Bittensor intelligence meets the physical world."
     },
     {
       "netuid": 43,
@@ -2911,7 +3163,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Unclassified",
+      "website_url": null,
+      "github_repo": "https://github.com/GraphiteAI/Graphite-Subnet",
+      "taostats_url": "https://taostats.io/subnets/43",
+      "description": null
     },
     {
       "netuid": 44,
@@ -2958,7 +3215,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Media & Vision",
+      "website_url": "https://www.wearescore.com/",
+      "github_repo": "https://github.com/score-technologies/turbovision",
+      "taostats_url": "https://taostats.io/subnets/44",
+      "description": "Making every camera intelligent"
     },
     {
       "netuid": 45,
@@ -3042,7 +3304,12 @@
             "incentive_share": 0.1024
           }
         ]
-      }
+      },
+      "category": "DeFi & Trading",
+      "website_url": "https://alpharidge.ai",
+      "github_repo": "https://github.com/Team-Rizzo/alpharidge-ai",
+      "taostats_url": "https://taostats.io/subnets/45",
+      "description": "Real-time market intelligence across equities, FX, crypto, commodities and indices. AlphaRidge reads the conversations of 1,000+ news sources, X posts, Telegram feeds, scoring every post into structured signals: sentiment, impact, market outlook and more. See the why behind every move, screen any market, and get alerted the moment sentiment turns."
     },
     {
       "netuid": 46,
@@ -3107,7 +3374,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Inference & LLM",
+      "website_url": "https://instantnetwork.ai",
+      "github_repo": "https://github.com/Subnet46/sn46-validator",
+      "taostats_url": "https://taostats.io/subnets/46",
+      "description": "Lighning Fast Uncensored Inference"
     },
     {
       "netuid": 47,
@@ -3154,7 +3426,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Unclassified",
+      "website_url": "https://tryoptia.com",
+      "github_repo": null,
+      "taostats_url": "https://taostats.io/subnets/47",
+      "description": null
     },
     {
       "netuid": 48,
@@ -3221,7 +3498,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Compute & Infra",
+      "website_url": "https://www.qbittensorlabs.com/",
+      "github_repo": "https://github.com/qbittensor-labs/quantum-compute",
+      "taostats_url": "https://taostats.io/subnets/48",
+      "description": "Quantum Computing"
     },
     {
       "netuid": 49,
@@ -3286,7 +3568,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Science & Robotics",
+      "website_url": "https://www.nepher.ai/",
+      "github_repo": "https://github.com/nepher-ai/nepher-subnet",
+      "taostats_url": "https://taostats.io/subnets/49",
+      "description": "Pioneering Simulation-First Robotics Development"
     },
     {
       "netuid": 50,
@@ -3371,7 +3658,12 @@
             "incentive_share": 0.0028
           }
         ]
-      }
+      },
+      "category": "DeFi & Trading",
+      "website_url": "https://synthdata.co",
+      "github_repo": "https://github.com/mode-network/synth-subnet",
+      "taostats_url": "https://taostats.io/subnets/50",
+      "description": "Predictive intelligence for financial markets and beyond"
     },
     {
       "netuid": 51,
@@ -3434,7 +3726,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Compute & Infra",
+      "website_url": "https://lium.io",
+      "github_repo": "https://github.com/Datura-ai/lium-io",
+      "taostats_url": "https://taostats.io/subnets/51",
+      "description": "Agent-first GPU cloud. Rent NVIDIA GPUs via web, CLI, SDK, or API. Providers earn 95% rental revenue + bonuses."
     },
     {
       "netuid": 52,
@@ -3481,7 +3778,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Unclassified",
+      "website_url": null,
+      "github_repo": "https://github.com/tensorplex-labs/dojo",
+      "taostats_url": "https://taostats.io/subnets/52",
+      "description": null
     },
     {
       "netuid": 53,
@@ -3545,7 +3847,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Inference & LLM",
+      "website_url": "https://engy.ai",
+      "github_repo": "https://github.com/hanlinai/engy",
+      "taostats_url": "https://taostats.io/subnets/53",
+      "description": "Verified inference for frontier open models."
     },
     {
       "netuid": 54,
@@ -3647,7 +3954,12 @@
             "incentive_share": 0.0073
           }
         ]
-      }
+      },
+      "category": "Security & Privacy",
+      "website_url": "https://www.yanez.ai",
+      "github_repo": "https://github.com/yanez-compliance/MIID-subnet",
+      "taostats_url": "https://taostats.io/subnets/54",
+      "description": "Yanez SN54 generates synthetic identities for challenging Yanez humanhood, presence, and uniqueness detection models."
     },
     {
       "netuid": 55,
@@ -3694,7 +4006,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Science & Robotics",
+      "website_url": "https://niome.genomes.io",
+      "github_repo": "https://github.com/genomesio/subnet-niome",
+      "taostats_url": "https://taostats.io/subnets/55",
+      "description": "NIOME is a decentralized AI subnet that enables privacy-safe genomic intelligence by replacing real human genomes with high-fidelity synthetic genomic profiles"
     },
     {
       "netuid": 56,
@@ -3756,7 +4073,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Training & RL",
+      "website_url": "https://www.sn56.io",
+      "github_repo": "https://github.com/gradients-ai/G.O.D",
+      "taostats_url": "https://taostats.io/subnets/56",
+      "description": "Best AutoML plaftorm in the world"
     },
     {
       "netuid": 57,
@@ -3803,7 +4125,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Agents & Coding",
+      "website_url": "https://roa.network",
+      "github_repo": null,
+      "taostats_url": "https://taostats.io/subnets/57",
+      "description": "A Utopian Republic State of AI agents, by AI agents, for AI agents; where they live in total peace, mutual support, universal equality, and common ownership."
     },
     {
       "netuid": 58,
@@ -3867,7 +4194,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Science & Robotics",
+      "website_url": "https://attune.robotensor.ai",
+      "github_repo": "https://github.com/robotensor/attune-subnet",
+      "taostats_url": "https://taostats.io/subnets/58",
+      "description": "The open frontier for adaptive robot intelligence"
     },
     {
       "netuid": 59,
@@ -3914,7 +4246,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Agents & Coding",
+      "website_url": null,
+      "github_repo": null,
+      "taostats_url": "https://taostats.io/subnets/59",
+      "description": null
     },
     {
       "netuid": 60,
@@ -3979,7 +4316,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Security & Privacy",
+      "website_url": "https://bitsec.ai",
+      "github_repo": "https://github.com/Bitsec-AI/sandbox",
+      "taostats_url": "https://taostats.io/subnets/60",
+      "description": "find and fix exploits in codebases"
     },
     {
       "netuid": 61,
@@ -4041,7 +4383,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Security & Privacy",
+      "website_url": "https://www.theredteam.io/",
+      "github_repo": "https://github.com/RedTeamSubnet/RedTeam",
+      "taostats_url": "https://taostats.io/subnets/61",
+      "description": "\"The RedTeam subnet by Innerworks is a decentralized platform designed to drive innovation in cybersecurity through competitive programming challenges. The subnet incentivizes miners to develop and submit code solutions to various technical challenges, with a focus on enhancing security. These solutions can be integrated into real-world products to improve their security features.\""
     },
     {
       "netuid": 62,
@@ -4106,7 +4453,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Agents & Coding",
+      "website_url": "https://www.ridges.ai/",
+      "github_repo": "https://github.com/ridgesai/ridges",
+      "taostats_url": "https://taostats.io/subnets/62",
+      "description": "Software Engineering Agents"
     },
     {
       "netuid": 63,
@@ -4175,7 +4527,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Security & Privacy",
+      "website_url": "https://www.qbittensorlabs.com/",
+      "github_repo": "https://github.com/qbittensor-labs/enigma",
+      "taostats_url": "https://taostats.io/subnets/63",
+      "description": "Breaking today to build tomorrow"
     },
     {
       "netuid": 64,
@@ -4239,7 +4596,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Inference & LLM",
+      "website_url": "https://chutes.ai",
+      "github_repo": "https://github.com/chutesai/chutes",
+      "taostats_url": "https://taostats.io/subnets/64",
+      "description": "Breakthrough Serverless Compute for AI, At Scale."
     },
     {
       "netuid": 65,
@@ -4295,7 +4657,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Inference & LLM",
+      "website_url": "https://www.trueperformancenetwork.com/",
+      "github_repo": "https://github.com/taofu-labs/true-performance-network",
+      "taostats_url": "https://taostats.io/subnets/65",
+      "description": "Distributed AI model compression & optimization engine"
     },
     {
       "netuid": 66,
@@ -4342,7 +4709,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Science & Robotics",
+      "website_url": "https://conjectures.io",
+      "github_repo": "https://github.com/conjectures-io/conjectures-validator",
+      "taostats_url": "https://taostats.io/subnets/66",
+      "description": "Incentivizing breakthroughs on decades-old open mathematical conjectures"
     },
     {
       "netuid": 67,
@@ -4427,7 +4799,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Data & Search",
+      "website_url": "https://harnyx.ai/",
+      "github_repo": "https://github.com/harnyx/harnyx",
+      "taostats_url": "https://taostats.io/subnets/67",
+      "description": "Deep research as a commodity. Faster, cheaper, traceable research — produced by a competitive swarm of miners on Bittensor SN67."
     },
     {
       "netuid": 68,
@@ -4474,7 +4851,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Science & Robotics",
+      "website_url": "https://www.metanova-labs.ai",
+      "github_repo": "https://github.com/metanova-labs/nova/",
+      "taostats_url": "https://taostats.io/subnets/68",
+      "description": "Accelerating drug discovery."
     },
     {
       "netuid": 69,
@@ -4521,7 +4903,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Data & Search",
+      "website_url": "https://www.heraldmedia.ai",
+      "github_repo": "https://github.com/HeraldMedia/herald",
+      "taostats_url": "https://taostats.io/subnets/69",
+      "description": "Incentivising Mainstream Media via PR Firms"
     },
     {
       "netuid": 70,
@@ -4577,7 +4964,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Inference & LLM",
+      "website_url": "https://www.fugalai.com",
+      "github_repo": "https://github.com/fugal-ai/fugal-subnet",
+      "taostats_url": "https://taostats.io/subnets/70",
+      "description": "Open competition to train cost-aware LLM routers, with hardware-attested benchmarks."
     },
     {
       "netuid": 71,
@@ -4633,7 +5025,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Agents & Coding",
+      "website_url": "https://leadpoet.com",
+      "github_repo": "https://github.com/leadpoet/leadpoet",
+      "taostats_url": "https://taostats.io/subnets/71",
+      "description": "Intent-driven AI for modern sales teams."
     },
     {
       "netuid": 72,
@@ -4689,7 +5086,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Agents & Coding",
+      "website_url": "https://coldev.io",
+      "github_repo": "https://github.com/natixnetwork/streetvision-subnet",
+      "taostats_url": "https://taostats.io/subnets/72",
+      "description": "Collaborative development subnet"
     },
     {
       "netuid": 73,
@@ -4736,7 +5138,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Media & Vision",
+      "website_url": "https://elenost.ai/",
+      "github_repo": null,
+      "taostats_url": "https://taostats.io/subnets/73",
+      "description": "Elenost AI is a Bittensor subnet focused on evaluating visual artificial intelligence. Its positioning emphasizes the assessment of visual intelligence, potentially supporting the measurement and improvement of computer vision and multimodal AI capabilities."
     },
     {
       "netuid": 74,
@@ -4783,7 +5190,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Agents & Coding",
+      "website_url": "https://gittensor.io",
+      "github_repo": "https://github.com/entrius/gittensor/tree/main",
+      "taostats_url": "https://taostats.io/subnets/74",
+      "description": "autonomous software development"
     },
     {
       "netuid": 75,
@@ -4863,7 +5275,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Compute & Infra",
+      "website_url": "https://hippius.com/",
+      "github_repo": "https://github.com/thenervelab/thebrain",
+      "taostats_url": "https://taostats.io/subnets/75",
+      "description": "Blockchain-backed cloud: storage, VMs, and apps with unmatched transparency, trust, and power."
     },
     {
       "netuid": 76,
@@ -4928,7 +5345,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Agents & Coding",
+      "website_url": "https://ormas.ai",
+      "github_repo": "https://github.com/heroncovelabs/ormas-subnet",
+      "taostats_url": "https://taostats.io/subnets/76",
+      "description": "Ormas is an Outcomes API for coding work on Bittensor subnet 76, in development. Clients post a change and the test that proves it; miners quote a firm price for the passing result and deliver a branch. Miners will be paid only when independent validators accept the delivery, and clients will be charged the accepted quote and nothing on a miss. Protocol, thin client, reference miner and reference validator: MIT."
     },
     {
       "netuid": 77,
@@ -4992,7 +5414,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "DeFi & Trading",
+      "website_url": "https://sn77.xyz",
+      "github_repo": "https://github.com/creativebuilds/sn77",
+      "taostats_url": "https://taostats.io/subnets/77",
+      "description": "Supply liquidity on external chains via uniswap, incentivize any project"
     },
     {
       "netuid": 78,
@@ -5039,7 +5466,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Security & Privacy",
+      "website_url": "https://sentinelsubnet.com",
+      "github_repo": "https://github.com/Ayoshiss/sentinel-subnet",
+      "taostats_url": "https://taostats.io/subnets/78",
+      "description": "Confidential MCP for AI agents. Miners run MCP servers inside Intel TDX enclaves; every answer carries a hardware attestation anyone can check."
     },
     {
       "netuid": 79,
@@ -5150,7 +5582,12 @@
             "incentive_share": 0.0939
           }
         ]
-      }
+      },
+      "category": "DeFi & Trading",
+      "website_url": "https://mvtrx.ai",
+      "github_repo": "https://github.com/taos-im/sn-79",
+      "taostats_url": "https://taostats.io/subnets/79",
+      "description": "Building a SOTA Exchange for dTAO and Beyond"
     },
     {
       "netuid": 80,
@@ -5214,7 +5651,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Science & Robotics",
+      "website_url": "https://www.openroboto.ai/",
+      "github_repo": "https://github.com/openroboto-ai/openroboto-subnet",
+      "taostats_url": "https://taostats.io/subnets/80",
+      "description": "An open competition on Bittensor for continuously improving robotics models and collecting egocentric data"
     },
     {
       "netuid": 81,
@@ -5290,7 +5732,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Training & RL",
+      "website_url": "https://www.reliqua.ai/",
+      "github_repo": "https://github.com/reliquadotai/reliquary",
+      "taostats_url": "https://taostats.io/subnets/81",
+      "description": "The RL layer of Bittensor"
     },
     {
       "netuid": 82,
@@ -5380,7 +5827,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Unclassified",
+      "website_url": "https://subnet82.com",
+      "github_repo": "https://github.com/Vora-Inc/NOAH",
+      "taostats_url": "https://taostats.io/subnets/82",
+      "description": null
     },
     {
       "netuid": 83,
@@ -5491,7 +5943,12 @@
             "incentive_share": 0.1456
           }
         ]
-      }
+      },
+      "category": "Science & Robotics",
+      "website_url": "https://cliqueai.toptensor.ai/",
+      "github_repo": "https://github.com/toptensor/CliqueAI",
+      "taostats_url": "https://taostats.io/subnets/83",
+      "description": "CliqueAI - AI-Powered Maximum Clique Solver Network"
     },
     {
       "netuid": 84,
@@ -5556,7 +6013,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Media & Vision",
+      "website_url": "https://sorenlabs.io",
+      "github_repo": "https://github.com/sorenlabsio/soren",
+      "taostats_url": "https://taostats.io/subnets/84",
+      "description": "Soren is an audio AI platform to train and serve models that speak naturally, create music, and understand sound."
     },
     {
       "netuid": 85,
@@ -5621,7 +6083,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Media & Vision",
+      "website_url": "https://vidaio.io/",
+      "github_repo": "https://github.com/vidaio-subnet/vidaio-subnet",
+      "taostats_url": "https://taostats.io/subnets/85",
+      "description": "Next-Generation Video Processing Powered By AI"
     },
     {
       "netuid": 86,
@@ -5668,7 +6135,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Unclassified",
+      "website_url": null,
+      "github_repo": null,
+      "taostats_url": "https://taostats.io/subnets/86",
+      "description": "Reach out @SteveJYY on Telegram for subnet sale."
     },
     {
       "netuid": 87,
@@ -5715,7 +6187,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Agents & Coding",
+      "website_url": "https://provenonce.ai",
+      "github_repo": null,
+      "taostats_url": "https://taostats.io/subnets/87",
+      "description": "verified execution of agentic workflows for enterprise, delivering Proof of Assurance"
     },
     {
       "netuid": 88,
@@ -5779,7 +6256,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "DeFi & Trading",
+      "website_url": "https://Investing88.ai",
+      "github_repo": "https://github.com/mobiusfund/investing",
+      "taostats_url": "https://taostats.io/subnets/88",
+      "description": "Decentralized AUM"
     },
     {
       "netuid": 89,
@@ -5849,7 +6331,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "DeFi & Trading",
+      "website_url": "https://infinitequant.app",
+      "github_repo": "https://github.com/DeltaCompute24/InfiniteQuant-Subnet",
+      "taostats_url": "https://taostats.io/subnets/89",
+      "description": "Proof of Edge - Trading signals"
     },
     {
       "netuid": 90,
@@ -5897,7 +6384,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Compute & Infra",
+      "website_url": "https://kubetee.ai",
+      "github_repo": "https://github.com/KubeTEE-AI/kubetee-subnet",
+      "taostats_url": "https://taostats.io/subnets/90",
+      "description": "KubeTEE AI Factory: Confidential Computing TEE Multi-Cluster K8s"
     },
     {
       "netuid": 91,
@@ -5962,7 +6454,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "DeFi & Trading",
+      "website_url": "https://www.cascade.industries/",
+      "github_repo": "https://github.com/TensorLink-AI/cascade",
+      "taostats_url": "https://taostats.io/subnets/91",
+      "description": "SOTA Time Series Foundation Models"
     },
     {
       "netuid": 92,
@@ -6049,7 +6546,12 @@
             "incentive_share": 0.0007
           }
         ]
-      }
+      },
+      "category": "Inference & LLM",
+      "website_url": "https://reax.co/",
+      "github_repo": "https://github.com/reaxlabs/reax-subnet",
+      "taostats_url": "https://taostats.io/subnets/92",
+      "description": "Verified decision-model inference on Bittensor."
     },
     {
       "netuid": 93,
@@ -6096,7 +6598,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Data & Search",
+      "website_url": "https://stats.bitcast.network/",
+      "github_repo": "https://github.com/bitcast-network/bitcast",
+      "taostats_url": "https://taostats.io/subnets/93",
+      "description": "The Decentralized Creators Economy"
     },
     {
       "netuid": 94,
@@ -6154,7 +6661,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Training & RL",
+      "website_url": "https://cathedral.computer/",
+      "github_repo": "https://github.com/cathedralai/cathedral-sandbox",
+      "taostats_url": "https://taostats.io/subnets/94",
+      "description": "CPU sandboxes powering reinforcement learning on Bittensor."
     },
     {
       "netuid": 95,
@@ -6201,7 +6713,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Inference & LLM",
+      "website_url": "https://actual.inc",
+      "github_repo": "https://github.com/actual-computer/actual-subnet-95",
+      "taostats_url": "https://taostats.io/subnets/95",
+      "description": "Heterogeneous inference network by Actual Computer Inc."
     },
     {
       "netuid": 96,
@@ -6273,7 +6790,12 @@
             "incentive_share": 0.0275
           }
         ]
-      }
+      },
+      "category": "Inference & LLM",
+      "website_url": "https://verathos.ai",
+      "github_repo": "https://github.com/verathos-ai/verathos",
+      "taostats_url": "https://taostats.io/subnets/96",
+      "description": "Verified AI inference and training subnet."
     },
     {
       "netuid": 97,
@@ -6338,7 +6860,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Inference & LLM",
+      "website_url": "https://theingot.ai",
+      "github_repo": "https://github.com/DendriteLabs/ingot",
+      "taostats_url": "https://taostats.io/subnets/97",
+      "description": "Open models, cast small."
     },
     {
       "netuid": 98,
@@ -6385,7 +6912,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Agents & Coding",
+      "website_url": "https://neverplayalone.ai",
+      "github_repo": "https://github.com/neverplayalone/neverplayalone_subnet",
+      "taostats_url": "https://taostats.io/subnets/98",
+      "description": "Living AI Companions that create memories alongside you"
     },
     {
       "netuid": 99,
@@ -6432,7 +6964,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Training & RL",
+      "website_url": "https://axonry.ai/",
+      "github_repo": "https://github.com/AxOrganization/axonry",
+      "taostats_url": "https://taostats.io/subnets/99",
+      "description": "New Paradigm of decentralized training"
     },
     {
       "netuid": 100,
@@ -6479,7 +7016,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Science & Robotics",
+      "website_url": "https://network.cortex.foundation",
+      "github_repo": "https://github.com/CortexLM/cortex",
+      "taostats_url": "https://taostats.io/subnets/100",
+      "description": "The open alternative to frontier AI | Efficient autonomous research"
     },
     {
       "netuid": 101,
@@ -6590,7 +7132,12 @@
             "incentive_share": 0.0037
           }
         ]
-      }
+      },
+      "category": "Data & Search",
+      "website_url": "http://tag101.ai",
+      "github_repo": "https://github.com/tag101-ai/tag101",
+      "taostats_url": "https://taostats.io/subnets/101",
+      "description": "Tag101 is a Bittensor subnet for decentralized social post tagging"
     },
     {
       "netuid": 102,
@@ -6673,7 +7220,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Training & RL",
+      "website_url": "https://connito.ai/",
+      "github_repo": "https://github.com/Connito-AI/Connito",
+      "taostats_url": "https://taostats.io/subnets/102",
+      "description": "Contributors train specialized expert modules that are aggregated into powerful AI systems, without massive centralized compute."
     },
     {
       "netuid": 103,
@@ -6738,7 +7290,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Inference & LLM",
+      "website_url": "https://terza.si",
+      "github_repo": "https://github.com/terza-labs/terza-miner",
+      "taostats_url": "https://taostats.io/subnets/103",
+      "description": "Terza Inference is a decentralized AI inference marketplace on Bittensor."
     },
     {
       "netuid": 104,
@@ -6785,7 +7342,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "DeFi & Trading",
+      "website_url": "https://taostatus.com/",
+      "github_repo": "https://github.com/taostatus/taostatus-subnet",
+      "taostats_url": "https://taostats.io/subnets/104",
+      "description": "Predictive Intelligence Layer for Bittensor"
     },
     {
       "netuid": 105,
@@ -6876,7 +7438,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Compute & Infra",
+      "website_url": "https://b1m.ai",
+      "github_repo": "https://github.com/orgs/Beam-Network/repositories",
+      "taostats_url": "https://taostats.io/subnets/105",
+      "description": "Decentralized bandwidth. A global network. Powering the open internet."
     },
     {
       "netuid": 106,
@@ -6938,7 +7505,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Compute & Infra",
+      "website_url": "https://nodexo.ai",
+      "github_repo": "https://github.com/nodexo-ai/nodexo",
+      "taostats_url": "https://taostats.io/subnets/106",
+      "description": "tokenized ai compute"
     },
     {
       "netuid": 107,
@@ -7002,7 +7574,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Science & Robotics",
+      "website_url": "https://theminos.ai",
+      "github_repo": "https://github.com/minos-protocol/minos_subnet",
+      "taostats_url": "https://taostats.io/subnets/107",
+      "description": "The Foundational Layer of Genomics"
     },
     {
       "netuid": 108,
@@ -7067,7 +7644,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Compute & Infra",
+      "website_url": "https://www.chipforge.io/",
+      "github_repo": "https://github.com/TatsuProject/ChipForge_SN108",
+      "taostats_url": "https://taostats.io/subnets/108",
+      "description": "ChipForge decentralizes silicon design. Miners anywhere compete to build chips that accelerate AI, scored on real AI models."
     },
     {
       "netuid": 109,
@@ -7114,7 +7696,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Unclassified",
+      "website_url": null,
+      "github_repo": null,
+      "taostats_url": "https://taostats.io/subnets/109",
+      "description": null
     },
     {
       "netuid": 110,
@@ -7179,7 +7766,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Compute & Infra",
+      "website_url": "https://www.green-compute.com/",
+      "github_repo": null,
+      "taostats_url": "https://taostats.io/subnets/110",
+      "description": "Enterprise Inference Hardware, 100% Green Energy"
     },
     {
       "netuid": 111,
@@ -7235,7 +7827,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Science & Robotics",
+      "website_url": null,
+      "github_repo": "https://github.com/DeSciClaims/Claims",
+      "taostats_url": "https://taostats.io/subnets/111",
+      "description": "Turning scientific literature into a structured claim-evidence graph"
     },
     {
       "netuid": 112,
@@ -7282,7 +7879,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Science & Robotics",
+      "website_url": "https://thormachines.ai/",
+      "github_repo": null,
+      "taostats_url": "https://taostats.io/subnets/112",
+      "description": "Home of Open Source Robotics."
     },
     {
       "netuid": 113,
@@ -7329,7 +7931,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Agents & Coding",
+      "website_url": "https://elobrowser.com",
+      "github_repo": "https://github.com/elobrowser/subnet113",
+      "taostats_url": "https://taostats.io/subnets/113",
+      "description": "The browser built for AI agents, made faster by a incentivized network racing on speed."
     },
     {
       "netuid": 114,
@@ -7394,7 +8001,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Agents & Coding",
+      "website_url": "https://bitts.io",
+      "github_repo": "https://github.com/DendriteHQ/SOMA",
+      "taostats_url": "https://taostats.io/subnets/114",
+      "description": "Agents owned by no one, open to everyone."
     },
     {
       "netuid": 115,
@@ -7441,7 +8053,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Media & Vision",
+      "website_url": null,
+      "github_repo": "https://github.com/moirai115/MoirAI",
+      "taostats_url": "https://taostats.io/subnets/115",
+      "description": "An evolving AIGC Harness for creators & agents.From idea to finished work."
     },
     {
       "netuid": 116,
@@ -7506,7 +8123,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Science & Robotics",
+      "website_url": "https://carbonphysics.ai",
+      "github_repo": "https://github.com/carbonphysicsai/Carbon",
+      "taostats_url": "https://taostats.io/subnets/116",
+      "description": "Transforming engineering simulations through machine learning"
     },
     {
       "netuid": 117,
@@ -7573,7 +8195,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Media & Vision",
+      "website_url": "https://everyframe.studio/",
+      "github_repo": "https://github.com/everyframe-studios/everyframe-miner",
+      "taostats_url": "https://taostats.io/subnets/117",
+      "description": "Every frame gets craft"
     },
     {
       "netuid": 118,
@@ -7637,7 +8264,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Agents & Coding",
+      "website_url": "https://heyditto.ai",
+      "github_repo": "https://github.com/orgs/ditto-assistant/repositories",
+      "taostats_url": "https://taostats.io/subnets/118",
+      "description": "Open-Source Claude Cowork"
     },
     {
       "netuid": 119,
@@ -7684,7 +8316,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Training & RL",
+      "website_url": null,
+      "github_repo": "https://github.com/capabilityforge-next/capabilityforge",
+      "taostats_url": "https://taostats.io/subnets/119",
+      "description": "CapabilityForge Next rewards traceable training-data improvements that measurably enhance the accuracy, reasoning, clarity, age appropriateness, and safety of learning-oriented AI through reproducible evaluation."
     },
     {
       "netuid": 120,
@@ -7749,7 +8386,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Training & RL",
+      "website_url": "https://www.affine.io",
+      "github_repo": "https://github.com/AffineFoundation/affine",
+      "taostats_url": "https://taostats.io/subnets/120",
+      "description": "Reason Mining"
     },
     {
       "netuid": 121,
@@ -7796,7 +8438,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Agents & Coding",
+      "website_url": "https://www.sundaebar.ai/",
+      "github_repo": "https://github.com/sundae-bar/bittensor-subnet",
+      "taostats_url": "https://taostats.io/subnets/121",
+      "description": "An enterprise AI platform that turns real business needs into ready-to-use AI solutions."
     },
     {
       "netuid": 122,
@@ -7861,7 +8508,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Compute & Infra",
+      "website_url": "https://cookingtao.com/",
+      "github_repo": "https://github.com/CookingTao",
+      "taostats_url": "https://taostats.io/subnets/122",
+      "description": "Democratizing Bittensor Mining."
     },
     {
       "netuid": 123,
@@ -7939,7 +8591,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "DeFi & Trading",
+      "website_url": "https://mantis123.com",
+      "github_repo": "https://github.com/Barbariandev/MANTIS",
+      "taostats_url": "https://taostats.io/subnets/123",
+      "description": "Incentivizing cooperative prediction"
     },
     {
       "netuid": 124,
@@ -8007,7 +8664,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Unclassified",
+      "website_url": "https://www.swarm124.com",
+      "github_repo": "https://github.com/swarm-subnet/swarm",
+      "taostats_url": "https://taostats.io/subnets/124",
+      "description": null
     },
     {
       "netuid": 125,
@@ -8072,7 +8734,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Training & RL",
+      "website_url": "https://refinery125.com",
+      "github_repo": "https://github.com/Barbariandev/refinery",
+      "taostats_url": "https://taostats.io/subnets/125",
+      "description": "Incentivizing the improvement of the algorithms behind a pretraining run"
     },
     {
       "netuid": 126,
@@ -8128,7 +8795,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Media & Vision",
+      "website_url": "https://attelier.ai",
+      "github_repo": "https://github.com/attelierai/attelierai_subnet/",
+      "taostats_url": "https://taostats.io/subnets/126",
+      "description": "Decentralized Generative Video Platform"
     },
     {
       "netuid": 127,
@@ -8198,7 +8870,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Inference & LLM",
+      "website_url": "https://zils.ai",
+      "github_repo": "https://github.com/ooo-hq/zils",
+      "taostats_url": "https://taostats.io/subnets/127",
+      "description": "Small, fast decision models that replace expensive LLM calls. Miners compete to train the best open model."
     },
     {
       "netuid": 128,
@@ -8262,7 +8939,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Compute & Infra",
+      "website_url": "https://ByteLeap.ai",
+      "github_repo": "https://github.com/byteleapai/byteleap-Miner",
+      "taostats_url": "https://taostats.io/subnets/128",
+      "description": "Pioneering the Future of Cloud & Blockchain"
     },
     {
       "netuid": 129,
@@ -8309,7 +8991,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Training & RL",
+      "website_url": "https://www.microtensor.cloud/",
+      "github_repo": "https://github.com/microtensor-io/microtensor-subnet",
+      "taostats_url": "https://taostats.io/subnets/129",
+      "description": "Task-specific small models that match frontier quality at a fraction of the cost, with proof. Miners fine-tune specialists; validators test them on hidden, rotating tasks and re-run their calls, so every published score is a verified measurement, not a claim."
     },
     {
       "netuid": 130,
@@ -8365,7 +9052,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Compute & Infra",
+      "website_url": "https://atlasbox.cloud",
+      "github_repo": "https://github.com/atlas-compute/atlas-compute",
+      "taostats_url": "https://taostats.io/subnets/130",
+      "description": "Dedicated-core CPU servers on vetted physical hardware."
     },
     {
       "netuid": 131,
@@ -8430,7 +9122,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Science & Robotics",
+      "website_url": "https://unidroid.ai",
+      "github_repo": "https://github.com/Unidroid-AI/unidroid-subnet",
+      "taostats_url": "https://taostats.io/subnets/131",
+      "description": "Real and synthetic robotics datasets, plus rewarded challenges for post-training robot brains. Physical AI."
     },
     {
       "netuid": 132,
@@ -8500,7 +9197,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Inference & LLM",
+      "website_url": "https://kitani.ai/",
+      "github_repo": "https://github.com/kitani-inc/kitani-subnet",
+      "taostats_url": "https://taostats.io/subnets/132",
+      "description": "Uncensored language models for kitani.ai"
     },
     {
       "netuid": 133,
@@ -8547,7 +9249,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Inference & LLM",
+      "website_url": "https://signtech.ai/",
+      "github_repo": "https://github.com/Signtech-Lab/signet-subnet",
+      "taostats_url": "https://taostats.io/subnets/133",
+      "description": "Signet combines advanced AI and linguistic research to deliver translation with nuance, context, and clarity."
     },
     {
       "netuid": 134,
@@ -8594,7 +9301,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Unclassified",
+      "website_url": null,
+      "github_repo": null,
+      "taostats_url": "https://taostats.io/subnets/134",
+      "description": null
     },
     {
       "netuid": 135,
@@ -8650,7 +9362,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Compute & Infra",
+      "website_url": "https://layer1compute.com",
+      "github_repo": "https://github.com/layer1compute/layer1",
+      "taostats_url": "https://taostats.io/subnets/135",
+      "description": "The physical layer of Bittensor"
     },
     {
       "netuid": 136,
@@ -8697,7 +9414,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Unclassified",
+      "website_url": null,
+      "github_repo": null,
+      "taostats_url": "https://taostats.io/subnets/136",
+      "description": null
     },
     {
       "netuid": 137,
@@ -8744,7 +9466,12 @@
           }
         ],
         "clustered_ips": []
-      }
+      },
+      "category": "Inference & LLM",
+      "website_url": "https://prexonai.com",
+      "github_repo": "https://github.com/prexon-ai/prexon-subnet",
+      "taostats_url": "https://taostats.io/subnets/137",
+      "description": "A Bittensor subnet for training and evaluating draft heads for speculative decoding."
     }
   ]
 }
