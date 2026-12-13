@@ -73,3 +73,64 @@ body {
 .animate-modal-in {
   animation: modalIn 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+
+@keyframes radarSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-radar-spin {
+  transform-origin: 400px 200px;
+  animation: radarSpin 16s linear infinite;
+}
+
+@keyframes nodeFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-node-float {
+  animation: nodeFloat 5.5s ease-in-out infinite;
+}
+
+.animate-node-float:hover {
+  animation-play-state: paused;
+}
+
+@keyframes hubPulse {
+  0% {
+    r: 34;
+    opacity: 0.4;
+  }
+  100% {
+    r: 68;
+    opacity: 0;
+  }
+}
+
+.animate-hub-pulse {
+  animation: hubPulse 3.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes bubbleEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-bubble-enter {
+  animation: bubbleEnter 320ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}

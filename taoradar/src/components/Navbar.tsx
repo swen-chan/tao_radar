@@ -79,8 +79,8 @@ export function Navbar({ meta }: NavbarProps) {
           <span className="text-[15px] font-semibold tracking-[-0.02em] text-[#F0F6FC]">
             TaoRadar
           </span>
-          <span className="hidden rounded border border-white/[0.08] bg-white/[0.03] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#8B949E] sm:inline-block">
-            {meta.version || 'v2'}
+          <span className="hidden rounded border border-white/[0.08] bg-white/[0.03] px-1.5 py-0.5 font-mono text-[10px] tracking-wider text-[#8B949E] sm:inline-block">
+            v0.1
           </span>
         </div>
 

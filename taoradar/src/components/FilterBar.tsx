@@ -134,7 +134,7 @@ export function FilterBar({
                 className="h-1.5 w-1.5 rounded-full"
                 style={{ backgroundColor: dotColor, opacity: selected ? 1 : 0.7 }}
               />
-              <span>{cat}</span>
+              <span>{cat === 'Unclassified' ? 'Other' : cat}</span>
               <span className="font-mono text-[10px] text-[#6E7681] tabular-nums">
                 {count}
               </span>

@@ -20,32 +20,32 @@ interface EcosystemMapProps {
 }
 
 // Curated Bittensor AI value-chain links between sectors
-const SECTOR_EDGES: [SubnetCategory, SubnetCategory][] = [
-  ['Compute & Infra', 'Inference & LLM'],
-  ['Compute & Infra', 'Training & RL'],
-  ['Training & RL', 'Inference & LLM'],
-  ['Training & RL', 'Agents & Coding'],
-  ['Inference & LLM', 'Agents & Coding'],
-  ['Data & Search', 'Training & RL'],
-  ['Data & Search', 'DeFi & Trading'],
-  ['Security & Privacy', 'Agents & Coding'],
-  ['Inference & LLM', 'Media & Vision'],
-  ['Training & RL', 'Science & Robotics'],
-  ['Compute & Infra', 'Science & Robotics'],
+const SECTOR_EDGES: { from: SubnetCategory; to: SubnetCategory; dur: number }[] = [
+  { from: 'Compute & Infra', to: 'Inference & LLM', dur: 4.2 },
+  { from: 'Compute & Infra', to: 'Training & RL', dur: 5.0 },
+  { from: 'Training & RL', to: 'Inference & LLM', dur: 4.6 },
+  { from: 'Training & RL', to: 'Agents & Coding', dur: 5.4 },
+  { from: 'Inference & LLM', to: 'Agents & Coding', dur: 4.8 },
+  { from: 'Data & Search', to: 'Training & RL', dur: 5.8 },
+  { from: 'Data & Search', to: 'DeFi & Trading', dur: 6.2 },
+  { from: 'Security & Privacy', to: 'Agents & Coding', dur: 5.2 },
+  { from: 'Inference & LLM', to: 'Media & Vision', dur: 4.4 },
+  { from: 'Training & RL', to: 'Science & Robotics', dur: 5.6 },
+  { from: 'Compute & Infra', to: 'Science & Robotics', dur: 6.0 },
 ];
 
-// Clean deterministic orbital positions in an 800x400 SVG canvas
+// Balanced constellation layout in 800x400 SVG canvas (ample spacing so zero bubbles collide)
 const SECTOR_COORDS: Record<SubnetCategory, { x: number; y: number }> = {
-  'Inference & LLM': { x: 255, y: 112 },
-  'Compute & Infra': { x: 545, y: 112 },
-  'Training & RL': { x: 400, y: 74 },
-  'Agents & Coding': { x: 145, y: 205 },
-  'DeFi & Trading': { x: 655, y: 205 },
-  'Data & Search': { x: 245, y: 300 },
-  'Science & Robotics': { x: 555, y: 300 },
-  'Media & Vision': { x: 145, y: 92 },
-  'Security & Privacy': { x: 400, y: 332 },
-  Unclassified: { x: 675, y: 95 },
+  'Training & RL': { x: 400, y: 66 },
+  'Inference & LLM': { x: 248, y: 112 },
+  'Compute & Infra': { x: 552, y: 112 },
+  'Media & Vision': { x: 118, y: 86 },
+  Unclassified: { x: 688, y: 86 },
+  'Agents & Coding': { x: 146, y: 214 },
+  'DeFi & Trading': { x: 654, y: 214 },
+  'Data & Search': { x: 248, y: 318 },
+  'Science & Robotics': { x: 552, y: 318 },
+  'Security & Privacy': { x: 400, y: 340 },
 };
 
 interface PackedNode {
@@ -64,19 +64,17 @@ function packSubnets(items: SubnetRecord[]): PackedNode[] {
   const maxMc = Math.max(...sorted.map((s) => s.market_cap_usd ?? 0), 1);
   const count = sorted.length;
 
-  // Scale radius bounds by item count so canvas stays airy and readable
-  const maxR = count <= 10 ? 54 : count <= 18 ? 46 : 40;
-  const minR = count <= 10 ? 18 : count <= 18 ? 15 : 13;
+  const maxR = count <= 10 ? 54 : count <= 18 ? 46 : 41;
+  const minR = count <= 10 ? 20 : count <= 18 ? 17 : 15;
 
   const radii = sorted.map((s) => {
     const mc = Math.max(0, s.market_cap_usd ?? 0);
-    // Area-proportional: radius ~ sqrt(mc)
     return minR + Math.sqrt(mc / maxMc) * (maxR - minR);
   });
 
   const cx = 400;
   const cy = 200;
-  const padding = 8;
+  const padding = 9;
   const placed: PackedNode[] = [];
 
   for (let i = 0; i < sorted.length; i++) {
@@ -90,18 +88,17 @@ function packSubnets(items: SubnetRecord[]): PackedNode[] {
     let bestY = cy;
     let found = false;
 
-    // Golden-angle Archimedean spiral search, slightly wider horizontally for 800x400 canvas
     for (let step = 1; step < 900; step++) {
       const angle = step * 0.42 + i * 2.39996;
-      const dist = 10 + step * 0.42;
+      const dist = 12 + step * 0.42;
       const candX = cx + Math.cos(angle) * dist * 1.48;
       const candY = cy + Math.sin(angle) * dist * 0.88;
 
       if (
-        candX - r < 24 ||
-        candX + r > 776 ||
-        candY - r < 24 ||
-        candY + r > 376
+        candX - r < 26 ||
+        candX + r > 774 ||
+        candY - r < 26 ||
+        candY + r > 374
       ) {
         continue;
       }
@@ -193,9 +190,9 @@ export function EcosystemMap({
     const set = new Set<SubnetCategory>();
     if (!hoveredSector) return set;
     set.add(hoveredSector);
-    for (const [a, b] of SECTOR_EDGES) {
-      if (a === hoveredSector) set.add(b);
-      if (b === hoveredSector) set.add(a);
+    for (const edge of SECTOR_EDGES) {
+      if (edge.from === hoveredSector) set.add(edge.to);
+      if (edge.to === hoveredSector) set.add(edge.from);
     }
     return set;
   }, [hoveredSector]);
@@ -212,6 +209,9 @@ export function EcosystemMap({
   const hoveredSectorInfo = hoveredSector
     ? sectorStats.map.get(hoveredSector)
     : null;
+
+  const displaySectorTitle = (cat: SubnetCategory) =>
+    cat === 'Unclassified' ? 'Other (Unclassified)' : cat;
 
   return (
     <section className="flex flex-col overflow-hidden rounded-xl border border-white/[0.08] bg-[#11141B]">
@@ -237,7 +237,7 @@ export function EcosystemMap({
                 style={{ backgroundColor: CATEGORY_ACCENT[activeCategory] }}
               />
               <h2 className="text-[13px] font-semibold text-[#F0F6FC]">
-                {activeCategory}
+                {displaySectorTitle(activeCategory)}
               </h2>
               <span className="font-mono text-[11px] text-[#8B949E] tabular-nums">
                 {activeSectorInfo?.items.length ?? 0} subnets · MC{' '}
@@ -246,14 +246,18 @@ export function EcosystemMap({
             </>
           ) : (
             <>
-              <h2 className="text-[12px] font-medium uppercase tracking-[0.06em] text-[#C9D1D9]">
-                Bittensor Ecosystem Map
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#34D399] opacity-55" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#34D399]" />
+              </span>
+              <h2 className="text-[12px] font-medium uppercase tracking-[0.06em] text-[#E6EDF3]">
+                Bittensor Live Ecosystem Map
               </h2>
               <InfoTooltip
                 term="MC"
                 custom={{
-                  title: '全网生态交互网络图',
-                  body: '按子网提供的核心 AI 服务/商品划分 10 大赛道并连接产业链关系。节点面积与流通市值（MC）成正比：点击任意赛道可下钻查看内部所有子网，点击子网气泡直接进入官网。',
+                  title: '全网生态动态网络图',
+                  body: '按子网提供的核心 AI 服务/商品聚合为 9 大业务赛道 + Other（未分类/空简介子网），并实时流动展示产业链上下游关联。气泡面积与流通市值（MC）成正比：点击赛道下钻查看所有子网，点击子网气泡直接跳转官网。',
                 }}
                 iconOnly
               />
@@ -273,60 +277,129 @@ export function EcosystemMap({
             </button>
           ) : (
             <span className="font-mono text-[11px] text-[#6E7681]">
-              Bubble size ∝ Market Cap · Click sector to explore
+              Area ∝ Market Cap · Click sector to drill down
             </span>
           )}
         </div>
       </div>
 
       {/* Main Interactive SVG Canvas */}
-      <div className="relative flex-1 bg-[#0C0F15]">
-        {/* Subtle technical dot grid background */}
+      <div className="relative flex-1 overflow-hidden bg-[#0A0D13]">
+        {/* Ambient radial depth vignette */}
         <div
-          className="pointer-events-none absolute inset-0 opacity-35"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(circle at 50% 50%, rgba(52, 211, 153, 0.055) 0%, rgba(17, 20, 27, 0.25) 48%, rgba(10, 12, 16, 0.85) 100%)',
+          }}
+        />
+        {/* Subtle technical dot matrix */}
+        <div
+          className="pointer-events-none absolute inset-0 opacity-30"
           style={{
             backgroundImage:
-              'radial-gradient(rgba(255,255,255,0.09) 1px, transparent 1px)',
-            backgroundSize: '24px 24px',
+              'radial-gradient(rgba(255,255,255,0.12) 0.85px, transparent 0.85px)',
+            backgroundSize: '26px 26px',
           }}
         />
 
         <svg
           viewBox="0 0 800 400"
-          className="relative z-10 h-[320px] w-full select-none sm:h-[370px]"
+          className="relative z-10 h-[330px] w-full select-none sm:h-[380px]"
           role="img"
           aria-label={
             activeCategory
               ? `${activeCategory} subnet market cap network`
-              : 'Bittensor ecosystem sector network map'
+              : 'Bittensor live ecosystem sector network map'
           }
         >
+          <defs>
+            {/* Radar Sweep Conic-Like Wedge Gradient */}
+            <linearGradient id="radarSweepBeam" x1="400" y1="200" x2="540" y2="55" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#34D399" stopOpacity="0.16" />
+              <stop offset="65%" stopColor="#34D399" stopOpacity="0.04" />
+              <stop offset="100%" stopColor="#34D399" stopOpacity="0" />
+            </linearGradient>
+
+            {/* Hub Core Gradient */}
+            <radialGradient id="hubOrbGrad" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stopColor="#1F2937" />
+              <stop offset="60%" stopColor="#11141B" />
+              <stop offset="100%" stopColor="#090C11" />
+            </radialGradient>
+
+            {/* Soft Glow Filter for hovered/active elements */}
+            <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+
+            {/* Per-category dimensional radial gradients */}
+            {CATEGORY_ORDER.map((cat) => {
+              const color = CATEGORY_ACCENT[cat];
+              const safeId = `orb-${cat.replace(/[^a-zA-Z0-9]/g, '')}`;
+              return (
+                <radialGradient key={safeId} id={safeId} cx="32%" cy="28%" r="72%">
+                  <stop offset="0%" stopColor={color} stopOpacity="0.30" />
+                  <stop offset="58%" stopColor="#131822" stopOpacity="0.92" />
+                  <stop offset="100%" stopColor="#0B0E14" stopOpacity="0.98" />
+                </radialGradient>
+              );
+            })}
+          </defs>
+
           {!activeCategory ? (
-            /* ================= LEVEL 1: MACRO SECTOR NETWORK ================= */
+            /* ================= LEVEL 1: DYNAMIC MACRO SECTOR NETWORK ================= */
             <g>
-              {/* Subtle concentric radar rings */}
+              {/* Concentric telemetry radar rings */}
               <circle
                 cx="400"
                 cy="200"
-                r="110"
+                r="92"
                 fill="none"
-                stroke="rgba(255,255,255,0.035)"
-                strokeDasharray="3 4"
+                stroke="rgba(255,255,255,0.045)"
+                strokeDasharray="2 5"
               />
               <circle
                 cx="400"
                 cy="200"
-                r="185"
+                r="165"
                 fill="none"
-                stroke="rgba(255,255,255,0.03)"
-                strokeDasharray="3 5"
+                stroke="rgba(255,255,255,0.04)"
+                strokeDasharray="3 6"
+              />
+              <circle
+                cx="400"
+                cy="200"
+                r="245"
+                fill="none"
+                stroke="rgba(255,255,255,0.025)"
               />
 
-              {/* Root-to-sector radial spokes */}
+              {/* Rotating ambient radar sweep beam */}
+              <g className="animate-radar-spin">
+                <path
+                  d="M 400 200 L 400 18 A 182 182 0 0 1 555 105 Z"
+                  fill="url(#radarSweepBeam)"
+                />
+                <line
+                  x1="400"
+                  y1="200"
+                  x2="555"
+                  y2="105"
+                  stroke="#34D399"
+                  strokeOpacity="0.22"
+                  strokeWidth="1"
+                />
+              </g>
+
+              {/* Root-to-sector radial links */}
               {sectorStats.list.map(({ category }) => {
                 const pos = SECTOR_COORDS[category];
-                const isLit =
-                  !hoveredSector || connectedSectors.has(category);
+                const isLit = !hoveredSector || connectedSectors.has(category);
                 return (
                   <line
                     key={`root-${category}`}
@@ -337,66 +410,96 @@ export function EcosystemMap({
                     stroke={
                       hoveredSector === category
                         ? CATEGORY_ACCENT[category]
-                        : 'rgba(255,255,255,0.07)'
+                        : 'rgba(255,255,255,0.075)'
                     }
-                    strokeOpacity={isLit ? 0.45 : 0.08}
-                    strokeWidth={hoveredSector === category ? 1.5 : 1}
+                    strokeOpacity={isLit ? 0.5 : 0.08}
+                    strokeWidth={hoveredSector === category ? 1.5 : 0.9}
                     className="transition-all duration-200"
                   />
                 );
               })}
 
-              {/* Inter-sector ecosystem value-chain edges */}
-              {SECTOR_EDGES.map(([a, b]) => {
-                const pa = SECTOR_COORDS[a];
-                const pb = SECTOR_COORDS[b];
+              {/* Inter-sector ecosystem value-chain curves + animated data pulses */}
+              {SECTOR_EDGES.map((edge, idx) => {
+                const pa = SECTOR_COORDS[edge.from];
+                const pb = SECTOR_COORDS[edge.to];
                 const isActiveEdge =
-                  hoveredSector === a || hoveredSector === b;
+                  hoveredSector === edge.from || hoveredSector === edge.to;
                 const isDimmed = hoveredSector !== null && !isActiveEdge;
                 const mx = (pa.x + pb.x) / 2;
-                const my = (pa.y + pb.y) / 2 - 14;
+                const my = (pa.y + pb.y) / 2 - 16;
+                const pathD = `M ${pa.x} ${pa.y} Q ${mx} ${my} ${pb.x} ${pb.y}`;
+                const pulseColor = isActiveEdge
+                  ? CATEGORY_ACCENT[hoveredSector!]
+                  : CATEGORY_ACCENT[edge.from];
+
                 return (
-                  <path
-                    key={`${a}-${b}`}
-                    d={`M ${pa.x} ${pa.y} Q ${mx} ${my} ${pb.x} ${pb.y}`}
-                    fill="none"
-                    stroke={
-                      isActiveEdge
-                        ? CATEGORY_ACCENT[hoveredSector!]
-                        : 'rgba(255,255,255,0.1)'
-                    }
-                    strokeOpacity={isDimmed ? 0.06 : isActiveEdge ? 0.65 : 0.22}
-                    strokeWidth={isActiveEdge ? 1.6 : 1}
-                    strokeDasharray={isActiveEdge ? undefined : '3 3'}
-                    className="transition-all duration-200"
-                  />
+                  <g key={`${edge.from}-${edge.to}`}>
+                    <path
+                      d={pathD}
+                      fill="none"
+                      stroke={
+                        isActiveEdge
+                          ? CATEGORY_ACCENT[hoveredSector!]
+                          : 'rgba(255,255,255,0.12)'
+                      }
+                      strokeOpacity={isDimmed ? 0.05 : isActiveEdge ? 0.72 : 0.24}
+                      strokeWidth={isActiveEdge ? 1.6 : 1}
+                      strokeDasharray={isActiveEdge ? undefined : '3 4'}
+                      className="transition-all duration-200"
+                    />
+                    {!isDimmed && (
+                      <circle
+                        r={isActiveEdge ? 2.4 : 1.7}
+                        fill={pulseColor}
+                        fillOpacity={isActiveEdge ? 0.95 : 0.55}
+                      >
+                        <animateMotion
+                          dur={`${edge.dur}s`}
+                          begin={`${(idx * 0.45).toFixed(2)}s`}
+                          repeatCount="indefinite"
+                          path={pathD}
+                        />
+                      </circle>
+                    )}
+                  </g>
                 );
               })}
 
-              {/* Central Bittensor Root Hub */}
+              {/* Central Bittensor Root Hub with expanding pulse */}
               <g>
                 <circle
                   cx={400}
                   cy={200}
                   r={34}
-                  fill="#11141B"
-                  stroke="rgba(255,255,255,0.18)"
-                  strokeWidth="1.5"
+                  fill="none"
+                  stroke="#34D399"
+                  strokeWidth="1.2"
+                  className="animate-hub-pulse"
                 />
                 <circle
                   cx={400}
                   cy={200}
-                  r={27}
+                  r={36}
+                  fill="url(#hubOrbGrad)"
+                  stroke="rgba(255,255,255,0.22)"
+                  strokeWidth="1.4"
+                />
+                <circle
+                  cx={400}
+                  cy={200}
+                  r={29}
                   fill="none"
-                  stroke="rgba(52,211,153,0.22)"
+                  stroke="rgba(52,211,153,0.28)"
                   strokeWidth="1"
+                  strokeDasharray="2 3"
                 />
                 <text
                   x={400}
                   y={197}
                   textAnchor="middle"
                   fill="#F0F6FC"
-                  fontSize="15"
+                  fontSize="14.5"
                   fontWeight="600"
                   fontFamily="JetBrains Mono, monospace"
                 >
@@ -406,25 +509,26 @@ export function EcosystemMap({
                   x={400}
                   y={213}
                   textAnchor="middle"
-                  fill="#8B949E"
+                  fill="#34D399"
                   fontSize="9.5"
+                  fontWeight="500"
                   fontFamily="JetBrains Mono, monospace"
                 >
                   {formatUsdCompact(totalMcUsd)}
                 </text>
               </g>
 
-              {/* 10 Sector Nodes (size proportional to sqrt(sector MC)) */}
-              {sectorStats.list.map(({ category, items, mcUsd }) => {
+              {/* 10 Sector Orbs (every single orb clearly named — NEVER bare numbers!) */}
+              {sectorStats.list.map(({ category, items, mcUsd }, idx) => {
                 const pos = SECTOR_COORDS[category];
                 const color = CATEGORY_ACCENT[category];
+                const safeGradId = `orb-${category.replace(/[^a-zA-Z0-9]/g, '')}`;
                 const r =
-                  26 +
-                  Math.sqrt(mcUsd / sectorStats.maxSectorMc) * 22;
+                  28 + Math.sqrt(mcUsd / sectorStats.maxSectorMc) * 20;
                 const isHovered = hoveredSector === category;
                 const isRelated =
                   !hoveredSector || connectedSectors.has(category);
-                const labelOutside = r < 33;
+                const shortName = CATEGORY_SHORT[category];
 
                 return (
                   <g
@@ -437,111 +541,83 @@ export function EcosystemMap({
                       setHoveredSector(null);
                     }}
                     className="cursor-pointer transition-opacity duration-200"
-                    style={{ opacity: isRelated ? 1 : 0.25 }}
+                    style={{ opacity: isRelated ? 1 : 0.22 }}
                   >
-                    {/* Subtle outer glow on hover */}
-                    {isHovered && (
-                      <circle
-                        r={r + 7}
-                        fill={color}
-                        fillOpacity="0.10"
-                        stroke={color}
-                        strokeOpacity="0.35"
-                        strokeWidth="1"
-                      />
-                    )}
-
-                    {/* Main Sector Bubble */}
-                    <circle
-                      r={r}
-                      fill="#11141B"
-                      stroke={color}
-                      strokeOpacity={isHovered ? 0.9 : 0.52}
-                      strokeWidth={isHovered ? 2 : 1.3}
-                    />
-                    <circle
-                      r={Math.max(r - 2, 4)}
-                      fill={color}
-                      fillOpacity={isHovered ? 0.16 : 0.08}
-                    />
-
-                    {/* Orbiting micro-dots for up to 12 member subnets colored by Risk */}
-                    {items.slice(0, 12).map((sub, idx) => {
-                      const angle =
-                        (idx / Math.min(items.length, 12)) * Math.PI * 2 -
-                        Math.PI / 2;
-                      const dx = Math.cos(angle) * (r + 3.5);
-                      const dy = Math.sin(angle) * (r + 3.5);
-                      const dotColor =
-                        RISK_STYLES[sub.risk_level]?.dot ?? '#8B949E';
-                      return (
+                    <g
+                      className="animate-node-float"
+                      style={{ animationDelay: `${(idx * 0.45).toFixed(2)}s` }}
+                    >
+                      {/* Hover halo */}
+                      {isHovered && (
                         <circle
-                          key={sub.netuid}
-                          cx={dx}
-                          cy={dy}
-                          r={1.7}
-                          fill={dotColor}
-                          fillOpacity={isHovered ? 0.95 : 0.65}
+                          r={r + 8}
+                          fill={color}
+                          fillOpacity="0.12"
+                          stroke={color}
+                          strokeOpacity="0.45"
+                          strokeWidth="1.1"
+                          filter="url(#softGlow)"
                         />
-                      );
-                    })}
+                      )}
 
-                    {/* Sector Label & MC */}
-                    {labelOutside ? (
-                      <>
-                        <text
-                          y={3.5}
-                          textAnchor="middle"
-                          fill="#F0F6FC"
-                          fontSize="10"
-                          fontWeight="600"
-                          fontFamily="JetBrains Mono, monospace"
-                        >
-                          {items.length}
-                        </text>
-                        <text
-                          y={r + 14}
-                          textAnchor="middle"
-                          fill="#E6EDF3"
-                          fontSize="9.5"
-                          fontWeight="500"
-                          fontFamily="Inter, sans-serif"
-                        >
-                          {CATEGORY_SHORT[category]}
-                        </text>
-                        <text
-                          y={r + 25}
-                          textAnchor="middle"
-                          fill="#8B949E"
-                          fontSize="8.5"
-                          fontFamily="JetBrains Mono, monospace"
-                        >
-                          {formatUsdCompact(mcUsd)}
-                        </text>
-                      </>
-                    ) : (
-                      <>
-                        <text
-                          y={-3}
-                          textAnchor="middle"
-                          fill="#F0F6FC"
-                          fontSize="10.5"
-                          fontWeight="600"
-                          fontFamily="Inter, sans-serif"
-                        >
-                          {CATEGORY_SHORT[category]}
-                        </text>
-                        <text
-                          y={10}
-                          textAnchor="middle"
-                          fill="#8B949E"
-                          fontSize="8.8"
-                          fontFamily="JetBrains Mono, monospace"
-                        >
-                          {items.length} · {formatUsdCompact(mcUsd)}
-                        </text>
-                      </>
-                    )}
+                      {/* Dimensional glass orb */}
+                      <circle
+                        r={r}
+                        fill={`url(#${safeGradId})`}
+                        stroke={color}
+                        strokeOpacity={isHovered ? 0.95 : 0.55}
+                        strokeWidth={isHovered ? 1.9 : 1.25}
+                      />
+                      {/* Specular inner rim */}
+                      <circle
+                        r={r - 2.2}
+                        fill="none"
+                        stroke="rgba(255,255,255,0.08)"
+                        strokeWidth="0.75"
+                      />
+
+                      {/* Subtle orbiting risk-colored micro-dots around rim */}
+                      {items.slice(0, 12).map((sub, sIdx) => {
+                        const angle =
+                          (sIdx / Math.min(items.length, 12)) * Math.PI * 2 -
+                          Math.PI / 2;
+                        const dx = Math.cos(angle) * (r + 4);
+                        const dy = Math.sin(angle) * (r + 4);
+                        const dotColor =
+                          RISK_STYLES[sub.risk_level]?.dot ?? '#8B949E';
+                        return (
+                          <circle
+                            key={sub.netuid}
+                            cx={dx}
+                            cy={dy}
+                            r={1.7}
+                            fill={dotColor}
+                            fillOpacity={isHovered ? 0.95 : 0.62}
+                          />
+                        );
+                      })}
+
+                      {/* Crisp readable Category Name + MC · count inside EVERY orb */}
+                      <text
+                        y={-3}
+                        textAnchor="middle"
+                        fill="#F0F6FC"
+                        fontSize={r >= 35 ? '11' : '9.8'}
+                        fontWeight="600"
+                        fontFamily="Inter, sans-serif"
+                      >
+                        {shortName}
+                      </text>
+                      <text
+                        y={10}
+                        textAnchor="middle"
+                        fill="#9DA7B3"
+                        fontSize={r >= 35 ? '9' : '8.2'}
+                        fontFamily="JetBrains Mono, monospace"
+                      >
+                        {formatUsdCompact(mcUsd)} · {items.length}
+                      </text>
+                    </g>
                   </g>
                 );
               })}
@@ -549,31 +625,47 @@ export function EcosystemMap({
           ) : (
             /* ================= LEVEL 2: SECTOR DRILL-DOWN SUBNET NETWORK ================= */
             <g>
-              {/* Soft hub connection lines */}
+              {/* Soft hub connection lines + live flow particles */}
               {drilledNodes.map((node, idx) => {
                 if (idx === 0) return null;
                 const center = drilledNodes[0];
                 const isLit = hoveredSubnet?.netuid === node.subnet.netuid;
+                const pathD = `M ${center.x} ${center.y} L ${node.x} ${node.y}`;
                 return (
-                  <line
-                    key={`link-${node.subnet.netuid}`}
-                    x1={center.x}
-                    y1={center.y}
-                    x2={node.x}
-                    y2={node.y}
-                    stroke={
-                      isLit
-                        ? CATEGORY_ACCENT[activeCategory]
-                        : 'rgba(255,255,255,0.06)'
-                    }
-                    strokeOpacity={isLit ? 0.6 : 0.35}
-                    strokeWidth={isLit ? 1.4 : 0.9}
-                  />
+                  <g key={`link-${node.subnet.netuid}`}>
+                    <line
+                      x1={center.x}
+                      y1={center.y}
+                      x2={node.x}
+                      y2={node.y}
+                      stroke={
+                        isLit
+                          ? CATEGORY_ACCENT[activeCategory]
+                          : 'rgba(255,255,255,0.08)'
+                      }
+                      strokeOpacity={isLit ? 0.7 : 0.35}
+                      strokeWidth={isLit ? 1.5 : 0.9}
+                    />
+                    {idx <= 8 && (
+                      <circle
+                        r="1.5"
+                        fill={CATEGORY_ACCENT[activeCategory]}
+                        fillOpacity="0.65"
+                      >
+                        <animateMotion
+                          dur={`${3.5 + (idx % 4) * 0.7}s`}
+                          begin={`${(idx * 0.3).toFixed(2)}s`}
+                          repeatCount="indefinite"
+                          path={pathD}
+                        />
+                      </circle>
+                    )}
+                  </g>
                 );
               })}
 
               {/* Subnet Bubbles (Area proportional to Market Cap; click opens official website) */}
-              {drilledNodes.map(({ subnet, x, y, r }) => {
+              {drilledNodes.map(({ subnet, x, y, r }, idx) => {
                 const risk =
                   RISK_STYLES[subnet.risk_level] ?? RISK_STYLES['Medium Risk'];
                 const isHovered = hoveredSubnet?.netuid === subnet.netuid;
@@ -590,96 +682,101 @@ export function EcosystemMap({
                     className="cursor-pointer focus:outline-none"
                   >
                     <g transform={`translate(${x}, ${y})`}>
-                      {isHovered && (
+                      <g
+                        className="animate-bubble-enter"
+                        style={{ animationDelay: `${Math.min(idx * 22, 320)}ms` }}
+                      >
+                        {isHovered && (
+                          <circle
+                            r={r + 6}
+                            fill={risk.dot}
+                            fillOpacity="0.14"
+                            stroke={risk.dot}
+                            strokeOpacity="0.55"
+                            strokeWidth="1.2"
+                            filter="url(#softGlow)"
+                          />
+                        )}
+
                         <circle
-                          r={r + 5}
-                          fill={risk.dot}
-                          fillOpacity="0.12"
+                          r={r}
+                          fill="#11141B"
                           stroke={risk.dot}
-                          strokeOpacity="0.5"
-                          strokeWidth="1"
+                          strokeOpacity={isHovered ? 0.96 : 0.6}
+                          strokeWidth={isHovered ? 2 : 1.3}
                         />
-                      )}
+                        <circle
+                          r={Math.max(r - 1.5, 4)}
+                          fill={risk.dot}
+                          fillOpacity={isHovered ? 0.22 : 0.1}
+                        />
 
-                      <circle
-                        r={r}
-                        fill="#11141B"
-                        stroke={risk.dot}
-                        strokeOpacity={isHovered ? 0.95 : 0.58}
-                        strokeWidth={isHovered ? 2 : 1.3}
-                      />
-                      <circle
-                        r={Math.max(r - 1.5, 4)}
-                        fill={risk.dot}
-                        fillOpacity={isHovered ? 0.2 : 0.1}
-                      />
-
-                      {/* Label sizing adapts cleanly to bubble radius */}
-                      {r >= 30 ? (
-                        <>
+                        {r >= 31 ? (
+                          <>
+                            <text
+                              y={-8}
+                              textAnchor="middle"
+                              fill="#8B949E"
+                              fontSize="8.8"
+                              fontFamily="JetBrains Mono, monospace"
+                            >
+                              SN{subnet.netuid}
+                            </text>
+                            <text
+                              y={4.5}
+                              textAnchor="middle"
+                              fill="#F0F6FC"
+                              fontSize="10.5"
+                              fontWeight="600"
+                              fontFamily="Inter, sans-serif"
+                            >
+                              {(subnet.name || `SN${subnet.netuid}`).slice(0, 11)}
+                            </text>
+                            <text
+                              y={17}
+                              textAnchor="middle"
+                              fill={risk.text}
+                              fontSize="8.8"
+                              fontFamily="JetBrains Mono, monospace"
+                            >
+                              {formatUsdCompact(subnet.market_cap_usd)}
+                            </text>
+                          </>
+                        ) : r >= 21 ? (
+                          <>
+                            <text
+                              y={-1}
+                              textAnchor="middle"
+                              fill="#F0F6FC"
+                              fontSize="9.2"
+                              fontWeight="600"
+                              fontFamily="JetBrains Mono, monospace"
+                            >
+                              SN{subnet.netuid}
+                            </text>
+                            <text
+                              y={10}
+                              textAnchor="middle"
+                              fill="#8B949E"
+                              fontSize="7.8"
+                              fontFamily="JetBrains Mono, monospace"
+                            >
+                              {formatUsdCompact(subnet.market_cap_usd)}
+                            </text>
+                          </>
+                        ) : (
                           <text
-                            y={-7}
+                            y={3.5}
                             textAnchor="middle"
-                            fill="#8B949E"
-                            fontSize="9"
+                            fill="#E6EDF3"
+                            fontSize="8.2"
+                            fontWeight="600"
                             fontFamily="JetBrains Mono, monospace"
                           >
                             SN{subnet.netuid}
                           </text>
-                          <text
-                            y={5}
-                            textAnchor="middle"
-                            fill="#F0F6FC"
-                            fontSize="10.5"
-                            fontWeight="600"
-                            fontFamily="Inter, sans-serif"
-                          >
-                            {(subnet.name || `SN${subnet.netuid}`).slice(0, 11)}
-                          </text>
-                          <text
-                            y={17}
-                            textAnchor="middle"
-                            fill={risk.text}
-                            fontSize="9"
-                            fontFamily="JetBrains Mono, monospace"
-                          >
-                            {formatUsdCompact(subnet.market_cap_usd)}
-                          </text>
-                        </>
-                      ) : r >= 20 ? (
-                        <>
-                          <text
-                            y={-1}
-                            textAnchor="middle"
-                            fill="#F0F6FC"
-                            fontSize="9.5"
-                            fontWeight="600"
-                            fontFamily="JetBrains Mono, monospace"
-                          >
-                            SN{subnet.netuid}
-                          </text>
-                          <text
-                            y={10}
-                            textAnchor="middle"
-                            fill="#8B949E"
-                            fontSize="8"
-                            fontFamily="JetBrains Mono, monospace"
-                          >
-                            {formatUsdCompact(subnet.market_cap_usd)}
-                          </text>
-                        </>
-                      ) : (
-                        <text
-                          y={3.5}
-                          textAnchor="middle"
-                          fill="#E6EDF3"
-                          fontSize="8.5"
-                          fontWeight="500"
-                          fontFamily="JetBrains Mono, monospace"
-                        >
-                          {subnet.netuid}
-                        </text>
-                      )}
+                        )}
+                      </g>
                     </g>
                   </a>
                 );
@@ -688,7 +785,7 @@ export function EcosystemMap({
           )}
         </svg>
 
-        {/* Bottom HUD Telemetry Bar inside the map */}
+        {/* Bottom HUD Telemetry Bar */}
         <div className="relative z-10 flex min-h-[44px] flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] bg-[#0E1117]/95 px-4 py-2 text-[11px]">
           {!activeCategory ? (
             hoveredSectorInfo ? (
@@ -702,7 +799,7 @@ export function EcosystemMap({
                     }}
                   />
                   <span className="font-medium text-[#F0F6FC]">
-                    {hoveredSectorInfo.category}
+                    {displaySectorTitle(hoveredSectorInfo.category)}
                   </span>
                   <span className="font-mono text-[#8B949E] tabular-nums">
                     {hoveredSectorInfo.items.length} subnets · MC{' '}
@@ -718,16 +815,16 @@ export function EcosystemMap({
                   </span>
                 </div>
                 <span className="font-mono text-[10px] text-[#6E7681]">
-                  Click to drill down →
+                  Click orb to drill down →
                 </span>
               </>
             ) : (
               <div className="flex w-full flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[#6E7681]">
                 <span>
-                  Hover a sector to highlight ecosystem links · Click to inspect internal subnets
+                  Hover any sector to trace AI value-chain links · Click to explore subnets
                 </span>
                 <span className="tabular-nums text-[#8B949E]">
-                  10 Sectors · {subnets.length} Active Subnets
+                  9 Sectors + Other · {subnets.length} Subnets
                 </span>
               </div>
             )
@@ -754,19 +851,16 @@ export function EcosystemMap({
                   {hoveredSubnet.risk_level}
                 </span>
               </div>
-              <div className="flex items-center gap-2 font-mono text-[10px] text-[#8B949E]">
-                <span className="inline-flex items-center gap-1">
-                  <ExternalLink className="h-3 w-3" />
-                  Click bubble → Website
-                </span>
-              </div>
+              <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[#8B949E]">
+                <ExternalLink className="h-3 w-3" />
+                Click bubble → Website
+              </span>
             </>
           ) : (
             <div className="flex w-full flex-wrap items-center justify-between gap-2">
               <span className="font-mono text-[11px] text-[#6E7681]">
                 Click any bubble to open official website · Bubble area ∝ Market Cap
               </span>
-              {/* Quick inspect top subnet evidence button */}
               {drilledNodes[0] && (
                 <button
                   type="button"

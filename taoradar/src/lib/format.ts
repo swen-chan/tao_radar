@@ -27,7 +27,7 @@ export const CATEGORY_ORDER: SubnetCategory[] = [
 
 export const CATEGORY_SHORT: Record<SubnetCategory, string> = {
   'Inference & LLM': 'Inference',
-  'Training & RL': 'Training & RL',
+  'Training & RL': 'Training',
   'Compute & Infra': 'Compute',
   'Agents & Coding': 'Agents',
   'DeFi & Trading': 'DeFi',
@@ -35,7 +35,7 @@ export const CATEGORY_SHORT: Record<SubnetCategory, string> = {
   'Media & Vision': 'Media',
   'Security & Privacy': 'Security',
   'Science & Robotics': 'Science',
-  Unclassified: 'Unclassified',
+  Unclassified: 'Other',
 };
 
 export const CATEGORY_ACCENT: Record<SubnetCategory, string> = {
