@@ -18,6 +18,7 @@ import { Toolbar } from './components/Toolbar';
 import { FilterBar, countActiveFilters } from './components/FilterBar';
 import { SubnetTable } from './components/SubnetTable';
 import { ParticipateTab } from './components/ParticipateTab';
+import { Footer } from './components/Footer';
 import { EvidenceDrawer } from './components/EvidenceDrawer';
 import { ChallengeModal } from './components/ChallengeModal';
 import { Toast } from './components/Toast';
@@ -276,14 +277,14 @@ export default function App() {
   }, [subnets, filters, searchQuery, sortKey, sortDir]);
 
   return (
-    <div className="min-h-screen bg-[#0A0C10] text-[#E6EDF3]">
+    <div className="flex min-h-screen flex-col bg-[#0A0C10] text-[#E6EDF3]">
       <Navbar
         meta={payload.meta}
         activeTab={activeTab}
         onTabChange={setActiveTab}
       />
 
-      <main className="mx-auto max-w-[1280px] space-y-5 px-4 pb-16 pt-5 sm:px-6">
+      <main className="mx-auto w-full max-w-[1280px] flex-1 space-y-5 px-4 pb-16 pt-5 sm:px-6">
         {activeTab === 'participate' ? (
           <ParticipateTab
             sn32={subnetsById.get(32)}
@@ -349,6 +350,8 @@ export default function App() {
           </>
         )}
       </main>
+
+      <Footer meta={payload.meta} />
 
       <EvidenceDrawer
         subnet={activeSubnet}
