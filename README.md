@@ -5,12 +5,12 @@
 <h1 align="center">TaoRadar</h1>
 
 <p align="center">
-  <strong>Bittensor 全网子网生态雷达与链上反女巫排雷终端</strong><br />
-  直连 Bittensor Finney 主网实时取证 · 137 个活跃子网全景网络图 · 客观链上风控与乐观挑战核验
+  <strong>Bittensor On-Chain Subnet Risk, Anti-Sybil Telemetry &amp; Interactive Ecosystem Map</strong><br />
+  Live Finney Mainnet Forensics · 137 Active Subnets · Deterministic Risk Classification &amp; Optimistic Challenge Flow
 </p>
 
 <p align="center">
-  <a href="https://taoradar-three.vercel.app/"><img src="https://img.shields.io/badge/Live_Demo-taoradar--three.vercel.app-10B981?style=flat-square&logo=vercel&logoColor=white" alt="Live Demo" /></a>
+  <a href="https://tao-radar.vercel.app/"><img src="https://img.shields.io/badge/Live_Demo-tao--radar.vercel.app-10B981?style=flat-square&logo=vercel&logoColor=white" alt="Live Demo" /></a>
   <img src="https://img.shields.io/badge/Version-v0.1-161B24?style=flat-square" alt="Version v0.1" />
   <img src="https://img.shields.io/badge/Network-Bittensor_Finney-34D399?style=flat-square" alt="Bittensor Finney" />
   <img src="https://img.shields.io/badge/Subnets_Indexed-137-0F172A?style=flat-square" alt="137 Subnets" />
@@ -19,90 +19,93 @@
 
 ---
 
-## 为什么做 TaoRadar？
+## Why TaoRadar?
 
-随着 Bittensor 进入 **dTAO** 时代，主网已衍生出 **137 个活跃子网**（总流通市值超 **\$517M**）。但链上信息极度分散且充斥隐蔽风险：
-- 许多表面拥有 200+ 矿工的“繁荣子网”，背后其实是**极少数冷钱包批量多开的女巫农场**，或是几十个矿工挤在同一个机房 IP / RFC 测试假 IP 上刷取排放；
-- 超过 **27%** 的子网存在项目方冷钱包（`owner_coldkey`）直接吃掉 40%–100% 矿工排放的现象，普通质押者与矿工很难分清这是**官方通缩销毁（Burn）**还是**停摆自肥**；
-- 新用户面对海量 NetUID 和晦涩指标（`HHI`、`dTAO Pool`、`Coldkey`、`Offchain_Routing`）无从下手，看不清每个子网到底提供什么 AI 服务。
+In the **dTAO** era, Bittensor has expanded to **137 active subnets** representing over **\$517M** in circulating market cap. Yet on-chain due diligence remains fragmented and opaque:
+- Subnets appearing active with 200+ miners can hide **multi-UID sybil farms** operated by a handful of coldkeys, or dozens of miners clustered behind a single datacenter IP or dummy RFC test IP.
+- Over **27%** of active subnets see **40%–100%** of miner incentives captured directly by `owner_coldkey`, making it difficult for stakers and miners to tell intentional **deflationary Burn** apart from unverified **self-harvesting**.
+- Newcomers exploring Bittensor face raw NetUIDs and dense terminology (`MC`, `dTAO Pool`, `HHI`, `Coldkey`, `Offchain_Routing`) with no intuitive map of what each subnet actually builds.
 
-**TaoRadar** 拒绝黑盒主观打分，直接从 Bittensor `finney` 公开节点拉取原始 `metagraph`、`SubnetIdentitiesV3` 与 AMM 池储备数据，用一套可复现、可验证的链上客观框架，把整个 Bittensor 生态透明地呈现在一张交互式雷达图与取证终端中。
-
----
-
-## 核心特性
-
-- **动态全网生态星图（Interactive Ecosystem Map）**
-  - 按链上真实业务将 137 个子网归纳为 **9 大 AI 赛道 + Other**（Inference & LLM、Compute & Infra、Training & RL、Agents & Coding、DeFi & Trading、Science & Robotics、Media & Vision、Data & Search、Security & Privacy），动态呈现赛道间的 AI 产业链关联。
-  - **两级下钻交互**：点击任意赛道进入内部子网网络，每个子网气泡面积与真实链上流通市值（**Market Cap**）成正比，点击子网气泡即可直跳官网/子网页。
-- **交互式风险环形饼图（Risk Overview Donut）**
-  - 一览全网 `Healthy` / `Medium Risk` / `Challenge Needed` / `High Risk` 四维分布，支持点击切片或图例双向联动筛选主表。
-- **多维度组合筛选 & 双视角切换**
-  - 支持 **`dTAO Staker`（质押避坑视角）** 与 **`Miner Access`（矿工入场视角）** 一键切换；
-  - 支持 **Market Cap (MC)**、赛道、风险等级、流动性池深度、矿工准入、路由架构、规则标签及自定义数值阈值多维组合过滤（跨维度 AND · 同维度 OR）。
-- **客观链上取证抽屉 + L2BEAT 风格乐观挑战**
-  - 点击任意子网滑出原始链上证据面板：Coldkey 控号与激励占比进度条（支持一键复制）、Onchain Axon IP 扎堆明细（同时正确识别 `Offchain_Routing` 链下调度架构，避免误杀 Chutes/Affine 等现代子网）、`SubnetIdentitiesV3` 链上简介与官网/GitHub/Taostats 直链。
-  - 针对 `Challenge Needed` 子网提供 **`Initiate Optimistic Challenge`** 交互流程，清晰展示保证金、72 小时挑战期与可验证 Burn 举证项。
-- **全站新手友好悬浮术语百科（`i` Glossary Tooltips）**
-  - 全站 30+ 专业名词（含 `MC`、`dTAO Pool`、`HHI Index`、`Top 3 Coldkey`、`Sybil_Farm`、`IP_Cluster`、`Offchain_Routing` 等）均配备防裁切悬浮中文解释，降低生态参与门槛。
+**TaoRadar** connects directly to public Bittensor `finney` RPC nodes to fetch raw `metagraph`, `SubnetIdentitiesV3`, and AMM pool reserves—turning verifiable chain state into a live interactive ecosystem map and anti-sybil screening terminal with zero black-box scoring.
 
 ---
 
-## 主网实测全景快照（Finney Block `#9711215`）
+## Key Features
 
-| 风险评级 | 子网数量 | 全网占比 | 典型链上判定规则 |
+- **Interactive Live Ecosystem Map**
+  - Groups all 137 active subnets into **9 AI service sectors + Other** (*Inference & LLM*, *Compute & Infra*, *Training & RL*, *Agents & Coding*, *DeFi & Trading*, *Science & Robotics*, *Media & Vision*, *Data & Search*, *Security & Privacy*) with animated value-chain flow lines.
+  - **Two-Level Drill-Down**: Click any sector orb to explore its internal subnet network. Every bubble's area is strictly proportional to its real on-chain **Market Cap (MC)**—click any subnet bubble to jump straight to its official website.
+- **Interactive Risk Overview Donut**
+  - Visual breakdown of `Healthy`, `Medium Risk`, `Challenge Needed`, and `High Risk` across the entire mainnet, with clickable slices and legend rows synced directly to the screening table.
+- **Multi-Dimensional Filtering & Dual Perspectives**
+  - Seamlessly switch between **`dTAO Staker`** and **`Miner Access`** perspectives.
+  - Combine filters across **Market Cap (MC)**, **Sector**, **Risk Level**, **dTAO Liquidity Tier**, **Miner Access**, **IP Routing Mode**, **Rule Flags**, and custom numeric thresholds (`Min MC`, `Min Pool τ`, `Max Top 3 %`, `Min Miners`).
+- **Objective On-Chain Evidence Drawer & Optimistic Challenge Flow**
+  - Click any subnet row to inspect raw on-chain telemetry: copyable Top Coldkey concentration bars, conditional Onchain Axon IP clustering (correctly treating modern `Offchain_Routing` subnets as neutral), verbatim `SubnetIdentitiesV3` descriptions, and direct Website / GitHub / Taostats links.
+  - Includes an L2BEAT-inspired **`Initiate Optimistic Challenge`** workflow for `Challenge Needed` subnets specifying bond size, 72-hour challenge window, and verifiable Burn proof items.
+- **Universal Plain-English Glossary Tooltips (`i`)**
+  - Every metric card, table header, risk badge, access grade, and rule flag features hoverable plain-English explanations so anyone—from first-time users to validators—can interpret on-chain telemetry effortlessly.
+
+---
+
+## Finney Mainnet Empirical Snapshot (Block `#9711215`)
+
+| Risk Level | Subnets | Share | Deterministic On-Chain Criteria |
 | :--- | :---: | :---: | :--- |
-| **🟢 Healthy** | **10** | **7.30%** | 池深 ≥ 5,000 τ、Top 3 冷钱包 ≤ 50%、无女巫/IP扎堆/Owner截留 |
-| **🟡 Medium Risk** | **30** | **21.90%** | 浅池（< 5,000 τ）、高门槛硬件寡头（如 SN4 Targon），或深池高集中度 |
-| **🟠 Challenge Needed** | **37** | **27.01%** | `owner_coldkey` 拿走 ≥ 40% 矿工激励，待乐观挑战核验 Burn 证明 |
-| **🔴 High Risk** | **60** | **43.80%** | 触发 `Sybil_Farm` / `IP_Cluster` 或非深池单冷钱包独吞 > 80% |
+| **🟢 Healthy** | **10** | **7.30%** | Pool ≥ 5,000 τ, Top 3 coldkeys ≤ 50%, no sybil farm, IP cluster, or heavy owner capture |
+| **🟡 Medium Risk** | **30** | **21.90%** | Shallow pool (< 5,000 τ), hardware oligopoly (e.g., SN4 Targon), or deep-pool concentration > 50% |
+| **🟠 Challenge Needed** | **37** | **27.01%** | `owner_coldkey` captures ≥ 40% of miner emissions—pending optimistic Burn proof verification |
+| **🔴 High Risk** | **60** | **43.80%** | Triggers `Sybil_Farm` or `IP_Cluster`, or non-owner single-wallet monopoly > 80% in a non-deep pool |
 
-> **关键发现**：全网 **86.13%（118/137）** 的子网已采用 `Offchain_Routing`（链下网关/仓库调度，无链上 Axon IP），因此 TaoRadar 仅对 `Onchain_Axon`（19 个）子网触发 IP 聚类检测，精准命中如 **SN83 CliqueAI**（229 矿工仅 7 钱包 7 IP）、**SN33**（235 矿工共用 RFC 测试假 IP `192.0.2.1`）、**SN5 Hone**（前 3 机房 IP 塞入 125 矿工）等真实异常。
+> **Key Finding**: **86.13% (118/137)** of active subnets operate under `Offchain_Routing` (off-chain gateways, model hubs, or commitments with `< 5` valid on-chain Axon IPs). TaoRadar isolates IP clustering strictly to `Onchain_Axon` subnets (19 total), catching real anomalies such as **SN83 CliqueAI** (229 miners behind 7 coldkeys & 7 IPs), **SN33** (235 miners reporting RFC documentation IP `192.0.2.1`), and **SN5 Hone** (125 miners packed into 3 datacenter IPs).
 
 ---
 
-## 系统架构
+## Architecture
 
 ```mermaid
 flowchart LR
-    A["Bittensor Finney Mainnet<br/>(Public Subtensor RPC)"] --> B["Python Data Pipeline<br/>subnet_health_scan_v2.py"]
+    A["Bittensor Finney Mainnet<br/>(Public Subtensor RPC)"] --> B["Python Telemetry Scanner<br/>subnet_health_scan_v2.py"]
     A --> C["On-Chain Identity & Reserves<br/>enrich_identities.py + enrich_marketcap.py"]
     B --> D["subnets_v2_data.json<br/>(137 Active Subnets Telemetry)"]
     C --> D
-    D --> E["TaoRadar Frontend<br/>React 19 + TypeScript + Vite + Tailwind v4"]
-    E --> F["Vercel Native CI/CD<br/>(Root Directory: taoradar)"]
+    D --> E["TaoRadar Web App<br/>React 19 + TypeScript + Vite + Tailwind v4"]
+    E --> F["Vercel Native CI/CD<br/>https://tao-radar.vercel.app"]
 ```
 
 ---
 
-## 快速开始与数据刷新
+## Quick Start
 
-### 1. 本地运行前端
+### 1. Run Frontend Locally
 
 ```bash
 cd taoradar
 pnpm install
 pnpm dev      # http://localhost:5173
-pnpm build    # TypeScript 类型检查 + 生产构建
+pnpm build    # TypeScript check + production bundle
 ```
 
-### 2. 重新拉取 Finney 主网最新链上数据
+### 2. Refresh On-Chain Finney Mainnet Data
 
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-# 1. 全网 137+ 子网反女巫/集中度/IP 扫描（自动同步至前端 data 目录）
+# 1. Scan all active non-root subnets on Finney (auto-syncs to taoradar/src/data/)
 python subnet_health_scan_v2.py
 
-# 2. 拉取实时链上 AMM 池储备与 TAO 现货价，更新 Market Cap
+# 2. Enrich live on-chain SubnetIdentitiesV3 URLs, descriptions & sector tags
+python enrich_identities.py
+
+# 3. Compute live circulating Market Cap from SubnetAlphaIn/Out & TaoUsdPrice
 python enrich_marketcap.py
 ```
 
-### 3. 自动部署（GitHub + Vercel CI/CD）
+### 3. Deploy via GitHub + Vercel CI/CD
 
-本仓库已接入 Vercel 原生 CI/CD（**Root Directory** 设置为 `taoradar`，Framework Preset 为 `Vite`）。每次刷新数据或迭代界面后只需推送即可自动上线：
+Configure **Root Directory** to `taoradar` (Framework Preset: `Vite`) in Vercel. Every push to `main` automatically rebuilds and updates [tao-radar.vercel.app](https://tao-radar.vercel.app/):
 
 ```bash
 git add . && git commit -m "chore: refresh finney mainnet telemetry" && git push
@@ -110,40 +113,40 @@ git add . && git commit -m "chore: refresh finney mainnet telemetry" && git push
 
 ---
 
-## 仓库目录结构
+## Repository Structure
 
 ```text
 TaoRadar/
-├── subnet_health_scan_v2.py          # v0.1 全网异步并发扫描与双视角评级引擎
-├── enrich_identities.py              # SubnetIdentitiesV3 链上官网/简介提取与赛道分类
-├── enrich_marketcap.py               # SubnetAlphaIn/Out + TaoUsdPrice 链上市值计算
-├── subnet_health_scan.py             # 初版 20 子网对照验证脚本
-├── subnets_v2_data.json              # 最新全网 137 子网链上快照数据
-├── bittensor_subnet_health_report.md # 20 子网初测深度取证分析报告
-├── requirements.txt                  # Python 依赖（bittensor, numpy, pandas）
-└── taoradar/                         # 前端静态 Web 应用（Vercel Root Directory）
-    ├── public/favicon.svg            # Tau-Sweep 品牌图标
-    ├── vercel.json                   # Vercel SPA 路由配置
+├── subnet_health_scan_v2.py          # Async full-network Finney scanner & dual-perspective scorer
+├── enrich_identities.py              # On-chain SubnetIdentitiesV3 URL/description & sector classifier
+├── enrich_marketcap.py               # Live circulating Market Cap calculator (TAO & USD)
+├── subnet_health_scan.py             # Initial 20-subnet benchmark screening script
+├── subnets_v2_data.json              # Latest 137-subnet on-chain snapshot
+├── bittensor_subnet_health_report.md # Initial 20-subnet forensic validation report
+├── requirements.txt                  # Python dependencies (bittensor, numpy, pandas)
+└── taoradar/                         # Static web frontend (Vercel Root Directory)
+    ├── public/favicon.svg            # Tau-Sweep brand mark & favicon
+    ├── vercel.json                   # Vercel SPA routing rules
     └── src/
-        ├── App.tsx                   # 主应用状态与多维 AND/OR 筛选引擎
+        ├── App.tsx                   # State management & multi-dimensional AND/OR filter engine
         ├── components/
-        │   ├── EcosystemMap.tsx      # 动态全网生态星图 & 赛道下钻 MC 气泡网络
-        │   ├── RiskDonutChart.tsx    # 交互式风险环形饼图
-        │   ├── FilterBar.tsx         # 1-Click 赛道条 & 多维条件筛选面板（含 MC）
-        │   ├── SubnetTable.tsx       # 7 列子网雷达主表（直跳官网 + 术语悬浮）
-        │   ├── EvidenceDrawer.tsx    # 右侧滑出式客观链上证据抽屉
-        │   ├── ChallengeModal.tsx    # L2BEAT 风格乐观挑战交互弹窗
-        │   └── InfoTooltip.tsx       # React Portal 防裁切悬浮解释组件
+        │   ├── EcosystemMap.tsx      # Animated sector constellation & MC-proportioned drill-down map
+        │   ├── RiskDonutChart.tsx    # Interactive risk distribution donut chart
+        │   ├── FilterBar.tsx         # 1-click sector strip & multi-dimensional filter panel
+        │   ├── SubnetTable.tsx       # 7-column radar table with outbound links & tooltips
+        │   ├── EvidenceDrawer.tsx    # Slide-over objective on-chain evidence panel
+        │   ├── ChallengeModal.tsx    # L2BEAT-style Optimistic Challenge simulation modal
+        │   └── InfoTooltip.tsx       # Portal-based viewport-aware tooltip component
         ├── lib/
-        │   ├── glossary.ts           # 全站 30+ 专业名词中文大白话词典
-        │   └── format.ts             # 格式化与视觉 Token
-        └── data/subnets_v2_data.json # 前端直接绑定的静态快照数据
+        │   ├── glossary.ts           # Plain-English dictionary for 34+ on-chain terms
+        │   └── format.ts             # Formatting helpers & low-saturation visual tokens
+        └── data/subnets_v2_data.json # Frontend static telemetry bundle
 ```
 
 ---
 
 ## Roadmap
 
-- [x] **v0.1**：直连 Finney 主网扫描全网 137 子网、动态生态网络图（MC 比例气泡）、风险环形饼图、多维条件筛选、全站专业名词 `i` 悬浮解释与 Vercel 自动 CI/CD
-- [ ] **v0.2**：接入 **Bittensor EVM Testnet（Chain ID 945）** 极简挑战合约，支持 MetaMask 真实质押 tTAO 发起链上 Optimistic Challenge 并返回区块浏览器 Tx Hash
-- [ ] **v0.3**：GitHub Actions 定时自动抓取主网多 Epoch 历史快照，支持 7 日/30 日集中度异动趋势曲线与 Webhook 排雷预警
+- [x] **v0.1** — Full Finney mainnet scan (137 subnets), animated MC-proportioned Ecosystem Map, interactive Risk Donut, multi-dimensional filters, plain-English glossary tooltips, and automated Vercel CI/CD
+- [ ] **v0.2** — Bittensor EVM Testnet (Chain ID `945`) challenge contract integration for on-chain tTAO-bonded Optimistic Challenges
+- [ ] **v0.3** — Automated GitHub Actions multi-epoch snapshots with 7d/30d concentration drift charts and anomaly alerts
