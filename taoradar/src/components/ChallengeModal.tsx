@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { CheckCircle2, Clock, Copy, ShieldAlert, X } from 'lucide-react';
 import type { SubnetRecord } from '../types/subnet';
 import { formatPct, formatTao, shortenAddress } from '../lib/format';
+import { InfoTooltip } from './InfoTooltip';
 
 interface ChallengeModalProps {
   subnet: SubnetRecord | null;
@@ -57,9 +58,12 @@ export function ChallengeModal({
               <ShieldAlert className="h-4 w-4 text-[#FB923C]" />
             </div>
             <div>
-              <h3 className="text-[14px] font-semibold text-[#F0F6FC]">
-                Optimistic Challenge · SN{subnet.netuid} {subnet.name}
-              </h3>
+              <div className="flex items-center gap-1.5">
+                <h3 className="text-[14px] font-semibold text-[#F0F6FC]">
+                  Optimistic Challenge · SN{subnet.netuid} {subnet.name}
+                </h3>
+                <InfoTooltip term="Optimistic_Challenge" iconOnly />
+              </div>
               <p className="font-mono text-[11px] text-[#8B949E] tabular-nums">
                 Owner Share {formatPct(subnet.owner_incentive_share, 2)} · Pool{' '}
                 {formatTao(subnet.tao_in, 1)}

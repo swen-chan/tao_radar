@@ -8,6 +8,8 @@ export type MinerEntryGrade = 'Open' | 'Competitive' | 'Closed';
 
 export type LiquidityTier = 'Deep' | 'Medium' | 'Shallow';
 
+export type McTier = 'Mega' | 'Large' | 'Mid' | 'Small';
+
 export type IpRoutingMode = 'Offchain_Routing' | 'Onchain_Axon';
 
 export type SubnetCategory =
@@ -34,6 +36,7 @@ export type PerspectiveMode = 'staker' | 'miner';
 export type SortKey =
   | 'netuid'
   | 'health_score'
+  | 'market_cap_usd'
   | 'tao_in'
   | 'top3_coldkey_share'
   | 'miner_entry_score';
@@ -43,10 +46,12 @@ export type SortDirection = 'asc' | 'desc';
 export interface MultiFilterState {
   risks: RiskLevel[];
   categories: SubnetCategory[];
+  mcTiers: McTier[];
   liquidityTiers: LiquidityTier[];
   accessGrades: MinerEntryGrade[];
   routingModes: IpRoutingMode[];
   flags: FlagFilterKey[];
+  minMcUsdM: string;
   minTaoIn: string;
   maxTop3Pct: string;
   minActiveMiners: string;
@@ -88,6 +93,12 @@ export interface SubnetRecord {
   unique_coldkeys: number;
   tao_in: number;
   liquidity_tier: LiquidityTier;
+  alpha_in?: number;
+  alpha_out?: number;
+  alpha_price_tao?: number;
+  market_cap_tao?: number;
+  market_cap_usd?: number;
+  mc_tier?: McTier;
   top1_coldkey_share: number;
   top3_coldkey_share: number;
   top5_miner_share: number;
@@ -129,6 +140,10 @@ export interface ScanMeta {
   architecture_distribution: Record<IpRoutingMode, DistributionBucket>;
   liquidity_distribution?: Record<LiquidityTier, DistributionBucket>;
   category_distribution?: Record<string, DistributionBucket>;
+  mc_distribution?: Record<McTier, DistributionBucket>;
+  tao_usd_price?: number;
+  total_market_cap_tao?: number;
+  total_market_cap_usd?: number;
   tag_counts?: Record<string, number>;
 }
 

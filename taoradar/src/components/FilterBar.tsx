@@ -3,6 +3,7 @@ import type {
   FlagFilterKey,
   IpRoutingMode,
   LiquidityTier,
+  McTier,
   MinerEntryGrade,
   MultiFilterState,
   RiskLevel,
@@ -15,6 +16,7 @@ import {
   RISK_ORDER,
   RISK_STYLES,
 } from '../lib/format';
+import { InfoTooltip } from './InfoTooltip';
 
 interface FilterBarProps {
   meta: ScanMeta;
@@ -23,6 +25,13 @@ interface FilterBarProps {
   onChange: (next: MultiFilterState) => void;
   onReset: () => void;
 }
+
+const MC_TIER_OPTIONS: { key: McTier; label: string }[] = [
+  { key: 'Mega', label: 'Mega (≥$50M)' },
+  { key: 'Large', label: 'Large ($10M–$50M)' },
+  { key: 'Mid', label: 'Mid ($2M–$10M)' },
+  { key: 'Small', label: 'Small (<$2M)' },
+];
 
 const LIQUIDITY_OPTIONS: { key: LiquidityTier; label: string }[] = [
   { key: 'Deep', label: 'Deep (>50k τ)' },
@@ -37,11 +46,19 @@ const ROUTING_OPTIONS: { key: IpRoutingMode; label: string }[] = [
   { key: 'Offchain_Routing', label: 'Offchain_Routing' },
 ];
 
-const FLAG_OPTIONS: { key: FlagFilterKey; label: string }[] = [
-  { key: 'Sybil_Farm', label: 'Sybil_Farm' },
-  { key: 'IP_Cluster', label: 'IP_Cluster' },
-  { key: 'Owner_Dominated_Challenge_Needed', label: 'Owner_Dominated' },
-  { key: 'Hardware_Oligopoly', label: 'Hardware_Oligopoly' },
+const FLAG_OPTIONS: { key: FlagFilterKey; label: string; glossary?: string }[] = [
+  { key: 'Sybil_Farm', label: 'Sybil_Farm', glossary: 'Sybil_Farm' },
+  { key: 'IP_Cluster', label: 'IP_Cluster', glossary: 'IP_Cluster' },
+  {
+    key: 'Owner_Dominated_Challenge_Needed',
+    label: 'Owner_Dominated',
+    glossary: 'Owner_Dominated_Challenge_Needed',
+  },
+  {
+    key: 'Hardware_Oligopoly',
+    label: 'Hardware_Oligopoly',
+    glossary: 'Hardware_Oligopoly',
+  },
   { key: 'NO_RISK_FLAGS', label: 'No Risk Flags' },
 ];
 
@@ -53,10 +70,12 @@ export function countActiveFilters(f: MultiFilterState): number {
   let count =
     f.risks.length +
     f.categories.length +
+    f.mcTiers.length +
     f.liquidityTiers.length +
     f.accessGrades.length +
     f.routingModes.length +
     f.flags.length;
+  if (f.minMcUsdM.trim() !== '') count += 1;
   if (f.minTaoIn.trim() !== '') count += 1;
   if (f.maxTop3Pct.trim() !== '') count += 1;
   if (f.minActiveMiners.trim() !== '') count += 1;
@@ -76,7 +95,7 @@ export function FilterBar({
   return (
     <div className="space-y-2.5">
       {/* Compact 1-click Sector / Category Strip (always visible) */}
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+      <div className="flex flex-wrap items-center gap-1.5 pb-0.5">
         <button
           type="button"
           onClick={() => onChange({ ...filters, categories: [] })}
@@ -144,46 +163,80 @@ export function FilterBar({
           </div>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {/* Market Cap (MC) Tier */}
+            <div>
+              <div className="mb-2 flex items-center gap-1.5 text-[11px] font-medium text-[#8B949E]">
+                <span>Market Cap (MC)</span>
+                <InfoTooltip term="MC" iconOnly />
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {MC_TIER_OPTIONS.map((opt) => {
+                  const active = filters.mcTiers.includes(opt.key);
+                  return (
+                    <button
+                      key={opt.key}
+                      type="button"
+                      onClick={() =>
+                        onChange({
+                          ...filters,
+                          mcTiers: toggleItem(filters.mcTiers, opt.key),
+                        })
+                      }
+                      className={`cursor-pointer rounded-md border px-2.5 py-1 font-mono text-[11px] transition-colors ${
+                        active
+                          ? 'border-white/[0.24] bg-[#1C2331] text-[#F0F6FC]'
+                          : 'border-white/[0.08] bg-[#0D1016] text-[#8B949E] hover:border-white/[0.16] hover:text-[#E6EDF3]'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
             {/* Risk Level */}
             <div>
-              <div className="mb-2 text-[11px] font-medium text-[#8B949E]">
-                Risk Level
+              <div className="mb-2 flex items-center gap-1.5 text-[11px] font-medium text-[#8B949E]">
+                <span>Risk Level</span>
+                <InfoTooltip term="Risk" iconOnly />
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {RISK_ORDER.map((risk) => {
                   const active = filters.risks.includes(risk);
                   const style = RISK_STYLES[risk];
                   return (
-                    <button
-                      key={risk}
-                      type="button"
-                      onClick={() =>
-                        onChange({
-                          ...filters,
-                          risks: toggleItem(filters.risks, risk),
-                        })
-                      }
-                      style={
-                        active
-                          ? {
-                              backgroundColor: style.bg,
-                              borderColor: style.border,
-                              color: style.text,
-                            }
-                          : undefined
-                      }
-                      className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-2.5 py-1 text-[11px] transition-colors ${
-                        active
-                          ? ''
-                          : 'border-white/[0.08] bg-[#0D1016] text-[#8B949E] hover:border-white/[0.16] hover:text-[#E6EDF3]'
-                      }`}
-                    >
-                      <span
-                        className="h-1.5 w-1.5 rounded-full"
-                        style={{ backgroundColor: style.dot }}
-                      />
-                      <span>{risk}</span>
-                    </button>
+                    <InfoTooltip key={risk} term={risk}>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onChange({
+                            ...filters,
+                            risks: toggleItem(filters.risks, risk),
+                          })
+                        }
+                        style={
+                          active
+                            ? {
+                                backgroundColor: style.bg,
+                                borderColor: style.border,
+                                color: style.text,
+                              }
+                            : undefined
+                        }
+                        className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-2.5 py-1 text-[11px] transition-colors ${
+                          active
+                            ? ''
+                            : 'border-white/[0.08] bg-[#0D1016] text-[#8B949E] hover:border-white/[0.16] hover:text-[#E6EDF3]'
+                        }`}
+                      >
+                        <span
+                          className="h-1.5 w-1.5 rounded-full"
+                          style={{ backgroundColor: style.dot }}
+                        />
+                        <span>{risk}</span>
+                      </button>
+                    </InfoTooltip>
                   );
                 })}
               </div>
@@ -191,8 +244,9 @@ export function FilterBar({
 
             {/* Liquidity Tier */}
             <div>
-              <div className="mb-2 text-[11px] font-medium text-[#8B949E]">
-                dTAO Liquidity Tier
+              <div className="mb-2 flex items-center gap-1.5 text-[11px] font-medium text-[#8B949E]">
+                <span>dTAO Liquidity Tier</span>
+                <InfoTooltip term="dTAO_Pool" iconOnly />
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {LIQUIDITY_OPTIONS.map((opt) => {
@@ -222,30 +276,32 @@ export function FilterBar({
 
             {/* Miner Access */}
             <div>
-              <div className="mb-2 text-[11px] font-medium text-[#8B949E]">
-                Miner Access
+              <div className="mb-2 flex items-center gap-1.5 text-[11px] font-medium text-[#8B949E]">
+                <span>Miner Access</span>
+                <InfoTooltip term="Access" iconOnly />
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {ACCESS_OPTIONS.map((grade) => {
                   const active = filters.accessGrades.includes(grade);
                   return (
-                    <button
-                      key={grade}
-                      type="button"
-                      onClick={() =>
-                        onChange({
-                          ...filters,
-                          accessGrades: toggleItem(filters.accessGrades, grade),
-                        })
-                      }
-                      className={`cursor-pointer rounded-md border px-2.5 py-1 font-mono text-[11px] transition-colors ${
-                        active
-                          ? 'border-white/[0.24] bg-[#1C2331] text-[#F0F6FC]'
-                          : 'border-white/[0.08] bg-[#0D1016] text-[#8B949E] hover:border-white/[0.16] hover:text-[#E6EDF3]'
-                      }`}
-                    >
-                      {grade}
-                    </button>
+                    <InfoTooltip key={grade} term={grade}>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onChange({
+                            ...filters,
+                            accessGrades: toggleItem(filters.accessGrades, grade),
+                          })
+                        }
+                        className={`cursor-pointer rounded-md border px-2.5 py-1 font-mono text-[11px] transition-colors ${
+                          active
+                            ? 'border-white/[0.24] bg-[#1C2331] text-[#F0F6FC]'
+                            : 'border-white/[0.08] bg-[#0D1016] text-[#8B949E] hover:border-white/[0.16] hover:text-[#E6EDF3]'
+                        }`}
+                      >
+                        {grade}
+                      </button>
+                    </InfoTooltip>
                   );
                 })}
               </div>
@@ -253,30 +309,32 @@ export function FilterBar({
 
             {/* Routing Mode */}
             <div>
-              <div className="mb-2 text-[11px] font-medium text-[#8B949E]">
-                IP Routing Architecture
+              <div className="mb-2 flex items-center gap-1.5 text-[11px] font-medium text-[#8B949E]">
+                <span>IP Routing Architecture</span>
+                <InfoTooltip term="Routing_Mode" iconOnly />
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {ROUTING_OPTIONS.map((opt) => {
                   const active = filters.routingModes.includes(opt.key);
                   return (
-                    <button
-                      key={opt.key}
-                      type="button"
-                      onClick={() =>
-                        onChange({
-                          ...filters,
-                          routingModes: toggleItem(filters.routingModes, opt.key),
-                        })
-                      }
-                      className={`cursor-pointer rounded-md border px-2.5 py-1 font-mono text-[11px] transition-colors ${
-                        active
-                          ? 'border-white/[0.24] bg-[#1C2331] text-[#F0F6FC]'
-                          : 'border-white/[0.08] bg-[#0D1016] text-[#8B949E] hover:border-white/[0.16] hover:text-[#E6EDF3]'
-                      }`}
-                    >
-                      {opt.label}
-                    </button>
+                    <InfoTooltip key={opt.key} term={opt.key}>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onChange({
+                            ...filters,
+                            routingModes: toggleItem(filters.routingModes, opt.key),
+                          })
+                        }
+                        className={`cursor-pointer rounded-md border px-2.5 py-1 font-mono text-[11px] transition-colors ${
+                          active
+                            ? 'border-white/[0.24] bg-[#1C2331] text-[#F0F6FC]'
+                            : 'border-white/[0.08] bg-[#0D1016] text-[#8B949E] hover:border-white/[0.16] hover:text-[#E6EDF3]'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    </InfoTooltip>
                   );
                 })}
               </div>
@@ -284,15 +342,15 @@ export function FilterBar({
 
             {/* Rule Flags */}
             <div>
-              <div className="mb-2 text-[11px] font-medium text-[#8B949E]">
-                Rule Flags
+              <div className="mb-2 flex items-center gap-1.5 text-[11px] font-medium text-[#8B949E]">
+                <span>Rule Flags</span>
+                <InfoTooltip term="Flags" iconOnly />
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {FLAG_OPTIONS.map((opt) => {
                   const active = filters.flags.includes(opt.key);
-                  return (
+                  const btn = (
                     <button
-                      key={opt.key}
                       type="button"
                       onClick={() =>
                         onChange({
@@ -309,19 +367,45 @@ export function FilterBar({
                       {opt.label}
                     </button>
                   );
+                  return opt.glossary ? (
+                    <InfoTooltip key={opt.key} term={opt.glossary}>
+                      {btn}
+                    </InfoTooltip>
+                  ) : (
+                    <span key={opt.key}>{btn}</span>
+                  );
                 })}
               </div>
             </div>
 
-            {/* Numeric Thresholds */}
-            <div>
+            {/* Numeric Thresholds (Full-width row with Min MC $M) */}
+            <div className="md:col-span-2 lg:col-span-3">
               <div className="mb-2 text-[11px] font-medium text-[#8B949E]">
                 Numeric Thresholds
               </div>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                 <label className="block">
-                  <span className="mb-1 block font-mono text-[10px] text-[#6E7681]">
-                    Min Pool τ
+                  <span className="mb-1 flex items-center gap-1 font-mono text-[10px] text-[#6E7681]">
+                    <span>Min MC ($M)</span>
+                    <InfoTooltip term="MC" iconOnly />
+                  </span>
+                  <input
+                    type="number"
+                    min="0"
+                    step="1"
+                    placeholder="e.g. 5"
+                    value={filters.minMcUsdM}
+                    onChange={(e) =>
+                      onChange({ ...filters, minMcUsdM: e.target.value })
+                    }
+                    className="h-8 w-full rounded-md border border-white/[0.08] bg-[#0D1016] px-2.5 font-mono text-[11px] text-[#E6EDF3] placeholder-[#484F58] tabular-nums focus:border-white/[0.22] focus:outline-none"
+                  />
+                </label>
+
+                <label className="block">
+                  <span className="mb-1 flex items-center gap-1 font-mono text-[10px] text-[#6E7681]">
+                    <span>Min Pool (τ)</span>
+                    <InfoTooltip term="dTAO_Pool" iconOnly />
                   </span>
                   <input
                     type="number"
@@ -332,13 +416,14 @@ export function FilterBar({
                     onChange={(e) =>
                       onChange({ ...filters, minTaoIn: e.target.value })
                     }
-                    className="h-8 w-full rounded-md border border-white/[0.08] bg-[#0D1016] px-2 font-mono text-[11px] text-[#E6EDF3] placeholder-[#484F58] tabular-nums focus:border-white/[0.22] focus:outline-none"
+                    className="h-8 w-full rounded-md border border-white/[0.08] bg-[#0D1016] px-2.5 font-mono text-[11px] text-[#E6EDF3] placeholder-[#484F58] tabular-nums focus:border-white/[0.22] focus:outline-none"
                   />
                 </label>
 
                 <label className="block">
-                  <span className="mb-1 block font-mono text-[10px] text-[#6E7681]">
-                    Max Top3 %
+                  <span className="mb-1 flex items-center gap-1 font-mono text-[10px] text-[#6E7681]">
+                    <span>Max Top3 CK (%)</span>
+                    <InfoTooltip term="Top3_Coldkey" iconOnly />
                   </span>
                   <input
                     type="number"
@@ -350,13 +435,14 @@ export function FilterBar({
                     onChange={(e) =>
                       onChange({ ...filters, maxTop3Pct: e.target.value })
                     }
-                    className="h-8 w-full rounded-md border border-white/[0.08] bg-[#0D1016] px-2 font-mono text-[11px] text-[#E6EDF3] placeholder-[#484F58] tabular-nums focus:border-white/[0.22] focus:outline-none"
+                    className="h-8 w-full rounded-md border border-white/[0.08] bg-[#0D1016] px-2.5 font-mono text-[11px] text-[#E6EDF3] placeholder-[#484F58] tabular-nums focus:border-white/[0.22] focus:outline-none"
                   />
                 </label>
 
                 <label className="block">
-                  <span className="mb-1 block font-mono text-[10px] text-[#6E7681]">
-                    Min Miners
+                  <span className="mb-1 flex items-center gap-1 font-mono text-[10px] text-[#6E7681]">
+                    <span>Min Miners</span>
+                    <InfoTooltip term="Miners_Coldkeys" iconOnly />
                   </span>
                   <input
                     type="number"
@@ -367,7 +453,7 @@ export function FilterBar({
                     onChange={(e) =>
                       onChange({ ...filters, minActiveMiners: e.target.value })
                     }
-                    className="h-8 w-full rounded-md border border-white/[0.08] bg-[#0D1016] px-2 font-mono text-[11px] text-[#E6EDF3] placeholder-[#484F58] tabular-nums focus:border-white/[0.22] focus:outline-none"
+                    className="h-8 w-full rounded-md border border-white/[0.08] bg-[#0D1016] px-2.5 font-mono text-[11px] text-[#E6EDF3] placeholder-[#484F58] tabular-nums focus:border-white/[0.22] focus:outline-none"
                   />
                 </label>
               </div>
@@ -376,10 +462,22 @@ export function FilterBar({
         </div>
       )}
 
-      {/* Active filter summary chips (when collapsed or multiple active) */}
+      {/* Active filter summary chips (when collapsed) */}
       {activeCount > 0 && !expanded && (
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="font-mono text-[11px] text-[#6E7681]">Active:</span>
+          {filters.mcTiers.map((m) => (
+            <ActiveChip
+              key={`mc-${m}`}
+              label={`MC: ${m}`}
+              onRemove={() =>
+                onChange({
+                  ...filters,
+                  mcTiers: filters.mcTiers.filter((x) => x !== m),
+                })
+              }
+            />
+          ))}
           {filters.risks.map((r: RiskLevel) => (
             <ActiveChip
               key={`r-${r}`}
@@ -452,6 +550,12 @@ export function FilterBar({
               }
             />
           ))}
+          {filters.minMcUsdM.trim() !== '' && (
+            <ActiveChip
+              label={`MC ≥ $${filters.minMcUsdM}M`}
+              onRemove={() => onChange({ ...filters, minMcUsdM: '' })}
+            />
+          )}
           {filters.minTaoIn.trim() !== '' && (
             <ActiveChip
               label={`Pool ≥ ${filters.minTaoIn} τ`}

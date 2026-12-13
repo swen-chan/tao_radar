@@ -19,9 +19,11 @@ import {
   RISK_STYLES,
   formatPct,
   formatTao,
+  formatUsdCompact,
   getFlagMeta,
   getSubnetPrimaryUrl,
 } from '../lib/format';
+import { InfoTooltip } from './InfoTooltip';
 
 interface SubnetTableProps {
   subnets: SubnetRecord[];
@@ -68,11 +70,11 @@ export function SubnetTable({
   return (
     <div className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#11141B]">
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[860px] border-collapse text-left">
+        <table className="w-full min-w-[960px] border-collapse text-left">
           <thead>
             <tr className="border-b border-white/[0.08] bg-[#0E1117] text-[11px] font-medium uppercase tracking-[0.05em] text-[#8B949E]">
               {/* 1. Subnet + Sector */}
-              <th className="w-[24%] py-3 pl-5 pr-3">
+              <th className="w-[21%] py-3 pl-5 pr-3">
                 <button
                   type="button"
                   onClick={() => onSort('netuid')}
@@ -85,71 +87,107 @@ export function SubnetTable({
 
               {/* 2. Risk */}
               <th
-                className={`w-[17%] px-3 py-3 transition-colors duration-200 ${
+                className={`w-[16%] px-3 py-3 transition-colors duration-200 ${
                   isStaker ? 'text-[#C9D1D9]' : ''
                 }`}
               >
-                <button
-                  type="button"
-                  onClick={() => onSort('health_score')}
-                  className="group inline-flex cursor-pointer items-center gap-1.5 hover:text-[#E6EDF3]"
-                >
-                  <span>Risk</span>
-                  <SortIcon active={sortKey === 'health_score'} dir={sortDir} />
-                </button>
+                <div className="inline-flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => onSort('health_score')}
+                    className="group inline-flex cursor-pointer items-center gap-1 hover:text-[#E6EDF3]"
+                  >
+                    <span>Risk</span>
+                    <SortIcon active={sortKey === 'health_score'} dir={sortDir} />
+                  </button>
+                  <InfoTooltip term="Risk" iconOnly />
+                </div>
               </th>
 
-              {/* 3. dTAO Pool */}
+              {/* 3. Market Cap (MC) */}
               <th
-                className={`w-[15%] px-3 py-3 text-right transition-colors duration-200 ${
+                className={`w-[12%] px-3 py-3 text-right transition-colors duration-200 ${
                   isStaker ? 'text-[#C9D1D9]' : ''
                 }`}
               >
-                <button
-                  type="button"
-                  onClick={() => onSort('tao_in')}
-                  className="group inline-flex cursor-pointer items-center justify-end gap-1.5 hover:text-[#E6EDF3]"
-                >
-                  <span>dTAO Pool</span>
-                  <SortIcon active={sortKey === 'tao_in'} dir={sortDir} />
-                </button>
+                <div className="inline-flex items-center justify-end gap-1.5">
+                  <InfoTooltip term="MC" iconOnly />
+                  <button
+                    type="button"
+                    onClick={() => onSort('market_cap_usd')}
+                    className="group inline-flex cursor-pointer items-center gap-1 hover:text-[#E6EDF3]"
+                  >
+                    <span>MC</span>
+                    <SortIcon active={sortKey === 'market_cap_usd'} dir={sortDir} />
+                  </button>
+                </div>
               </th>
 
-              {/* 4. Miners / Coldkeys */}
+              {/* 4. dTAO Pool */}
               <th
-                className={`w-[15%] px-3 py-3 text-right transition-colors duration-200 ${
+                className={`w-[13%] px-3 py-3 text-right transition-colors duration-200 ${
+                  isStaker ? 'text-[#C9D1D9]' : ''
+                }`}
+              >
+                <div className="inline-flex items-center justify-end gap-1.5">
+                  <InfoTooltip term="dTAO_Pool" iconOnly />
+                  <button
+                    type="button"
+                    onClick={() => onSort('tao_in')}
+                    className="group inline-flex cursor-pointer items-center gap-1 hover:text-[#E6EDF3]"
+                  >
+                    <span>dTAO Pool</span>
+                    <SortIcon active={sortKey === 'tao_in'} dir={sortDir} />
+                  </button>
+                </div>
+              </th>
+
+              {/* 5. Miners / Coldkeys */}
+              <th
+                className={`w-[14%] px-3 py-3 text-right transition-colors duration-200 ${
                   isMiner ? 'text-[#C9D1D9]' : ''
                 }`}
               >
-                <button
-                  type="button"
-                  onClick={() => onSort('top3_coldkey_share')}
-                  title="Sort by Top 3 Coldkey Share"
-                  className="group inline-flex cursor-pointer items-center justify-end gap-1.5 hover:text-[#E6EDF3]"
-                >
-                  <span>Miners / Coldkeys</span>
-                  <SortIcon active={sortKey === 'top3_coldkey_share'} dir={sortDir} />
-                </button>
+                <div className="inline-flex items-center justify-end gap-1.5">
+                  <InfoTooltip term="Miners_Coldkeys" iconOnly />
+                  <button
+                    type="button"
+                    onClick={() => onSort('top3_coldkey_share')}
+                    title="Sort by Top 3 Coldkey Share"
+                    className="group inline-flex cursor-pointer items-center gap-1 hover:text-[#E6EDF3]"
+                  >
+                    <span>Miners / CK</span>
+                    <SortIcon active={sortKey === 'top3_coldkey_share'} dir={sortDir} />
+                  </button>
+                </div>
               </th>
 
-              {/* 5. Access */}
+              {/* 6. Access */}
               <th
-                className={`w-[11%] px-3 py-3 transition-colors duration-200 ${
+                className={`w-[10%] px-3 py-3 transition-colors duration-200 ${
                   isMiner ? 'text-[#C9D1D9]' : ''
                 }`}
               >
-                <button
-                  type="button"
-                  onClick={() => onSort('miner_entry_score')}
-                  className="group inline-flex cursor-pointer items-center gap-1.5 hover:text-[#E6EDF3]"
-                >
-                  <span>Access</span>
-                  <SortIcon active={sortKey === 'miner_entry_score'} dir={sortDir} />
-                </button>
+                <div className="inline-flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => onSort('miner_entry_score')}
+                    className="group inline-flex cursor-pointer items-center gap-1 hover:text-[#E6EDF3]"
+                  >
+                    <span>Access</span>
+                    <SortIcon active={sortKey === 'miner_entry_score'} dir={sortDir} />
+                  </button>
+                  <InfoTooltip term="Access" iconOnly />
+                </div>
               </th>
 
-              {/* 6. Flags */}
-              <th className="w-[18%] py-3 pl-3 pr-5">Flags</th>
+              {/* 7. Flags */}
+              <th className="w-[14%] py-3 pl-3 pr-5">
+                <div className="inline-flex items-center gap-1.5">
+                  <span>Flags</span>
+                  <InfoTooltip term="Flags" iconOnly />
+                </div>
+              </th>
             </tr>
           </thead>
 
@@ -157,7 +195,7 @@ export function SubnetTable({
             {subnets.length === 0 ? (
               <tr>
                 <td
-                  colSpan={6}
+                  colSpan={7}
                   className="py-16 text-center font-mono text-[13px] text-[#6E7681]"
                 >
                   No subnets match the current filters.
@@ -178,8 +216,8 @@ export function SubnetTable({
                 const allTags = Array.isArray(subnet.tags) ? subnet.tags : [];
                 const riskTags = allTags.filter((t) => t !== 'Offchain_Routing');
                 const visibleTags = (riskTags.length > 0 ? riskTags : allTags)
-                  .map(getFlagMeta)
-                  .sort((a, b) => a.priority - b.priority);
+                  .map((rawTag) => ({ rawTag, meta: getFlagMeta(rawTag) }))
+                  .sort((a, b) => a.meta.priority - b.meta.priority);
 
                 return (
                   <tr
@@ -196,7 +234,7 @@ export function SubnetTable({
                       isSelected ? 'bg-[#161B24]' : 'hover:bg-[#161B24]'
                     }`}
                   >
-                    {/* 1. Subnet (Clickable name -> website/taostats + Sector tag) */}
+                    {/* 1. Subnet */}
                     <td className="py-2 pl-5 pr-3">
                       <div className="flex items-center gap-2.5">
                         <span
@@ -221,7 +259,7 @@ export function SubnetTable({
                                   ? `Open official website: ${primaryLink.url}`
                                   : `Open on Taostats: ${primaryLink.url}`
                               }
-                              className="group/link inline-flex max-w-[180px] items-center gap-1 truncate text-[13px] font-medium text-[#E6EDF3] transition-colors hover:text-white hover:underline hover:decoration-white/30 hover:underline-offset-2"
+                              className="group/link inline-flex max-w-[165px] items-center gap-1 truncate text-[13px] font-medium text-[#E6EDF3] transition-colors hover:text-white hover:underline hover:decoration-white/30 hover:underline-offset-2"
                             >
                               <span className="truncate">
                                 {subnet.name || `SN${subnet.netuid}`}
@@ -250,33 +288,51 @@ export function SubnetTable({
                       }`}
                     >
                       <div className="flex items-center gap-2">
-                        <span
-                          style={{
-                            backgroundColor: riskStyle.bg,
-                            color: riskStyle.text,
-                            borderColor: riskStyle.border,
-                          }}
-                          className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium whitespace-nowrap"
-                        >
+                        <InfoTooltip term={subnet.risk_level}>
                           <span
-                            className="h-1.5 w-1.5 rounded-full"
-                            style={{ backgroundColor: riskStyle.dot }}
-                          />
-                          {subnet.risk_level}
-                        </span>
-                        <span className="font-mono text-[11px] text-[#6E7681] tabular-nums">
-                          {subnet.health_score}
-                        </span>
+                            style={{
+                              backgroundColor: riskStyle.bg,
+                              color: riskStyle.text,
+                              borderColor: riskStyle.border,
+                            }}
+                            className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium whitespace-nowrap"
+                          >
+                            <span
+                              className="h-1.5 w-1.5 rounded-full"
+                              style={{ backgroundColor: riskStyle.dot }}
+                            />
+                            {subnet.risk_level}
+                          </span>
+                        </InfoTooltip>
+                        <InfoTooltip term="Health_Score">
+                          <span className="font-mono text-[11px] text-[#6E7681] tabular-nums">
+                            {subnet.health_score}
+                          </span>
+                        </InfoTooltip>
                       </div>
                     </td>
 
-                    {/* 3. dTAO Pool */}
+                    {/* 3. Market Cap (MC) */}
                     <td
                       className={`px-3 py-2.5 text-right transition-colors duration-200 ${
                         isStaker ? 'text-[#F0F6FC]' : 'text-[#C9D1D9]'
                       }`}
                     >
                       <div className="font-mono text-[13px] font-medium tabular-nums">
+                        {formatUsdCompact(subnet.market_cap_usd)}
+                      </div>
+                      <div className="font-mono text-[10px] text-[#6E7681] tabular-nums">
+                        {subnet.mc_tier ?? '—'}
+                      </div>
+                    </td>
+
+                    {/* 4. dTAO Pool */}
+                    <td
+                      className={`px-3 py-2.5 text-right transition-colors duration-200 ${
+                        isStaker ? 'text-[#C9D1D9]' : 'text-[#8B949E]'
+                      }`}
+                    >
+                      <div className="font-mono text-[12px] tabular-nums">
                         {formatTao(subnet.tao_in, 1)}
                       </div>
                       <div className="font-mono text-[10px] text-[#6E7681]">
@@ -284,7 +340,7 @@ export function SubnetTable({
                       </div>
                     </td>
 
-                    {/* 4. Miners / Coldkeys */}
+                    {/* 5. Miners / Coldkeys */}
                     <td className="px-3 py-2.5 text-right">
                       <div
                         className={`font-mono text-[13px] tabular-nums transition-colors duration-200 ${
@@ -302,46 +358,48 @@ export function SubnetTable({
                       </div>
                     </td>
 
-                    {/* 5. Access */}
+                    {/* 6. Access */}
                     <td
                       className={`px-3 py-2.5 transition-opacity duration-200 ${
                         isMiner ? 'opacity-100' : 'opacity-85'
                       }`}
                     >
-                      <span
-                        style={{
-                          backgroundColor: accessStyle.bg,
-                          color: accessStyle.text,
-                          borderColor: accessStyle.border,
-                        }}
-                        className="inline-flex items-center rounded border px-2 py-0.5 font-mono text-[11px] font-medium"
-                      >
-                        {subnet.miner_entry_grade}
-                      </span>
+                      <InfoTooltip term={subnet.miner_entry_grade}>
+                        <span
+                          style={{
+                            backgroundColor: accessStyle.bg,
+                            color: accessStyle.text,
+                            borderColor: accessStyle.border,
+                          }}
+                          className="inline-flex items-center rounded border px-2 py-0.5 font-mono text-[11px] font-medium"
+                        >
+                          {subnet.miner_entry_grade}
+                        </span>
+                      </InfoTooltip>
                     </td>
 
-                    {/* 6. Flags */}
+                    {/* 7. Flags */}
                     <td className="py-2.5 pl-3 pr-4">
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center justify-between gap-1.5">
                         <div className="flex flex-wrap items-center gap-1">
                           {visibleTags.length === 0 ? (
                             <span className="font-mono text-[11px] text-[#484F58]">
                               —
                             </span>
                           ) : (
-                            visibleTags.slice(0, 2).map((flag) => (
-                              <span
-                                key={flag.fullLabel}
-                                title={flag.fullLabel}
-                                style={{
-                                  backgroundColor: flag.bg,
-                                  color: flag.text,
-                                  borderColor: flag.border,
-                                }}
-                                className="inline-flex items-center rounded border px-1.5 py-0.5 font-mono text-[10px] whitespace-nowrap"
-                              >
-                                {flag.shortLabel}
-                              </span>
+                            visibleTags.slice(0, 2).map(({ rawTag, meta }) => (
+                              <InfoTooltip key={rawTag} term={rawTag}>
+                                <span
+                                  style={{
+                                    backgroundColor: meta.bg,
+                                    color: meta.text,
+                                    borderColor: meta.border,
+                                  }}
+                                  className="inline-flex items-center rounded border px-1.5 py-0.5 font-mono text-[10px] whitespace-nowrap"
+                                >
+                                  {meta.shortLabel}
+                                </span>
+                              </InfoTooltip>
                             ))
                           )}
                           {visibleTags.length > 2 && (
@@ -368,7 +426,7 @@ export function SubnetTable({
           {totalCount} active subnets
         </span>
         <span>
-          Click subnet name to open website · Click row to inspect on-chain evidence
+          Hover any metric or badge for plain-language explanations · Click row for evidence
         </span>
       </div>
     </div>

@@ -1,6 +1,7 @@
 import { Search, SlidersHorizontal, X } from 'lucide-react';
 import type { PerspectiveMode, SubnetRecord } from '../types/subnet';
 import { RISK_STYLES } from '../lib/format';
+import { InfoTooltip } from './InfoTooltip';
 
 export interface QuickPreset {
   netuid: number;
@@ -44,7 +45,6 @@ export function Toolbar({
     <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
       {/* Left: Search + Perspective Pill + Multi-Filter Toggle */}
       <div className="flex flex-wrap items-center gap-2.5">
-        {/* Search input */}
         <div className="relative w-full sm:w-[240px]">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6E7681]" />
           <input
@@ -67,38 +67,42 @@ export function Toolbar({
           )}
         </div>
 
-        {/* Capsule Perspective Toggle */}
+        {/* Capsule Perspective Toggle with hover explanations */}
         <div
           className="inline-flex h-9 items-center rounded-lg border border-white/[0.08] bg-[#11141B] p-0.5"
           role="tablist"
           aria-label="Evaluation perspective"
         >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={perspective === 'staker'}
-            onClick={() => onPerspectiveChange('staker')}
-            className={`h-full cursor-pointer rounded-md px-3 text-[12px] font-medium transition-all duration-150 ${
-              perspective === 'staker'
-                ? 'bg-[#1D2330] text-[#F0F6FC] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
-                : 'text-[#8B949E] hover:text-[#C9D1D9]'
-            }`}
-          >
-            dTAO Staker
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={perspective === 'miner'}
-            onClick={() => onPerspectiveChange('miner')}
-            className={`h-full cursor-pointer rounded-md px-3 text-[12px] font-medium transition-all duration-150 ${
-              perspective === 'miner'
-                ? 'bg-[#1D2330] text-[#F0F6FC] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
-                : 'text-[#8B949E] hover:text-[#C9D1D9]'
-            }`}
-          >
-            Miner Access
-          </button>
+          <InfoTooltip term="dTAO_Staker">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={perspective === 'staker'}
+              onClick={() => onPerspectiveChange('staker')}
+              className={`h-8 cursor-pointer rounded-md px-3 text-[12px] font-medium transition-all duration-150 ${
+                perspective === 'staker'
+                  ? 'bg-[#1D2330] text-[#F0F6FC] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
+                  : 'text-[#8B949E] hover:text-[#C9D1D9]'
+              }`}
+            >
+              dTAO Staker
+            </button>
+          </InfoTooltip>
+          <InfoTooltip term="Miner_Access">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={perspective === 'miner'}
+              onClick={() => onPerspectiveChange('miner')}
+              className={`h-8 cursor-pointer rounded-md px-3 text-[12px] font-medium transition-all duration-150 ${
+                perspective === 'miner'
+                  ? 'bg-[#1D2330] text-[#F0F6FC] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
+                  : 'text-[#8B949E] hover:text-[#C9D1D9]'
+              }`}
+            >
+              Miner Access
+            </button>
+          </InfoTooltip>
         </div>
 
         {/* Multi-Dimensional Filter Toggle Button */}

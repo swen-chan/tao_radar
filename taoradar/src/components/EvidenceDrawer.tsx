@@ -8,9 +8,11 @@ import {
   formatNumber,
   formatPct,
   formatTao,
+  formatUsdCompact,
   getFlagMeta,
   shortenAddress,
 } from '../lib/format';
+import { InfoTooltip } from './InfoTooltip';
 
 interface EvidenceDrawerProps {
   subnet: SubnetRecord | null;
@@ -85,30 +87,34 @@ export function EvidenceDrawer({
                   <h2 className="truncate text-[16px] font-semibold tracking-[-0.01em] text-[#F0F6FC]">
                     {subnet.name || `SN${subnet.netuid}`}
                   </h2>
-                  <span
-                    style={{
-                      backgroundColor: riskStyle.bg,
-                      color: riskStyle.text,
-                      borderColor: riskStyle.border,
-                    }}
-                    className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium"
-                  >
+                  <InfoTooltip term={subnet.risk_level}>
                     <span
-                      className="h-1.5 w-1.5 rounded-full"
-                      style={{ backgroundColor: riskStyle.dot }}
-                    />
-                    {subnet.risk_level}
-                  </span>
-                  <span
-                    style={{
-                      backgroundColor: accessStyle.bg,
-                      color: accessStyle.text,
-                      borderColor: accessStyle.border,
-                    }}
-                    className="inline-flex items-center rounded border px-2 py-0.5 font-mono text-[11px]"
-                  >
-                    {subnet.miner_entry_grade}
-                  </span>
+                      style={{
+                        backgroundColor: riskStyle.bg,
+                        color: riskStyle.text,
+                        borderColor: riskStyle.border,
+                      }}
+                      className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium"
+                    >
+                      <span
+                        className="h-1.5 w-1.5 rounded-full"
+                        style={{ backgroundColor: riskStyle.dot }}
+                      />
+                      {subnet.risk_level}
+                    </span>
+                  </InfoTooltip>
+                  <InfoTooltip term={subnet.miner_entry_grade}>
+                    <span
+                      style={{
+                        backgroundColor: accessStyle.bg,
+                        color: accessStyle.text,
+                        borderColor: accessStyle.border,
+                      }}
+                      className="inline-flex items-center rounded border px-2 py-0.5 font-mono text-[11px]"
+                    >
+                      {subnet.miner_entry_grade}
+                    </span>
+                  </InfoTooltip>
                 </div>
 
                 {/* Category + External Links */}
@@ -186,7 +192,7 @@ export function EvidenceDrawer({
 
             {/* Scrollable Body */}
             <div className="flex-1 space-y-6 overflow-y-auto px-5 py-5">
-              {/* Verbatim On-Chain Identity Description (only if published on-chain) */}
+              {/* Verbatim On-Chain Identity Description */}
               {subnet.description && (
                 <section className="rounded-lg border border-white/[0.08] bg-[#0D1016] px-3.5 py-2.5">
                   <div className="mb-1 font-mono text-[10px] uppercase tracking-[0.05em] text-[#6E7681]">
@@ -198,7 +204,7 @@ export function EvidenceDrawer({
                 </section>
               )}
 
-              {/* 1. Core Metrics Grid */}
+              {/* 1. Core Metrics Grid (Every card has its own 'i' tooltip!) */}
               <section>
                 <div className="mb-2.5 flex items-center justify-between">
                   <h3 className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#8B949E]">
@@ -209,30 +215,46 @@ export function EvidenceDrawer({
                   </span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                {/* Top 2 Market Valuation & Pool cards */}
+                <div className="mb-2.5 grid grid-cols-2 gap-2.5">
                   <MetricCell
-                    label="dTAO Pool"
-                    value={formatTao(subnet.tao_in, 1)}
-                    sub={subnet.liquidity_tier}
+                    label="Market Cap (MC)"
+                    term="MC"
+                    value={formatUsdCompact(subnet.market_cap_usd)}
+                    sub={`${formatTao(subnet.market_cap_tao, 0)} · ${subnet.mc_tier ?? '—'}`}
                   />
                   <MetricCell
+                    label="dTAO Pool"
+                    term="dTAO_Pool"
+                    value={formatTao(subnet.tao_in, 1)}
+                    sub={`${subnet.liquidity_tier} · α = ${subnet.alpha_price_tao !== undefined ? subnet.alpha_price_tao.toFixed(4) : '—'} τ`}
+                  />
+                </div>
+
+                {/* 6 Core Anti-Sybil & Health Telemetry cards */}
+                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                  <MetricCell
                     label="Health Score"
+                    term="Health_Score"
                     value={`${subnet.health_score}`}
                     sub={`Miner Score ${subnet.miner_entry_score}/100`}
                     valueColor={riskStyle.text}
                   />
                   <MetricCell
                     label="HHI Index"
+                    term="HHI_Index"
                     value={formatNumber(subnet.hhi_coldkey, 1)}
                     sub="Scale 0–10,000"
                   />
                   <MetricCell
                     label="Top 3 Coldkey"
+                    term="Top3_Coldkey"
                     value={formatPct(subnet.top3_coldkey_share, 2)}
                     sub={`Top 1: ${formatPct(subnet.top1_coldkey_share, 2)}`}
                   />
                   <MetricCell
                     label="Owner Share"
+                    term="Owner_Share"
                     value={formatPct(subnet.owner_incentive_share, 2)}
                     sub={`${subnet.owner_active_uids} active UID${subnet.owner_active_uids === 1 ? '' : 's'}`}
                     valueColor={
@@ -241,6 +263,7 @@ export function EvidenceDrawer({
                   />
                   <MetricCell
                     label="Routing Mode"
+                    term="Routing_Mode"
                     value={
                       subnet.ip_routing_mode === 'Onchain_Axon'
                         ? 'Onchain_Axon'
@@ -249,24 +272,43 @@ export function EvidenceDrawer({
                     sub={`Valid IPs: ${subnet.valid_ip_miners}`}
                     compactValue
                   />
+                  <MetricCell
+                    label="Alpha Price"
+                    term="Alpha_Price"
+                    value={
+                      typeof subnet.alpha_price_tao === 'number'
+                        ? `${subnet.alpha_price_tao.toFixed(4)} τ`
+                        : '—'
+                    }
+                    sub="Spot tao_in / alpha_in"
+                  />
                 </div>
 
-                {/* Secondary exact ratios */}
+                {/* Secondary exact ratios (each with 'i' tooltip!) */}
                 <div className="mt-2.5 grid grid-cols-3 divide-x divide-white/[0.06] rounded-lg border border-white/[0.08] bg-[#0D1016] py-2 font-mono text-[11px] tabular-nums">
                   <div className="px-3">
-                    <div className="text-[10px] text-[#6E7681]">Coldkeys</div>
+                    <div className="flex items-center justify-between text-[10px] text-[#6E7681]">
+                      <span>Coldkeys</span>
+                      <InfoTooltip term="Coldkeys" iconOnly />
+                    </div>
                     <div className="mt-0.5 text-[#E6EDF3]">
                       {subnet.unique_coldkeys}
                     </div>
                   </div>
                   <div className="px-3">
-                    <div className="text-[10px] text-[#6E7681]">UIDs / Coldkey</div>
+                    <div className="flex items-center justify-between text-[10px] text-[#6E7681]">
+                      <span>UIDs / Coldkey</span>
+                      <InfoTooltip term="UIDs_Per_Coldkey" iconOnly />
+                    </div>
                     <div className="mt-0.5 text-[#E6EDF3]">
                       {subnet.uids_per_coldkey.toFixed(2)}×
                     </div>
                   </div>
                   <div className="px-3">
-                    <div className="text-[10px] text-[#6E7681]">Max UIDs / CK</div>
+                    <div className="flex items-center justify-between text-[10px] text-[#6E7681]">
+                      <span>Max UIDs / CK</span>
+                      <InfoTooltip term="Max_UIDs_CK" iconOnly />
+                    </div>
                     <div
                       className={`mt-0.5 ${
                         subnet.max_uids_single_coldkey >= 10
@@ -279,23 +321,24 @@ export function EvidenceDrawer({
                   </div>
                 </div>
 
-                {/* Rule Flags */}
+                {/* Rule Flags with hover explanations */}
                 {tags.length > 0 && (
                   <div className="mt-3 flex flex-wrap items-center gap-1.5">
                     {tags.map((tag) => {
                       const meta = getFlagMeta(tag);
                       return (
-                        <span
-                          key={tag}
-                          style={{
-                            backgroundColor: meta.bg,
-                            color: meta.text,
-                            borderColor: meta.border,
-                          }}
-                          className="rounded border px-2 py-0.5 font-mono text-[11px]"
-                        >
-                          {tag}
-                        </span>
+                        <InfoTooltip key={tag} term={tag}>
+                          <span
+                            style={{
+                              backgroundColor: meta.bg,
+                              color: meta.text,
+                              borderColor: meta.border,
+                            }}
+                            className="inline-flex items-center gap-1 rounded border px-2 py-0.5 font-mono text-[11px]"
+                          >
+                            <span>{tag}</span>
+                          </span>
+                        </InfoTooltip>
                       );
                     })}
                   </div>
@@ -305,9 +348,12 @@ export function EvidenceDrawer({
               {/* 2. Coldkey Concentration Breakdown */}
               <section>
                 <div className="mb-2.5 flex items-center justify-between">
-                  <h3 className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#8B949E]">
-                    Coldkey Concentration
-                  </h3>
+                  <div className="flex items-center gap-1.5">
+                    <h3 className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#8B949E]">
+                      Coldkey Concentration
+                    </h3>
+                    <InfoTooltip term="Top3_Coldkey" iconOnly />
+                  </div>
                   <span className="font-mono text-[11px] text-[#6E7681] tabular-nums">
                     Top {topColdkeys.length} of {subnet.unique_coldkeys} coldkeys
                   </span>
@@ -352,9 +398,11 @@ export function EvidenceDrawer({
                                 <Copy className="h-3 w-3 text-[#6E7681]" />
                               </button>
                               {ck.is_owner && (
-                                <span className="rounded border border-[#FB923C]/30 bg-[#F97316]/12 px-1.5 py-0.2 font-mono text-[10px] text-[#FB923C]">
-                                  OWNER
-                                </span>
+                                <InfoTooltip term="Owner_Share">
+                                  <span className="rounded border border-[#FB923C]/30 bg-[#F97316]/12 px-1.5 py-0.2 font-mono text-[10px] text-[#FB923C]">
+                                    OWNER
+                                  </span>
+                                </InfoTooltip>
                               )}
                             </div>
 
@@ -394,9 +442,12 @@ export function EvidenceDrawer({
               {/* 3. IP Distribution Breakdown */}
               <section>
                 <div className="mb-2.5 flex items-center justify-between">
-                  <h3 className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#8B949E]">
-                    IP Distribution
-                  </h3>
+                  <div className="flex items-center gap-1.5">
+                    <h3 className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#8B949E]">
+                      IP Distribution
+                    </h3>
+                    <InfoTooltip term="IP_Cluster" iconOnly />
+                  </div>
                   <span className="font-mono text-[11px] text-[#6E7681] tabular-nums">
                     {subnet.ip_routing_mode}
                   </span>
@@ -405,8 +456,9 @@ export function EvidenceDrawer({
                 {subnet.ip_routing_mode === 'Offchain_Routing' ? (
                   <div className="rounded-xl border border-white/[0.08] bg-[#0D1016] px-4 py-3.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[12px] text-[#C9D1D9]">
-                        Offchain_Routing (Valid Axon IPs &lt; 5)
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[12px] text-[#C9D1D9]">
+                        <span>Offchain_Routing (Valid Axon IPs &lt; 5)</span>
+                        <InfoTooltip term="Offchain_Routing" iconOnly />
                       </span>
                       <span className="rounded border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] text-[#8B949E]">
                         NEUTRAL
@@ -423,13 +475,19 @@ export function EvidenceDrawer({
                   <div className="space-y-3 rounded-xl border border-white/[0.08] bg-[#0D1016] p-3.5">
                     <div className="grid grid-cols-3 gap-2 font-mono text-[11px] tabular-nums">
                       <div className="rounded-md border border-white/[0.06] bg-[#11141B] px-2.5 py-1.5">
-                        <div className="text-[10px] text-[#6E7681]">Unique / Valid</div>
+                        <div className="flex items-center justify-between text-[10px] text-[#6E7681]">
+                          <span>Unique / Valid</span>
+                          <InfoTooltip term="Onchain_Axon" iconOnly />
+                        </div>
                         <div className="mt-0.5 text-[#E6EDF3]">
                           {subnet.unique_valid_ips} / {subnet.valid_ip_miners}
                         </div>
                       </div>
                       <div className="rounded-md border border-white/[0.06] bg-[#11141B] px-2.5 py-1.5">
-                        <div className="text-[10px] text-[#6E7681]">Uniqueness</div>
+                        <div className="flex items-center justify-between text-[10px] text-[#6E7681]">
+                          <span>Uniqueness</span>
+                          <InfoTooltip term="IP_Uniqueness" iconOnly />
+                        </div>
                         <div
                           className={`mt-0.5 ${
                             subnet.valid_ip_uniqueness !== null &&
@@ -442,7 +500,10 @@ export function EvidenceDrawer({
                         </div>
                       </div>
                       <div className="rounded-md border border-white/[0.06] bg-[#11141B] px-2.5 py-1.5">
-                        <div className="text-[10px] text-[#6E7681]">Max / IP</div>
+                        <div className="flex items-center justify-between text-[10px] text-[#6E7681]">
+                          <span>Max / IP</span>
+                          <InfoTooltip term="Max_IP_Count" iconOnly />
+                        </div>
                         <div
                           className={`mt-0.5 ${
                             subnet.max_ip_miner_count >= 10
@@ -546,6 +607,7 @@ export function EvidenceDrawer({
 
 interface MetricCellProps {
   label: string;
+  term: string;
   value: string;
   sub?: string;
   valueColor?: string;
@@ -554,6 +616,7 @@ interface MetricCellProps {
 
 function MetricCell({
   label,
+  term,
   value,
   sub,
   valueColor,
@@ -561,8 +624,11 @@ function MetricCell({
 }: MetricCellProps) {
   return (
     <div className="rounded-lg border border-white/[0.08] bg-[#0D1016] px-3 py-2.5">
-      <div className="text-[10px] font-medium uppercase tracking-[0.04em] text-[#6E7681]">
-        {label}
+      <div className="flex items-center justify-between gap-1">
+        <span className="truncate text-[10px] font-medium uppercase tracking-[0.04em] text-[#6E7681]">
+          {label}
+        </span>
+        <InfoTooltip term={term} iconOnly />
       </div>
       <div
         style={valueColor ? { color: valueColor } : undefined}

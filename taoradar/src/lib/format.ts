@@ -210,6 +210,14 @@ export function formatTao(value: number | null | undefined, decimals = 1): strin
   })} τ`;
 }
 
+export function formatUsdCompact(value: number | null | undefined): string {
+  if (typeof value !== 'number' || Number.isNaN(value)) return '—';
+  if (value >= 1_000_000_000) return `$${(value / 1_000_000_000).toFixed(2)}B`;
+  if (value >= 1_000_000) return `$${(value / 1_000_000).toFixed(2)}M`;
+  if (value >= 1_000) return `$${(value / 1_000).toFixed(0)}K`;
+  return `$${value.toFixed(0)}`;
+}
+
 export function formatPct(
   ratio: number | null | undefined,
   decimals = 1

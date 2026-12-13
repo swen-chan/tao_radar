@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import rawData from './data/subnets_v2_data.json';
 import type {
+  McTier,
   MultiFilterState,
   PerspectiveMode,
   RiskLevel,
@@ -11,7 +12,8 @@ import type {
   SubnetsV2Payload,
 } from './types/subnet';
 import { Navbar } from './components/Navbar';
-import { RiskDistributionBar } from './components/RiskDistributionBar';
+import { EcosystemMap } from './components/EcosystemMap';
+import { RiskDonutChart } from './components/RiskDonutChart';
 import { Toolbar } from './components/Toolbar';
 import { FilterBar, countActiveFilters } from './components/FilterBar';
 import { SubnetTable } from './components/SubnetTable';
@@ -24,10 +26,12 @@ const payload = rawData as unknown as SubnetsV2Payload;
 const EMPTY_FILTERS: MultiFilterState = {
   risks: [],
   categories: [],
+  mcTiers: [],
   liquidityTiers: [],
   accessGrades: [],
   routingModes: [],
   flags: [],
+  minMcUsdM: '',
   minTaoIn: '',
   maxTop3Pct: '',
   minActiveMiners: '',
@@ -45,7 +49,7 @@ export default function App() {
   const [filtersExpanded, setFiltersExpanded] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [perspective, setPerspective] = useState<PerspectiveMode>('staker');
-  const [sortKey, setSortKey] = useState<SortKey>('tao_in');
+  const [sortKey, setSortKey] = useState<SortKey>('market_cap_usd');
   const [sortDir, setSortDir] = useState<SortDirection>('desc');
   const [activeSubnet, setActiveSubnet] = useState<SubnetRecord | null>(null);
   const [challengeSubnet, setChallengeSubnet] = useState<SubnetRecord | null>(
@@ -54,6 +58,7 @@ export default function App() {
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   const toastTimerRef = useRef<number | null>(null);
+  const tableSectionRef = useRef<HTMLDivElement | null>(null);
 
   const subnets = useMemo<SubnetRecord[]>(
     () => (Array.isArray(payload.subnets) ? payload.subnets : []),
@@ -66,6 +71,13 @@ export default function App() {
       map.set(s.netuid, s);
     }
     return map;
+  }, [subnets]);
+
+  const totalMcUsd = useMemo(() => {
+    if (typeof payload.meta.total_market_cap_usd === 'number') {
+      return payload.meta.total_market_cap_usd;
+    }
+    return subnets.reduce((acc, s) => acc + (s.market_cap_usd ?? 0), 0);
   }, [subnets]);
 
   const activeFilterCount = useMemo(() => countActiveFilters(filters), [filters]);
@@ -113,6 +125,14 @@ export default function App() {
     setFilters((prev) => ({ ...prev, risks: [] }));
   }, []);
 
+  const handleFilterByCategoryFromMap = useCallback((cat: SubnetCategory) => {
+    setFilters((prev) => ({ ...prev, categories: [cat] }));
+    tableSectionRef.current?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    });
+  }, []);
+
   const handleResetFilters = useCallback(() => {
     setFilters(EMPTY_FILTERS);
   }, []);
@@ -120,7 +140,7 @@ export default function App() {
   const handlePerspectiveChange = useCallback((mode: PerspectiveMode) => {
     setPerspective(mode);
     if (mode === 'staker') {
-      setSortKey('tao_in');
+      setSortKey('market_cap_usd');
       setSortDir('desc');
     } else {
       setSortKey('miner_entry_score');
@@ -144,6 +164,10 @@ export default function App() {
     const q = searchQuery.trim().toLowerCase();
     const qStripped = q.startsWith('sn') ? q.slice(2).trim() : q;
 
+    const minMcUsd =
+      filters.minMcUsdM.trim() !== ''
+        ? Number(filters.minMcUsdM) * 1_000_000
+        : null;
     const minTao =
       filters.minTaoIn.trim() !== '' ? Number(filters.minTaoIn) : null;
     const maxTop3 =
@@ -154,18 +178,20 @@ export default function App() {
         : null;
 
     const filtered = subnets.filter((s) => {
-      // 1. Risk multi-select (OR within group)
       if (filters.risks.length > 0 && !filters.risks.includes(s.risk_level)) {
         return false;
       }
 
-      // 2. Category / Sector multi-select (OR within group)
       const cat: SubnetCategory = s.category ?? 'Unclassified';
       if (filters.categories.length > 0 && !filters.categories.includes(cat)) {
         return false;
       }
 
-      // 3. Liquidity tier multi-select
+      const mcTier: McTier = s.mc_tier ?? 'Small';
+      if (filters.mcTiers.length > 0 && !filters.mcTiers.includes(mcTier)) {
+        return false;
+      }
+
       if (
         filters.liquidityTiers.length > 0 &&
         !filters.liquidityTiers.includes(s.liquidity_tier)
@@ -173,7 +199,6 @@ export default function App() {
         return false;
       }
 
-      // 4. Miner access multi-select
       if (
         filters.accessGrades.length > 0 &&
         !filters.accessGrades.includes(s.miner_entry_grade)
@@ -181,7 +206,6 @@ export default function App() {
         return false;
       }
 
-      // 5. Routing architecture multi-select
       if (
         filters.routingModes.length > 0 &&
         !filters.routingModes.includes(s.ip_routing_mode)
@@ -189,7 +213,6 @@ export default function App() {
         return false;
       }
 
-      // 6. Rule flags multi-select (OR within selected flag conditions)
       if (filters.flags.length > 0) {
         const sTags = Array.isArray(s.tags) ? s.tags : [];
         const hasAnyRiskFlag = sTags.some((t) => RISK_FLAG_NAMES.has(t));
@@ -200,7 +223,13 @@ export default function App() {
         if (!matchesFlag) return false;
       }
 
-      // 7. Numeric thresholds
+      if (
+        minMcUsd !== null &&
+        !Number.isNaN(minMcUsd) &&
+        (s.market_cap_usd ?? 0) < minMcUsd
+      ) {
+        return false;
+      }
       if (minTao !== null && !Number.isNaN(minTao) && s.tao_in < minTao) {
         return false;
       }
@@ -219,7 +248,6 @@ export default function App() {
         return false;
       }
 
-      // 8. Free-text search (NetUID, name, category, on-chain description)
       if (!q) return true;
       const nameMatch = (s.name || '').toLowerCase().includes(q);
       const catMatch = cat.toLowerCase().includes(q);
@@ -238,7 +266,9 @@ export default function App() {
       const aVal = Number(a[sortKey] ?? 0);
       const bVal = Number(b[sortKey] ?? 0);
       if (aVal !== bVal) return (aVal - bVal) * mult;
-      if (a.tao_in !== b.tao_in) return b.tao_in - a.tao_in;
+      if ((a.market_cap_usd ?? 0) !== (b.market_cap_usd ?? 0)) {
+        return (b.market_cap_usd ?? 0) - (a.market_cap_usd ?? 0);
+      }
       return a.netuid - b.netuid;
     });
   }, [subnets, filters, searchQuery, sortKey, sortDir]);
@@ -247,45 +277,61 @@ export default function App() {
     <div className="min-h-screen bg-[#0A0C10] text-[#E6EDF3]">
       <Navbar meta={payload.meta} />
 
-      <main className="mx-auto max-w-[1280px] space-y-4 px-4 pb-16 pt-6 sm:px-6">
-        <RiskDistributionBar
-          meta={payload.meta}
-          selectedRisks={filters.risks}
-          onToggleRisk={handleToggleRisk}
-          onClearRisks={handleClearRisks}
-        />
+      <main className="mx-auto max-w-[1280px] space-y-5 px-4 pb-16 pt-5 sm:px-6">
+        {/* Top Hero: Interactive Ecosystem Map (8 cols) + Risk Donut Chart (4 cols) */}
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <EcosystemMap
+              subnets={subnets}
+              totalMcUsd={totalMcUsd}
+              onFilterByCategory={handleFilterByCategoryFromMap}
+              onInspectSubnet={(subnet) => setActiveSubnet(subnet)}
+            />
+          </div>
+          <div className="lg:col-span-4">
+            <RiskDonutChart
+              meta={payload.meta}
+              selectedRisks={filters.risks}
+              onToggleRisk={handleToggleRisk}
+              onClearRisks={handleClearRisks}
+            />
+          </div>
+        </div>
 
-        <Toolbar
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-          perspective={perspective}
-          onPerspectiveChange={handlePerspectiveChange}
-          filtersExpanded={filtersExpanded}
-          onToggleFilters={() => setFiltersExpanded((v) => !v)}
-          activeFilterCount={activeFilterCount}
-          subnetsById={subnetsById}
-          activeNetuid={activeSubnet?.netuid ?? null}
-          onQuickOpen={(subnet) => setActiveSubnet(subnet)}
-        />
+        {/* Explorer Section: Search / Perspective / Multi-Filters + Full Radar Table */}
+        <div ref={tableSectionRef} className="space-y-3.5 pt-1">
+          <Toolbar
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            perspective={perspective}
+            onPerspectiveChange={handlePerspectiveChange}
+            filtersExpanded={filtersExpanded}
+            onToggleFilters={() => setFiltersExpanded((v) => !v)}
+            activeFilterCount={activeFilterCount}
+            subnetsById={subnetsById}
+            activeNetuid={activeSubnet?.netuid ?? null}
+            onQuickOpen={(subnet) => setActiveSubnet(subnet)}
+          />
 
-        <FilterBar
-          meta={payload.meta}
-          filters={filters}
-          expanded={filtersExpanded}
-          onChange={setFilters}
-          onReset={handleResetFilters}
-        />
+          <FilterBar
+            meta={payload.meta}
+            filters={filters}
+            expanded={filtersExpanded}
+            onChange={setFilters}
+            onReset={handleResetFilters}
+          />
 
-        <SubnetTable
-          subnets={filteredAndSortedSubnets}
-          totalCount={subnets.length}
-          perspective={perspective}
-          sortKey={sortKey}
-          sortDir={sortDir}
-          onSort={handleSort}
-          activeNetuid={activeSubnet?.netuid ?? null}
-          onSelectSubnet={(subnet) => setActiveSubnet(subnet)}
-        />
+          <SubnetTable
+            subnets={filteredAndSortedSubnets}
+            totalCount={subnets.length}
+            perspective={perspective}
+            sortKey={sortKey}
+            sortDir={sortDir}
+            onSort={handleSort}
+            activeNetuid={activeSubnet?.netuid ?? null}
+            onSelectSubnet={(subnet) => setActiveSubnet(subnet)}
+          />
+        </div>
       </main>
 
       <EvidenceDrawer
