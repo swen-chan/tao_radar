@@ -11,12 +11,13 @@ import type {
   SubnetRecord,
   SubnetsV2Payload,
 } from './types/subnet';
-import { Navbar } from './components/Navbar';
+import { Navbar, type ActiveTab } from './components/Navbar';
 import { EcosystemMap } from './components/EcosystemMap';
 import { RiskDonutChart } from './components/RiskDonutChart';
 import { Toolbar } from './components/Toolbar';
 import { FilterBar, countActiveFilters } from './components/FilterBar';
 import { SubnetTable } from './components/SubnetTable';
+import { ParticipateTab } from './components/ParticipateTab';
 import { EvidenceDrawer } from './components/EvidenceDrawer';
 import { ChallengeModal } from './components/ChallengeModal';
 import { Toast } from './components/Toast';
@@ -45,6 +46,7 @@ const RISK_FLAG_NAMES = new Set([
 ]);
 
 export default function App() {
+  const [activeTab, setActiveTab] = useState<ActiveTab>('radar');
   const [filters, setFilters] = useState<MultiFilterState>(EMPTY_FILTERS);
   const [filtersExpanded, setFiltersExpanded] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -275,63 +277,77 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#0A0C10] text-[#E6EDF3]">
-      <Navbar meta={payload.meta} />
+      <Navbar
+        meta={payload.meta}
+        activeTab={activeTab}
+        onTabChange={setActiveTab}
+      />
 
       <main className="mx-auto max-w-[1280px] space-y-5 px-4 pb-16 pt-5 sm:px-6">
-        {/* Top Hero: Interactive Ecosystem Map (8 cols) + Risk Donut Chart (4 cols) */}
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-          <div className="lg:col-span-8">
-            <EcosystemMap
-              subnets={subnets}
-              totalMcUsd={totalMcUsd}
-              onFilterByCategory={handleFilterByCategoryFromMap}
-              onInspectSubnet={(subnet) => setActiveSubnet(subnet)}
-            />
-          </div>
-          <div className="lg:col-span-4">
-            <RiskDonutChart
-              meta={payload.meta}
-              selectedRisks={filters.risks}
-              onToggleRisk={handleToggleRisk}
-              onClearRisks={handleClearRisks}
-            />
-          </div>
-        </div>
-
-        {/* Explorer Section: Search / Perspective / Multi-Filters + Full Radar Table */}
-        <div ref={tableSectionRef} className="space-y-3.5 pt-1">
-          <Toolbar
-            searchQuery={searchQuery}
-            onSearchChange={setSearchQuery}
-            perspective={perspective}
-            onPerspectiveChange={handlePerspectiveChange}
-            filtersExpanded={filtersExpanded}
-            onToggleFilters={() => setFiltersExpanded((v) => !v)}
-            activeFilterCount={activeFilterCount}
-            subnetsById={subnetsById}
-            activeNetuid={activeSubnet?.netuid ?? null}
-            onQuickOpen={(subnet) => setActiveSubnet(subnet)}
+        {activeTab === 'participate' ? (
+          <ParticipateTab
+            sn32={subnetsById.get(32)}
+            headBlock={payload.meta.head_block}
+            onCopy={handleCopy}
           />
+        ) : (
+          <>
+            {/* Top Hero: Interactive Ecosystem Map (8 cols) + Risk Donut Chart (4 cols) */}
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+              <div className="lg:col-span-8">
+                <EcosystemMap
+                  subnets={subnets}
+                  totalMcUsd={totalMcUsd}
+                  onFilterByCategory={handleFilterByCategoryFromMap}
+                  onInspectSubnet={(subnet) => setActiveSubnet(subnet)}
+                />
+              </div>
+              <div className="lg:col-span-4">
+                <RiskDonutChart
+                  meta={payload.meta}
+                  selectedRisks={filters.risks}
+                  onToggleRisk={handleToggleRisk}
+                  onClearRisks={handleClearRisks}
+                />
+              </div>
+            </div>
 
-          <FilterBar
-            meta={payload.meta}
-            filters={filters}
-            expanded={filtersExpanded}
-            onChange={setFilters}
-            onReset={handleResetFilters}
-          />
+            {/* Explorer Section: Search / Perspective / Multi-Filters + Full Radar Table */}
+            <div ref={tableSectionRef} className="space-y-3.5 pt-1">
+              <Toolbar
+                searchQuery={searchQuery}
+                onSearchChange={setSearchQuery}
+                perspective={perspective}
+                onPerspectiveChange={handlePerspectiveChange}
+                filtersExpanded={filtersExpanded}
+                onToggleFilters={() => setFiltersExpanded((v) => !v)}
+                activeFilterCount={activeFilterCount}
+                subnetsById={subnetsById}
+                activeNetuid={activeSubnet?.netuid ?? null}
+                onQuickOpen={(subnet) => setActiveSubnet(subnet)}
+              />
 
-          <SubnetTable
-            subnets={filteredAndSortedSubnets}
-            totalCount={subnets.length}
-            perspective={perspective}
-            sortKey={sortKey}
-            sortDir={sortDir}
-            onSort={handleSort}
-            activeNetuid={activeSubnet?.netuid ?? null}
-            onSelectSubnet={(subnet) => setActiveSubnet(subnet)}
-          />
-        </div>
+              <FilterBar
+                meta={payload.meta}
+                filters={filters}
+                expanded={filtersExpanded}
+                onChange={setFilters}
+                onReset={handleResetFilters}
+              />
+
+              <SubnetTable
+                subnets={filteredAndSortedSubnets}
+                totalCount={subnets.length}
+                perspective={perspective}
+                sortKey={sortKey}
+                sortDir={sortDir}
+                onSort={handleSort}
+                activeNetuid={activeSubnet?.netuid ?? null}
+                onSelectSubnet={(subnet) => setActiveSubnet(subnet)}
+              />
+            </div>
+          </>
+        )}
       </main>
 
       <EvidenceDrawer
