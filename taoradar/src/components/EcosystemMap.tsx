@@ -256,8 +256,8 @@ export function EcosystemMap({
               <InfoTooltip
                 term="MC"
                 custom={{
-                  title: '全网生态动态网络图',
-                  body: '按子网提供的核心 AI 服务/商品聚合为 9 大业务赛道 + Other（未分类/空简介子网），并实时流动展示产业链上下游关联。气泡面积与流通市值（MC）成正比：点击赛道下钻查看所有子网，点击子网气泡直接跳转官网。',
+                  title: 'Live Bittensor Ecosystem Map',
+                  body: 'Groups all 137 active subnets into 9 AI service sectors plus Other (unclassified/empty-metadata subnets) with animated value-chain links. Bubble area is proportional to Market Cap (MC): click any sector to drill into its subnets, then click any subnet bubble to visit its website.',
                 }}
                 iconOnly
               />
