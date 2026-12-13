@@ -1,0 +1,2080 @@
+{
+  "scanned_at_utc": "2026-12-13T04:23:33.663037+00:00",
+  "bittensor_version": "11.3.11",
+  "elapsed_seconds": 55.21,
+  "subnets": [
+    {
+      "netuid": 4,
+      "name": "Targon",
+      "onchain_name": "Targon",
+      "group": "标杆对照组",
+      "block": 9710959,
+      "total_uids": 256,
+      "active_miners": 4,
+      "top3_coldkey_pct": 100.0,
+      "unique_ip_rate_pct": 100.0,
+      "top5_miner_pct": 100.0,
+      "tao_in": 136021.46,
+      "risk_flags": [
+        "高女巫集中",
+        "寡头垄断"
+      ],
+      "risk_str": "高女巫集中 / 寡头垄断",
+      "status": "ok",
+      "error": null,
+      "forensics": {
+        "owner_coldkey": "5CXGPMnq9RCCLUEvp9G2iUuabw69TSFM155UVS1S4Zmusaxv",
+        "total_coldkeys": 4,
+        "valid_ip_miners": 4,
+        "invalid_ip_miners": 0,
+        "unique_valid_ips": 4,
+        "top_coldkeys": [
+          {
+            "coldkey": "5HdqToFx8M52oypRPG7rrbC7RF3ZUMZmGErtxAXgfR4sHVxw",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 69.36,
+            "uids_sample": [
+              156
+            ]
+          },
+          {
+            "coldkey": "5CvZ4WvCHpxLL7unC1JGBnPZBuxNWKfwXrHCoBh5SxKh5HxV",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 23.31,
+            "uids_sample": [
+              32
+            ]
+          },
+          {
+            "coldkey": "5GgR6bHapEZbs2KaDbvuDmajCstPswaF8JnZdB6tnmm5xFHB",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 7.32,
+            "uids_sample": [
+              172
+            ]
+          },
+          {
+            "coldkey": "5Fsaw8RJ1ptAf4kikHk6d8PVHS7vEd4whjccrFKKrCZ8XFRT",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 0.0,
+            "uids_sample": [
+              28
+            ]
+          }
+        ],
+        "top_ips": [
+          {
+            "ip": "50.116.30.170",
+            "miner_count": 1,
+            "miner_share_pct": 25.0,
+            "incentive_pct": 0.0
+          },
+          {
+            "ip": "45.79.9.65",
+            "miner_count": 1,
+            "miner_share_pct": 25.0,
+            "incentive_pct": 23.31
+          },
+          {
+            "ip": "45.33.23.45",
+            "miner_count": 1,
+            "miner_share_pct": 25.0,
+            "incentive_pct": 69.36
+          },
+          {
+            "ip": "35.222.233.203",
+            "miner_count": 1,
+            "miner_share_pct": 25.0,
+            "incentive_pct": 7.32
+          }
+        ],
+        "top_miners": [
+          {
+            "uid": 156,
+            "coldkey": "5HdqToFx8M52oypRPG7rrbC7RF3ZUMZmGErtxAXgfR4sHVxw",
+            "ip": "45.33.23.45",
+            "incentive_pct": 69.36
+          },
+          {
+            "uid": 32,
+            "coldkey": "5CvZ4WvCHpxLL7unC1JGBnPZBuxNWKfwXrHCoBh5SxKh5HxV",
+            "ip": "45.79.9.65",
+            "incentive_pct": 23.31
+          },
+          {
+            "uid": 172,
+            "coldkey": "5GgR6bHapEZbs2KaDbvuDmajCstPswaF8JnZdB6tnmm5xFHB",
+            "ip": "35.222.233.203",
+            "incentive_pct": 7.32
+          },
+          {
+            "uid": 28,
+            "coldkey": "5Fsaw8RJ1ptAf4kikHk6d8PVHS7vEd4whjccrFKKrCZ8XFRT",
+            "ip": "50.116.30.170",
+            "incentive_pct": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "netuid": 10,
+      "name": "Pareton",
+      "onchain_name": "Pareton",
+      "group": "中长尾抽样",
+      "block": 9710959,
+      "total_uids": 256,
+      "active_miners": 1,
+      "top3_coldkey_pct": 100.0,
+      "unique_ip_rate_pct": 0.0,
+      "top5_miner_pct": 100.0,
+      "tao_in": 12044.87,
+      "risk_flags": [
+        "高女巫集中",
+        "IP扎堆/空壳",
+        "寡头垄断"
+      ],
+      "risk_str": "高女巫集中 / IP扎堆/空壳 / 寡头垄断",
+      "status": "ok",
+      "error": null,
+      "forensics": {
+        "owner_coldkey": "5CXTqo5T5H84w2obb9fLckmAmk7cSEc44HfuSpnBKbsFUVy3",
+        "total_coldkeys": 1,
+        "valid_ip_miners": 0,
+        "invalid_ip_miners": 1,
+        "unique_valid_ips": 0,
+        "top_coldkeys": [
+          {
+            "coldkey": "5CXTqo5T5H84w2obb9fLckmAmk7cSEc44HfuSpnBKbsFUVy3",
+            "is_subnet_owner": true,
+            "miner_count": 1,
+            "incentive_pct": 100.0,
+            "uids_sample": [
+              201
+            ]
+          }
+        ],
+        "top_ips": [],
+        "top_miners": [
+          {
+            "uid": 201,
+            "coldkey": "5CXTqo5T5H84w2obb9fLckmAmk7cSEc44HfuSpnBKbsFUVy3",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "netuid": 52,
+      "name": "Dojo",
+      "onchain_name": "Dojo",
+      "group": "中长尾抽样",
+      "block": 9710960,
+      "total_uids": 256,
+      "active_miners": 1,
+      "top3_coldkey_pct": 100.0,
+      "unique_ip_rate_pct": 0.0,
+      "top5_miner_pct": 100.0,
+      "tao_in": 16980.45,
+      "risk_flags": [
+        "高女巫集中",
+        "IP扎堆/空壳",
+        "寡头垄断"
+      ],
+      "risk_str": "高女巫集中 / IP扎堆/空壳 / 寡头垄断",
+      "status": "ok",
+      "error": null,
+      "forensics": {
+        "owner_coldkey": "5Fv1ZvNPsEvUN6jfia6Mv3ZoefZ6KdoowGMjkPMX61QwRLXx",
+        "total_coldkeys": 1,
+        "valid_ip_miners": 0,
+        "invalid_ip_miners": 1,
+        "unique_valid_ips": 0,
+        "top_coldkeys": [
+          {
+            "coldkey": "5Fv1ZvNPsEvUN6jfia6Mv3ZoefZ6KdoowGMjkPMX61QwRLXx",
+            "is_subnet_owner": true,
+            "miner_count": 1,
+            "incentive_pct": 100.0,
+            "uids_sample": [
+              158
+            ]
+          }
+        ],
+        "top_ips": [],
+        "top_miners": [
+          {
+            "uid": 158,
+            "coldkey": "5Fv1ZvNPsEvUN6jfia6Mv3ZoefZ6KdoowGMjkPMX61QwRLXx",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "netuid": 60,
+      "name": "Bitsec.ai",
+      "onchain_name": "Bitsec.ai",
+      "group": "中长尾抽样",
+      "block": 9710960,
+      "total_uids": 256,
+      "active_miners": 3,
+      "top3_coldkey_pct": 100.0,
+      "unique_ip_rate_pct": 0.0,
+      "top5_miner_pct": 100.0,
+      "tao_in": 4942.71,
+      "risk_flags": [
+        "高女巫集中",
+        "IP扎堆/空壳",
+        "寡头垄断"
+      ],
+      "risk_str": "高女巫集中 / IP扎堆/空壳 / 寡头垄断",
+      "status": "ok",
+      "error": null,
+      "forensics": {
+        "owner_coldkey": "5CXLwkK1Scd1uiMUrXYjJUTTPxqqyH2FTJQNLp9uXQhA9rhR",
+        "total_coldkeys": 3,
+        "valid_ip_miners": 0,
+        "invalid_ip_miners": 3,
+        "unique_valid_ips": 0,
+        "top_coldkeys": [
+          {
+            "coldkey": "5CXLwkK1Scd1uiMUrXYjJUTTPxqqyH2FTJQNLp9uXQhA9rhR",
+            "is_subnet_owner": true,
+            "miner_count": 1,
+            "incentive_pct": 50.0,
+            "uids_sample": [
+              113
+            ]
+          },
+          {
+            "coldkey": "5FHQAAA5kvM5ta9eNYfrgyU1YyJRiExfTqB1xAsTUpMLHXEg",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 38.5,
+            "uids_sample": [
+              15
+            ]
+          },
+          {
+            "coldkey": "5CtCfvPLN6j5LsfRUgjaXh2F4AjGNHN2ynr94SnavtBhmajH",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 11.5,
+            "uids_sample": [
+              133
+            ]
+          }
+        ],
+        "top_ips": [],
+        "top_miners": [
+          {
+            "uid": 113,
+            "coldkey": "5CXLwkK1Scd1uiMUrXYjJUTTPxqqyH2FTJQNLp9uXQhA9rhR",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 50.0
+          },
+          {
+            "uid": 15,
+            "coldkey": "5FHQAAA5kvM5ta9eNYfrgyU1YyJRiExfTqB1xAsTUpMLHXEg",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 38.5
+          },
+          {
+            "uid": 133,
+            "coldkey": "5CtCfvPLN6j5LsfRUgjaXh2F4AjGNHN2ynr94SnavtBhmajH",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 11.5
+          }
+        ]
+      }
+    },
+    {
+      "netuid": 71,
+      "name": "Leadpoet",
+      "onchain_name": "Leadpoet",
+      "group": "中长尾抽样",
+      "block": 9710961,
+      "total_uids": 256,
+      "active_miners": 3,
+      "top3_coldkey_pct": 100.0,
+      "unique_ip_rate_pct": 0.0,
+      "top5_miner_pct": 100.0,
+      "tao_in": 3494.04,
+      "risk_flags": [
+        "高女巫集中",
+        "IP扎堆/空壳",
+        "寡头垄断"
+      ],
+      "risk_str": "高女巫集中 / IP扎堆/空壳 / 寡头垄断",
+      "status": "ok",
+      "error": null,
+      "forensics": {
+        "owner_coldkey": "5DwHzMhBXPGPSSxnPzp3J8Y12UyYmU17nppQ8oHum6yrRjSk",
+        "total_coldkeys": 2,
+        "valid_ip_miners": 0,
+        "invalid_ip_miners": 3,
+        "unique_valid_ips": 0,
+        "top_coldkeys": [
+          {
+            "coldkey": "5DwHzMhBXPGPSSxnPzp3J8Y12UyYmU17nppQ8oHum6yrRjSk",
+            "is_subnet_owner": true,
+            "miner_count": 1,
+            "incentive_pct": 50.05,
+            "uids_sample": [
+              0
+            ]
+          },
+          {
+            "coldkey": "5EqYXQMXpGUsCbiRWahNbwc7NzUGTet2D1t8G9UTj8ewhia5",
+            "is_subnet_owner": false,
+            "miner_count": 2,
+            "incentive_pct": 49.95,
+            "uids_sample": [
+              35,
+              130
+            ]
+          }
+        ],
+        "top_ips": [],
+        "top_miners": [
+          {
+            "uid": 0,
+            "coldkey": "5DwHzMhBXPGPSSxnPzp3J8Y12UyYmU17nppQ8oHum6yrRjSk",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 50.05
+          },
+          {
+            "uid": 35,
+            "coldkey": "5EqYXQMXpGUsCbiRWahNbwc7NzUGTet2D1t8G9UTj8ewhia5",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 44.3
+          },
+          {
+            "uid": 130,
+            "coldkey": "5EqYXQMXpGUsCbiRWahNbwc7NzUGTet2D1t8G9UTj8ewhia5",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 5.64
+          }
+        ]
+      }
+    },
+    {
+      "netuid": 95,
+      "name": "Actual",
+      "onchain_name": "Actual",
+      "group": "中长尾抽样",
+      "block": 9710961,
+      "total_uids": 256,
+      "active_miners": 1,
+      "top3_coldkey_pct": 100.0,
+      "unique_ip_rate_pct": 0.0,
+      "top5_miner_pct": 100.0,
+      "tao_in": 16332.17,
+      "risk_flags": [
+        "高女巫集中",
+        "IP扎堆/空壳",
+        "寡头垄断"
+      ],
+      "risk_str": "高女巫集中 / IP扎堆/空壳 / 寡头垄断",
+      "status": "ok",
+      "error": null,
+      "forensics": {
+        "owner_coldkey": "5D5UhUuc6cC47CXUBHyBkpDBrdeyeL6bpWGAreZgNm5WTyrg",
+        "total_coldkeys": 1,
+        "valid_ip_miners": 0,
+        "invalid_ip_miners": 1,
+        "unique_valid_ips": 0,
+        "top_coldkeys": [
+          {
+            "coldkey": "5D5UhUuc6cC47CXUBHyBkpDBrdeyeL6bpWGAreZgNm5WTyrg",
+            "is_subnet_owner": true,
+            "miner_count": 1,
+            "incentive_pct": 100.0,
+            "uids_sample": [
+              0
+            ]
+          }
+        ],
+        "top_ips": [],
+        "top_miners": [
+          {
+            "uid": 0,
+            "coldkey": "5D5UhUuc6cC47CXUBHyBkpDBrdeyeL6bpWGAreZgNm5WTyrg",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "netuid": 15,
+      "name": "ORO",
+      "onchain_name": "ORO",
+      "group": "中长尾抽样",
+      "block": 9710959,
+      "total_uids": 256,
+      "active_miners": 54,
+      "top3_coldkey_pct": 98.0,
+      "unique_ip_rate_pct": 0.0,
+      "top5_miner_pct": 97.92,
+      "tao_in": 12419.12,
+      "risk_flags": [
+        "高女巫集中",
+        "IP扎堆/空壳",
+        "寡头垄断"
+      ],
+      "risk_str": "高女巫集中 / IP扎堆/空壳 / 寡头垄断",
+      "status": "ok",
+      "error": null,
+      "forensics": {
+        "owner_coldkey": "5EHdase3QHY1FSU2KoxzpbnkzGhxBZEVcWU85zyjrxG62KTK",
+        "total_coldkeys": 34,
+        "valid_ip_miners": 0,
+        "invalid_ip_miners": 54,
+        "unique_valid_ips": 0,
+        "top_coldkeys": [
+          {
+            "coldkey": "5ChWeCuGERfhMm25FL2FsDar8Jsgau8ojaevmEpzwj1YmzNF",
+            "is_subnet_owner": false,
+            "miner_count": 3,
+            "incentive_pct": 97.66,
+            "uids_sample": [
+              17,
+              18,
+              229
+            ]
+          },
+          {
+            "coldkey": "5HjPdJNBdbXa6CN2cNE6Nf1LccHk5WeddokQm3UyDiShycSh",
+            "is_subnet_owner": false,
+            "miner_count": 4,
+            "incentive_pct": 0.19,
+            "uids_sample": [
+              118,
+              179,
+              186,
+              199
+            ]
+          },
+          {
+            "coldkey": "5EAaeQ6URFeFsLm9vK8BiGwjmPJVRGHEbo1ieMVo7oNrWh7s",
+            "is_subnet_owner": false,
+            "miner_count": 3,
+            "incentive_pct": 0.15,
+            "uids_sample": [
+              43,
+              163,
+              243
+            ]
+          },
+          {
+            "coldkey": "5FgzZgpvmhkzzCd8v7v1trbn1pEXnkCdrRz1Lwrohf5Pp8Kk",
+            "is_subnet_owner": false,
+            "miner_count": 4,
+            "incentive_pct": 0.14,
+            "uids_sample": [
+              29,
+              59,
+              148,
+              170
+            ]
+          },
+          {
+            "coldkey": "5Gn35zUtCMpkr3xs8uRkPtmQ5BbCb479Ag5Pi4tPVHdrKCLT",
+            "is_subnet_owner": false,
+            "miner_count": 3,
+            "incentive_pct": 0.14,
+            "uids_sample": [
+              39,
+              168,
+              221
+            ]
+          }
+        ],
+        "top_ips": [],
+        "top_miners": [
+          {
+            "uid": 18,
+            "coldkey": "5ChWeCuGERfhMm25FL2FsDar8Jsgau8ojaevmEpzwj1YmzNF",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 97.59
+          },
+          {
+            "uid": 40,
+            "coldkey": "5Ge5LoLNZRZQjy8x7sSexsyLAATWLbDdNgT59Vj7RrCzs1tf",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 0.09
+          },
+          {
+            "uid": 96,
+            "coldkey": "5Fv4wt5jphvBp3poXbb5cZAk23kJbwcLuiDPwXrp3h2c2DgK",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 0.08
+          },
+          {
+            "uid": 30,
+            "coldkey": "5Dq3MofTYH4255VzH8qRSuWG3QwRPsiwLyroVaCEdfkH36ci",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 0.08
+          },
+          {
+            "uid": 73,
+            "coldkey": "5CrDEKnMRS3HvNjWSK9WppebRHi6HUkSzmU9kG9oeZnQmgix",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 0.08
+          }
+        ]
+      }
+    },
+    {
+      "netuid": 110,
+      "name": "Green Compute",
+      "onchain_name": "Green Compute",
+      "group": "中长尾抽样",
+      "block": 9710961,
+      "total_uids": 256,
+      "active_miners": 5,
+      "top3_coldkey_pct": 95.98,
+      "unique_ip_rate_pct": 0.0,
+      "top5_miner_pct": 100.0,
+      "tao_in": 13591.81,
+      "risk_flags": [
+        "高女巫集中",
+        "IP扎堆/空壳",
+        "寡头垄断"
+      ],
+      "risk_str": "高女巫集中 / IP扎堆/空壳 / 寡头垄断",
+      "status": "ok",
+      "error": null,
+      "forensics": {
+        "owner_coldkey": "5D53sX6AwAzXUB24G85Ch35hYr5rCpXjYFWpFTe4uzBb75sL",
+        "total_coldkeys": 5,
+        "valid_ip_miners": 0,
+        "invalid_ip_miners": 5,
+        "unique_valid_ips": 0,
+        "top_coldkeys": [
+          {
+            "coldkey": "5EZn4rUcp2q3spmEPmtXwV4bMrSVAEnjtEzuSrYYmJY3w2jY",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 76.02,
+            "uids_sample": [
+              183
+            ]
+          },
+          {
+            "coldkey": "5FyWHegmLgCQD2BX5PKgBMMrPKMfnn92VMWdenwnu4Mv2qWw",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 15.2,
+            "uids_sample": [
+              184
+            ]
+          },
+          {
+            "coldkey": "5DAre6hfmBMc9wtZdSzQuXG8BbxXaivZpmEwPET7gGF3Y6jQ",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 4.75,
+            "uids_sample": [
+              182
+            ]
+          },
+          {
+            "coldkey": "5CyRMqYoMZSzxRVNwZiFQeuZKtwyurmy8tfbKRencvNancZj",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 2.53,
+            "uids_sample": [
+              181
+            ]
+          },
+          {
+            "coldkey": "5Eho483zukzDpVnV5UWVuFNp1NbthnJFeFaGfh7sBXxNwNDp",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 1.49,
+            "uids_sample": [
+              116
+            ]
+          }
+        ],
+        "top_ips": [],
+        "top_miners": [
+          {
+            "uid": 183,
+            "coldkey": "5EZn4rUcp2q3spmEPmtXwV4bMrSVAEnjtEzuSrYYmJY3w2jY",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 76.02
+          },
+          {
+            "uid": 184,
+            "coldkey": "5FyWHegmLgCQD2BX5PKgBMMrPKMfnn92VMWdenwnu4Mv2qWw",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 15.2
+          },
+          {
+            "uid": 182,
+            "coldkey": "5DAre6hfmBMc9wtZdSzQuXG8BbxXaivZpmEwPET7gGF3Y6jQ",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 4.75
+          },
+          {
+            "uid": 181,
+            "coldkey": "5CyRMqYoMZSzxRVNwZiFQeuZKtwyurmy8tfbKRencvNancZj",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 2.53
+          },
+          {
+            "uid": 116,
+            "coldkey": "5Eho483zukzDpVnV5UWVuFNp1NbthnJFeFaGfh7sBXxNwNDp",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 1.49
+          }
+        ]
+      }
+    },
+    {
+      "netuid": 38,
+      "name": "ChronoLLM",
+      "onchain_name": "ChronoLLM",
+      "group": "中长尾抽样",
+      "block": 9710960,
+      "total_uids": 256,
+      "active_miners": 7,
+      "top3_coldkey_pct": 94.07,
+      "unique_ip_rate_pct": 0.0,
+      "top5_miner_pct": 97.31,
+      "tao_in": 4537.84,
+      "risk_flags": [
+        "高女巫集中",
+        "IP扎堆/空壳",
+        "寡头垄断"
+      ],
+      "risk_str": "高女巫集中 / IP扎堆/空壳 / 寡头垄断",
+      "status": "ok",
+      "error": null,
+      "forensics": {
+        "owner_coldkey": "5DHBH14hxY3a7X3kHNWWt7FcjXj8XHZrZy7Lcm4mKkzLNGSd",
+        "total_coldkeys": 5,
+        "valid_ip_miners": 0,
+        "invalid_ip_miners": 7,
+        "unique_valid_ips": 0,
+        "top_coldkeys": [
+          {
+            "coldkey": "5EHUVJmXF4zBMh4N8MMHZ6wL8v9DNxZvMt7CUbLpm88nfUMV",
+            "is_subnet_owner": false,
+            "miner_count": 2,
+            "incentive_pct": 76.14,
+            "uids_sample": [
+              157,
+              189
+            ]
+          },
+          {
+            "coldkey": "5C4z46FAT2gbY7wAbzi5k3xVJhYztBozZPv3dBU3arDs9Pu5",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 11.81,
+            "uids_sample": [
+              133
+            ]
+          },
+          {
+            "coldkey": "5EsdhkpA1zKqMzodTbu2VbmUWgV6LZwgsQkpeZ9Nd3VE4rZu",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 6.12,
+            "uids_sample": [
+              163
+            ]
+          },
+          {
+            "coldkey": "5Ef9913WEZRvHU5Hb5BESFTZmwEsYEhSe8m4ttVLLoKo53kX",
+            "is_subnet_owner": false,
+            "miner_count": 2,
+            "incentive_pct": 4.98,
+            "uids_sample": [
+              205,
+              206
+            ]
+          },
+          {
+            "coldkey": "5HBKyME7wWXYSG64hWVSZfS6Lcuc6VJsLakT8ScGDdKxM9EM",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 0.95,
+            "uids_sample": [
+              208
+            ]
+          }
+        ],
+        "top_ips": [],
+        "top_miners": [
+          {
+            "uid": 189,
+            "coldkey": "5EHUVJmXF4zBMh4N8MMHZ6wL8v9DNxZvMt7CUbLpm88nfUMV",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 52.54
+          },
+          {
+            "uid": 157,
+            "coldkey": "5EHUVJmXF4zBMh4N8MMHZ6wL8v9DNxZvMt7CUbLpm88nfUMV",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 23.61
+          },
+          {
+            "uid": 133,
+            "coldkey": "5C4z46FAT2gbY7wAbzi5k3xVJhYztBozZPv3dBU3arDs9Pu5",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 11.81
+          },
+          {
+            "uid": 163,
+            "coldkey": "5EsdhkpA1zKqMzodTbu2VbmUWgV6LZwgsQkpeZ9Nd3VE4rZu",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 6.12
+          },
+          {
+            "uid": 205,
+            "coldkey": "5Ef9913WEZRvHU5Hb5BESFTZmwEsYEhSe8m4ttVLLoKo53kX",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 3.24
+          }
+        ]
+      }
+    },
+    {
+      "netuid": 25,
+      "name": "UR",
+      "onchain_name": "UR",
+      "group": "中长尾抽样",
+      "block": 9710960,
+      "total_uids": 256,
+      "active_miners": 29,
+      "top3_coldkey_pct": 92.63,
+      "unique_ip_rate_pct": 0.0,
+      "top5_miner_pct": 93.7,
+      "tao_in": 8786.17,
+      "risk_flags": [
+        "高女巫集中",
+        "IP扎堆/空壳",
+        "寡头垄断"
+      ],
+      "risk_str": "高女巫集中 / IP扎堆/空壳 / 寡头垄断",
+      "status": "ok",
+      "error": null,
+      "forensics": {
+        "owner_coldkey": "5HTeZ5168DjjGWZgbvzGfysEAj9fnexF24gYFKJHENU5cc8a",
+        "total_coldkeys": 27,
+        "valid_ip_miners": 0,
+        "invalid_ip_miners": 29,
+        "unique_valid_ips": 0,
+        "top_coldkeys": [
+          {
+            "coldkey": "5CcHGEqKK3RXeEA2sVycHQAQGrqsyhWaYu9FjGtDVN6nwMwR",
+            "is_subnet_owner": false,
+            "miner_count": 2,
+            "incentive_pct": 90.04,
+            "uids_sample": [
+              170,
+              250
+            ]
+          },
+          {
+            "coldkey": "5Ggy38EZBTSXK1jQBoWSuhPByVChSvTDHcpTesi6yknAmHF4",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 1.31,
+            "uids_sample": [
+              147
+            ]
+          },
+          {
+            "coldkey": "5HgWk2NCr9ggvWDjfs38J9h7JX82oo6XT4KJoBdqeyYgKrPL",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 1.28,
+            "uids_sample": [
+              145
+            ]
+          },
+          {
+            "coldkey": "5Gp46RymQMogKY3SQbEKDjDbYbynkREXb23hAFpAZTvNZsJw",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 1.07,
+            "uids_sample": [
+              171
+            ]
+          },
+          {
+            "coldkey": "5Cwi214ovcVAaCPH2JqoFiAGhy99EvC2R5WuNimm4QFBSfB6",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 0.9,
+            "uids_sample": [
+              61
+            ]
+          }
+        ],
+        "top_ips": [],
+        "top_miners": [
+          {
+            "uid": 170,
+            "coldkey": "5CcHGEqKK3RXeEA2sVycHQAQGrqsyhWaYu9FjGtDVN6nwMwR",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 45.02
+          },
+          {
+            "uid": 250,
+            "coldkey": "5CcHGEqKK3RXeEA2sVycHQAQGrqsyhWaYu9FjGtDVN6nwMwR",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 45.02
+          },
+          {
+            "uid": 147,
+            "coldkey": "5Ggy38EZBTSXK1jQBoWSuhPByVChSvTDHcpTesi6yknAmHF4",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 1.31
+          },
+          {
+            "uid": 145,
+            "coldkey": "5HgWk2NCr9ggvWDjfs38J9h7JX82oo6XT4KJoBdqeyYgKrPL",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 1.28
+          },
+          {
+            "uid": 171,
+            "coldkey": "5Gp46RymQMogKY3SQbEKDjDbYbynkREXb23hAFpAZTvNZsJw",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 1.07
+          }
+        ]
+      }
+    },
+    {
+      "netuid": 51,
+      "name": "lium.io",
+      "onchain_name": "lium.io",
+      "group": "标杆对照组",
+      "block": 9710959,
+      "total_uids": 256,
+      "active_miners": 58,
+      "top3_coldkey_pct": 92.26,
+      "unique_ip_rate_pct": 29.31,
+      "top5_miner_pct": 93.07,
+      "tao_in": 180635.44,
+      "risk_flags": [
+        "高女巫集中",
+        "IP扎堆/空壳",
+        "寡头垄断"
+      ],
+      "risk_str": "高女巫集中 / IP扎堆/空壳 / 寡头垄断",
+      "status": "ok",
+      "error": null,
+      "forensics": {
+        "owner_coldkey": "5FqACMtcegZxxopgu1g7TgyrnyD8skurr9QDPLPhxNQzsThe",
+        "total_coldkeys": 57,
+        "valid_ip_miners": 17,
+        "invalid_ip_miners": 41,
+        "unique_valid_ips": 17,
+        "top_coldkeys": [
+          {
+            "coldkey": "5G694c15wAu1LKi9rpSQqJjpBfg4K1oiBxEm5QSVdVZAfp9f",
+            "is_subnet_owner": false,
+            "miner_count": 2,
+            "incentive_pct": 90.48,
+            "uids_sample": [
+              47,
+              210
+            ]
+          },
+          {
+            "coldkey": "5FHvCxp5T23FQrU37bJLZ9FxhDBQRtrMtsyz9k9m7DFhnAo8",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 0.93,
+            "uids_sample": [
+              61
+            ]
+          },
+          {
+            "coldkey": "5CLHQHhN4TK7V4L64SxF5SdGVcMDZ4stGSLrT8PoK8enJp8k",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 0.85,
+            "uids_sample": [
+              225
+            ]
+          },
+          {
+            "coldkey": "5ESGJAQba282VMf8NeDiMCRyp3enN8oLY3J2fscNjgxoqrt9",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 0.81,
+            "uids_sample": [
+              201
+            ]
+          },
+          {
+            "coldkey": "5FbjMwHt97xUVaQnvCtGqLmsNK7wvNQPiSnAJaVyzVNqcorW",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 0.67,
+            "uids_sample": [
+              65
+            ]
+          }
+        ],
+        "top_ips": [
+          {
+            "ip": "140.238.145.72",
+            "miner_count": 1,
+            "miner_share_pct": 1.72,
+            "incentive_pct": 0.04
+          },
+          {
+            "ip": "31.22.104.179",
+            "miner_count": 1,
+            "miner_share_pct": 1.72,
+            "incentive_pct": 0.43
+          },
+          {
+            "ip": "64.247.196.71",
+            "miner_count": 1,
+            "miner_share_pct": 1.72,
+            "incentive_pct": 0.01
+          },
+          {
+            "ip": "176.131.50.28",
+            "miner_count": 1,
+            "miner_share_pct": 1.72,
+            "incentive_pct": 0.0
+          },
+          {
+            "ip": "50.126.222.15",
+            "miner_count": 1,
+            "miner_share_pct": 1.72,
+            "incentive_pct": 0.01
+          }
+        ],
+        "top_miners": [
+          {
+            "uid": 47,
+            "coldkey": "5G694c15wAu1LKi9rpSQqJjpBfg4K1oiBxEm5QSVdVZAfp9f",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 85.32
+          },
+          {
+            "uid": 210,
+            "coldkey": "5G694c15wAu1LKi9rpSQqJjpBfg4K1oiBxEm5QSVdVZAfp9f",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 5.16
+          },
+          {
+            "uid": 61,
+            "coldkey": "5FHvCxp5T23FQrU37bJLZ9FxhDBQRtrMtsyz9k9m7DFhnAo8",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 0.93
+          },
+          {
+            "uid": 225,
+            "coldkey": "5CLHQHhN4TK7V4L64SxF5SdGVcMDZ4stGSLrT8PoK8enJp8k",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 0.85
+          },
+          {
+            "uid": 201,
+            "coldkey": "5ESGJAQba282VMf8NeDiMCRyp3enN8oLY3J2fscNjgxoqrt9",
+            "ip": "64.247.196.88",
+            "incentive_pct": 0.81
+          }
+        ]
+      }
+    },
+    {
+      "netuid": 107,
+      "name": "Minos",
+      "onchain_name": "Minos",
+      "group": "中长尾抽样",
+      "block": 9710961,
+      "total_uids": 100,
+      "active_miners": 20,
+      "top3_coldkey_pct": 84.4,
+      "unique_ip_rate_pct": 0.0,
+      "top5_miner_pct": 87.96,
+      "tao_in": 17918.32,
+      "risk_flags": [
+        "高女巫集中",
+        "IP扎堆/空壳",
+        "寡头垄断"
+      ],
+      "risk_str": "高女巫集中 / IP扎堆/空壳 / 寡头垄断",
+      "status": "ok",
+      "error": null,
+      "forensics": {
+        "owner_coldkey": "5DA2vLrSXZxnT9G4Yrywx1Fpi4RXwMH1Ah7r8DTTWS7UZZBM",
+        "total_coldkeys": 20,
+        "valid_ip_miners": 0,
+        "invalid_ip_miners": 20,
+        "unique_valid_ips": 0,
+        "top_coldkeys": [
+          {
+            "coldkey": "5GHcFenzKRgnAd3o1pVdFKwdpjTNqTH5AztvT4r3m8cYWrXd",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 80.01,
+            "uids_sample": [
+              42
+            ]
+          },
+          {
+            "coldkey": "5CK2z9BocmkYb1oXKoYQg8GPuFYLN15tPhra8g1NoX8fdLLn",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 2.31,
+            "uids_sample": [
+              87
+            ]
+          },
+          {
+            "coldkey": "5D4v7UfvyPxBrRmo7wWRQEoNErPebTropQreyVq9jwpxGSZ6",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 2.08,
+            "uids_sample": [
+              84
+            ]
+          },
+          {
+            "coldkey": "5G1A6Gs1iJFVzX4oQ7B68PPHGVpL9z96ecT7oJs27sWrhiEi",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 1.87,
+            "uids_sample": [
+              18
+            ]
+          },
+          {
+            "coldkey": "5E9a8CkQQoXSqXn15QDiyLXPtoiUtMQZrP32XARgm2Hg8nJh",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 1.68,
+            "uids_sample": [
+              36
+            ]
+          }
+        ],
+        "top_ips": [],
+        "top_miners": [
+          {
+            "uid": 42,
+            "coldkey": "5GHcFenzKRgnAd3o1pVdFKwdpjTNqTH5AztvT4r3m8cYWrXd",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 80.01
+          },
+          {
+            "uid": 87,
+            "coldkey": "5CK2z9BocmkYb1oXKoYQg8GPuFYLN15tPhra8g1NoX8fdLLn",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 2.31
+          },
+          {
+            "uid": 84,
+            "coldkey": "5D4v7UfvyPxBrRmo7wWRQEoNErPebTropQreyVq9jwpxGSZ6",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 2.08
+          },
+          {
+            "uid": 18,
+            "coldkey": "5G1A6Gs1iJFVzX4oQ7B68PPHGVpL9z96ecT7oJs27sWrhiEi",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 1.87
+          },
+          {
+            "uid": 36,
+            "coldkey": "5E9a8CkQQoXSqXn15QDiyLXPtoiUtMQZrP32XARgm2Hg8nJh",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 1.68
+          }
+        ]
+      }
+    },
+    {
+      "netuid": 114,
+      "name": "bitts.io",
+      "onchain_name": "bitts.io",
+      "group": "中长尾抽样",
+      "block": 9710961,
+      "total_uids": 256,
+      "active_miners": 70,
+      "top3_coldkey_pct": 79.92,
+      "unique_ip_rate_pct": 0.0,
+      "top5_miner_pct": 99.9,
+      "tao_in": 10823.03,
+      "risk_flags": [
+        "高女巫集中",
+        "IP扎堆/空壳",
+        "寡头垄断"
+      ],
+      "risk_str": "高女巫集中 / IP扎堆/空壳 / 寡头垄断",
+      "status": "ok",
+      "error": null,
+      "forensics": {
+        "owner_coldkey": "5FHrQMjzzAhmL5zS9ys87ZrGCwG3vsVT9hXAUWZQ8SNdRqig",
+        "total_coldkeys": 33,
+        "valid_ip_miners": 0,
+        "invalid_ip_miners": 70,
+        "unique_valid_ips": 0,
+        "top_coldkeys": [
+          {
+            "coldkey": "5Fk8no6YW17nDdszZURso4kVNCnax3Dga7AnTEKMxeNGHiFh",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 39.96,
+            "uids_sample": [
+              58
+            ]
+          },
+          {
+            "coldkey": "5FyNuuEEi8MpLXP3fXLwmuZiGj9fbqKsvAMdCTpzwZQ7ERYZ",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 24.98,
+            "uids_sample": [
+              213
+            ]
+          },
+          {
+            "coldkey": "5FzuuxRcCKEzyZLe52ezZBamWFMiZT2HxWnwJ7cJJ92o1Amq",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 14.98,
+            "uids_sample": [
+              46
+            ]
+          },
+          {
+            "coldkey": "5EvzwypTYEYSPRE6y5p2BffQw64KgQMzgK8k42xZkxnbwkVD",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 9.99,
+            "uids_sample": [
+              113
+            ]
+          },
+          {
+            "coldkey": "5FLMLqPpTcDtH5RTHzhKJQaaCmefJW333aaVBqZf1cRc3sU4",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 9.99,
+            "uids_sample": [
+              252
+            ]
+          }
+        ],
+        "top_ips": [],
+        "top_miners": [
+          {
+            "uid": 58,
+            "coldkey": "5Fk8no6YW17nDdszZURso4kVNCnax3Dga7AnTEKMxeNGHiFh",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 39.96
+          },
+          {
+            "uid": 213,
+            "coldkey": "5FyNuuEEi8MpLXP3fXLwmuZiGj9fbqKsvAMdCTpzwZQ7ERYZ",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 24.98
+          },
+          {
+            "uid": 46,
+            "coldkey": "5FzuuxRcCKEzyZLe52ezZBamWFMiZT2HxWnwJ7cJJ92o1Amq",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 14.98
+          },
+          {
+            "uid": 113,
+            "coldkey": "5EvzwypTYEYSPRE6y5p2BffQw64KgQMzgK8k42xZkxnbwkVD",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 9.99
+          },
+          {
+            "uid": 252,
+            "coldkey": "5FLMLqPpTcDtH5RTHzhKJQaaCmefJW333aaVBqZf1cRc3sU4",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 9.99
+          }
+        ]
+      }
+    },
+    {
+      "netuid": 32,
+      "name": "ItsAI",
+      "onchain_name": "ItsAI",
+      "group": "中长尾抽样",
+      "block": 9710960,
+      "total_uids": 256,
+      "active_miners": 242,
+      "top3_coldkey_pct": 66.76,
+      "unique_ip_rate_pct": 4.13,
+      "top5_miner_pct": 36.94,
+      "tao_in": 6241.15,
+      "risk_flags": [
+        "高女巫集中",
+        "IP扎堆/空壳"
+      ],
+      "risk_str": "高女巫集中 / IP扎堆/空壳",
+      "status": "ok",
+      "error": null,
+      "forensics": {
+        "owner_coldkey": "5DWgkCSvq4brWSNLDU9FBgTk1ZpAQ2y6t3ky97CvEVuS9Qad",
+        "total_coldkeys": 76,
+        "valid_ip_miners": 241,
+        "invalid_ip_miners": 1,
+        "unique_valid_ips": 10,
+        "top_coldkeys": [
+          {
+            "coldkey": "5CfgeXy4m9Yyt7ep6Ux7pvihL12RAQeHZ9rK79YzpS6SF6TX",
+            "is_subnet_owner": false,
+            "miner_count": 41,
+            "incentive_pct": 44.56,
+            "uids_sample": [
+              17,
+              18,
+              19,
+              20,
+              46,
+              47,
+              53,
+              59,
+              69,
+              70
+            ]
+          },
+          {
+            "coldkey": "5GNsoLLU2ZuoN6AFcq49QiSmJt2K9kjcFhiVJV67PqVQic3g",
+            "is_subnet_owner": false,
+            "miner_count": 60,
+            "incentive_pct": 15.71,
+            "uids_sample": [
+              5,
+              9,
+              10,
+              11,
+              12,
+              15,
+              16,
+              23,
+              25,
+              28
+            ]
+          },
+          {
+            "coldkey": "5FW9u2TGizr8G7dzJjJvZ6HPYSLKiijnXk84SMTdrRxepFhs",
+            "is_subnet_owner": false,
+            "miner_count": 22,
+            "incentive_pct": 6.49,
+            "uids_sample": [
+              4,
+              26,
+              35,
+              43,
+              67,
+              83,
+              92,
+              105,
+              108,
+              112
+            ]
+          },
+          {
+            "coldkey": "5Ft2g6BMmY5pjjiNWGvoQxg98UhdcXAbbm3mw2wkKTgNrDw7",
+            "is_subnet_owner": false,
+            "miner_count": 21,
+            "incentive_pct": 5.59,
+            "uids_sample": [
+              33,
+              58,
+              61,
+              62,
+              64,
+              66,
+              90,
+              101,
+              109,
+              121
+            ]
+          },
+          {
+            "coldkey": "5EnfrdAvh4jNvih4aQjmBPHiDh5bVzscKBUxjYXSLyb9ZKv5",
+            "is_subnet_owner": false,
+            "miner_count": 17,
+            "incentive_pct": 5.03,
+            "uids_sample": [
+              2,
+              22,
+              31,
+              57,
+              68,
+              87,
+              100,
+              136,
+              155,
+              157
+            ]
+          }
+        ],
+        "top_ips": [
+          {
+            "ip": "209.159.154.66",
+            "miner_count": 60,
+            "miner_share_pct": 24.79,
+            "incentive_pct": 15.71
+          },
+          {
+            "ip": "212.86.56.222",
+            "miner_count": 40,
+            "miner_share_pct": 16.53,
+            "incentive_pct": 8.9
+          },
+          {
+            "ip": "91.98.173.62",
+            "miner_count": 30,
+            "miner_share_pct": 12.4,
+            "incentive_pct": 8.61
+          },
+          {
+            "ip": "178.156.195.121",
+            "miner_count": 26,
+            "miner_share_pct": 10.74,
+            "incentive_pct": 7.07
+          },
+          {
+            "ip": "5.78.220.253",
+            "miner_count": 22,
+            "miner_share_pct": 9.09,
+            "incentive_pct": 6.49
+          }
+        ],
+        "top_miners": [
+          {
+            "uid": 46,
+            "coldkey": "5CfgeXy4m9Yyt7ep6Ux7pvihL12RAQeHZ9rK79YzpS6SF6TX",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 35.66
+          },
+          {
+            "uid": 67,
+            "coldkey": "5FW9u2TGizr8G7dzJjJvZ6HPYSLKiijnXk84SMTdrRxepFhs",
+            "ip": "5.78.220.253",
+            "incentive_pct": 0.32
+          },
+          {
+            "uid": 112,
+            "coldkey": "5FW9u2TGizr8G7dzJjJvZ6HPYSLKiijnXk84SMTdrRxepFhs",
+            "ip": "5.78.220.253",
+            "incentive_pct": 0.32
+          },
+          {
+            "uid": 147,
+            "coldkey": "5FW9u2TGizr8G7dzJjJvZ6HPYSLKiijnXk84SMTdrRxepFhs",
+            "ip": "5.78.220.253",
+            "incentive_pct": 0.32
+          },
+          {
+            "uid": 171,
+            "coldkey": "5EbvmafdhcT8ZxeUKzwtsNF6CWnQWcgU6qFKgZmQD3jkv7vu",
+            "ip": "46.224.79.241",
+            "incentive_pct": 0.32
+          }
+        ]
+      }
+    },
+    {
+      "netuid": 45,
+      "name": "AlphaRidge.ai",
+      "onchain_name": "AlphaRidge.ai",
+      "group": "中长尾抽样",
+      "block": 9710960,
+      "total_uids": 256,
+      "active_miners": 228,
+      "top3_coldkey_pct": 52.15,
+      "unique_ip_rate_pct": 0.44,
+      "top5_miner_pct": 53.12,
+      "tao_in": 5156.38,
+      "risk_flags": [
+        "高女巫集中",
+        "IP扎堆/空壳"
+      ],
+      "risk_str": "高女巫集中 / IP扎堆/空壳",
+      "status": "ok",
+      "error": null,
+      "forensics": {
+        "owner_coldkey": "5FbcZiAHA75i2bPVrF7wa9mFaxV1eM27HR63kJtbpb8spvmf",
+        "total_coldkeys": 115,
+        "valid_ip_miners": 37,
+        "invalid_ip_miners": 191,
+        "unique_valid_ips": 1,
+        "top_coldkeys": [
+          {
+            "coldkey": "5FbcZiAHA75i2bPVrF7wa9mFaxV1eM27HR63kJtbpb8spvmf",
+            "is_subnet_owner": true,
+            "miner_count": 1,
+            "incentive_pct": 42.81,
+            "uids_sample": [
+              189
+            ]
+          },
+          {
+            "coldkey": "5FHR7k6ecXAMxrZEbBjKSxJvPvKZz1j8g4nHX7X17YnpJDay",
+            "is_subnet_owner": false,
+            "miner_count": 49,
+            "incentive_pct": 5.3,
+            "uids_sample": [
+              12,
+              13,
+              23,
+              28,
+              29,
+              33,
+              34,
+              37,
+              40,
+              53
+            ]
+          },
+          {
+            "coldkey": "5DPCBFsiZf9qYetVXFHb81Jwz5r5xkkBEHrQ5Qkej61bTKan",
+            "is_subnet_owner": false,
+            "miner_count": 3,
+            "incentive_pct": 4.04,
+            "uids_sample": [
+              38,
+              102,
+              225
+            ]
+          },
+          {
+            "coldkey": "5Cafx6Xcsg1UWeoWxrDPZ7zPeqPCCW733s5oQv7x4nR4uodV",
+            "is_subnet_owner": false,
+            "miner_count": 50,
+            "incentive_pct": 3.08,
+            "uids_sample": [
+              5,
+              6,
+              8,
+              14,
+              15,
+              19,
+              24,
+              35,
+              51,
+              61
+            ]
+          },
+          {
+            "coldkey": "5GTNZp1otLTJMwP9KRJNA6jJ8Pqjau3V83PCeJNLJgq9kNxt",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 2.72,
+            "uids_sample": [
+              91
+            ]
+          }
+        ],
+        "top_ips": [
+          {
+            "ip": "51.81.203.167",
+            "miner_count": 37,
+            "miner_share_pct": 16.23,
+            "incentive_pct": 10.3
+          }
+        ],
+        "top_miners": [
+          {
+            "uid": 189,
+            "coldkey": "5FbcZiAHA75i2bPVrF7wa9mFaxV1eM27HR63kJtbpb8spvmf",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 42.81
+          },
+          {
+            "uid": 38,
+            "coldkey": "5DPCBFsiZf9qYetVXFHb81Jwz5r5xkkBEHrQ5Qkej61bTKan",
+            "ip": "51.81.203.167",
+            "incentive_pct": 2.82
+          },
+          {
+            "uid": 91,
+            "coldkey": "5GTNZp1otLTJMwP9KRJNA6jJ8Pqjau3V83PCeJNLJgq9kNxt",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 2.72
+          },
+          {
+            "uid": 110,
+            "coldkey": "5CJ7fuHzYrvWKZoptjP1PxqqKr3DGbS8Nx8fPKs5rUknqhJ7",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 2.57
+          },
+          {
+            "uid": 42,
+            "coldkey": "5DFChtYNKQZEKfSdBYm7v96cUdSi3pqKNPMUbyCwYaSzKAoX",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 2.21
+          }
+        ]
+      }
+    },
+    {
+      "netuid": 19,
+      "name": "Nineteen",
+      "onchain_name": "blockmachine",
+      "group": "标杆对照组",
+      "block": 9710959,
+      "total_uids": 256,
+      "active_miners": 26,
+      "top3_coldkey_pct": 43.41,
+      "unique_ip_rate_pct": 0.0,
+      "top5_miner_pct": 62.46,
+      "tao_in": 28304.14,
+      "risk_flags": [
+        "IP扎堆/空壳"
+      ],
+      "risk_str": "IP扎堆/空壳",
+      "status": "ok",
+      "error": null,
+      "forensics": {
+        "owner_coldkey": "5FWh37LfVV5LE9dZA91STzbtebh6vxYa3MH71c621sYafo1L",
+        "total_coldkeys": 25,
+        "valid_ip_miners": 0,
+        "invalid_ip_miners": 26,
+        "unique_valid_ips": 0,
+        "top_coldkeys": [
+          {
+            "coldkey": "5DgEgLda1Uc8V9BfHzSSDTpZeGVHpbzpAWggVv6ukpGEKn26",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 17.55,
+            "uids_sample": [
+              178
+            ]
+          },
+          {
+            "coldkey": "5F1jjRqXdUM5dvHLwKb9bFBTGXPvsDs8KwxdFMYnbYA9izFS",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 13.52,
+            "uids_sample": [
+              129
+            ]
+          },
+          {
+            "coldkey": "5EZNqbKNMozwkj23sKNrAxvz2XqdJdKSty1kwndpPqhdh1B4",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 12.34,
+            "uids_sample": [
+              74
+            ]
+          },
+          {
+            "coldkey": "5EeoiyiATJggMYc88wgpkcP1C4664WQDRx7Ewe8tL3evYtkL",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 11.15,
+            "uids_sample": [
+              93
+            ]
+          },
+          {
+            "coldkey": "5FNqcHv5CmjnpuYxGoz2WzXb7PsWWTuaFJhRp2mXX7dH1o5h",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 7.9,
+            "uids_sample": [
+              174
+            ]
+          }
+        ],
+        "top_ips": [],
+        "top_miners": [
+          {
+            "uid": 178,
+            "coldkey": "5DgEgLda1Uc8V9BfHzSSDTpZeGVHpbzpAWggVv6ukpGEKn26",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 17.55
+          },
+          {
+            "uid": 129,
+            "coldkey": "5F1jjRqXdUM5dvHLwKb9bFBTGXPvsDs8KwxdFMYnbYA9izFS",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 13.52
+          },
+          {
+            "uid": 74,
+            "coldkey": "5EZNqbKNMozwkj23sKNrAxvz2XqdJdKSty1kwndpPqhdh1B4",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 12.34
+          },
+          {
+            "uid": 93,
+            "coldkey": "5EeoiyiATJggMYc88wgpkcP1C4664WQDRx7Ewe8tL3evYtkL",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 11.15
+          },
+          {
+            "uid": 174,
+            "coldkey": "5FNqcHv5CmjnpuYxGoz2WzXb7PsWWTuaFJhRp2mXX7dH1o5h",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 7.9
+          }
+        ]
+      }
+    },
+    {
+      "netuid": 120,
+      "name": "Affine",
+      "onchain_name": "Affine",
+      "group": "中长尾抽样",
+      "block": 9710962,
+      "total_uids": 1000,
+      "active_miners": 10,
+      "top3_coldkey_pct": 40.0,
+      "unique_ip_rate_pct": 0.0,
+      "top5_miner_pct": 50.0,
+      "tao_in": 73677.81,
+      "risk_flags": [
+        "IP扎堆/空壳"
+      ],
+      "risk_str": "IP扎堆/空壳",
+      "status": "ok",
+      "error": null,
+      "forensics": {
+        "owner_coldkey": "5EfNFhH2s9hJoVuK8qkQRx8bkpNncRifhbCHBFKs6qKqknak",
+        "total_coldkeys": 9,
+        "valid_ip_miners": 0,
+        "invalid_ip_miners": 10,
+        "unique_valid_ips": 0,
+        "top_coldkeys": [
+          {
+            "coldkey": "5D9zGbfATiS2rRk1Cs1SZRWee7CdKkKK9Lh3veyDPfgoatSX",
+            "is_subnet_owner": false,
+            "miner_count": 2,
+            "incentive_pct": 20.0,
+            "uids_sample": [
+              530,
+              799
+            ]
+          },
+          {
+            "coldkey": "5H3F2E52M2YHysNmrEa6swmSNBoLK3QxczdhAivmK8JZNLKu",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 10.0,
+            "uids_sample": [
+              180
+            ]
+          },
+          {
+            "coldkey": "5CB8r32bZ7zzGKqSWDMCo4fzEumVrKBmhkZW9PnKWqxu3a4w",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 10.0,
+            "uids_sample": [
+              225
+            ]
+          },
+          {
+            "coldkey": "5H3k6eiAQvoL2uN8GryjU5XHKYTAJ1rMoSCDSHC18WVpfHW8",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 10.0,
+            "uids_sample": [
+              238
+            ]
+          },
+          {
+            "coldkey": "5GpBgesiAWaCsnGdskyvwnHhBhGT2qrMrBYrRiFLwSLSXGdF",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 10.0,
+            "uids_sample": [
+              267
+            ]
+          }
+        ],
+        "top_ips": [],
+        "top_miners": [
+          {
+            "uid": 180,
+            "coldkey": "5H3F2E52M2YHysNmrEa6swmSNBoLK3QxczdhAivmK8JZNLKu",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 10.0
+          },
+          {
+            "uid": 225,
+            "coldkey": "5CB8r32bZ7zzGKqSWDMCo4fzEumVrKBmhkZW9PnKWqxu3a4w",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 10.0
+          },
+          {
+            "uid": 238,
+            "coldkey": "5H3k6eiAQvoL2uN8GryjU5XHKYTAJ1rMoSCDSHC18WVpfHW8",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 10.0
+          },
+          {
+            "uid": 267,
+            "coldkey": "5GpBgesiAWaCsnGdskyvwnHhBhGT2qrMrBYrRiFLwSLSXGdF",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 10.0
+          },
+          {
+            "uid": 271,
+            "coldkey": "5Cr9vEnLAw5CBHSxo8XURKiFmEJZu6Rn9zLsSqAEC6M7DWQy",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 10.0
+          }
+        ]
+      }
+    },
+    {
+      "netuid": 64,
+      "name": "Chutes",
+      "onchain_name": "Chutes",
+      "group": "标杆对照组",
+      "block": 9710959,
+      "total_uids": 256,
+      "active_miners": 15,
+      "top3_coldkey_pct": 39.19,
+      "unique_ip_rate_pct": 0.0,
+      "top5_miner_pct": 59.89,
+      "tao_in": 186312.44,
+      "risk_flags": [
+        "IP扎堆/空壳"
+      ],
+      "risk_str": "IP扎堆/空壳",
+      "status": "ok",
+      "error": null,
+      "forensics": {
+        "owner_coldkey": "5FRYKhbmfXPDoHdUUDMx27E3HuMvAzwjzFMMq3rNurUhAyS9",
+        "total_coldkeys": 15,
+        "valid_ip_miners": 0,
+        "invalid_ip_miners": 15,
+        "unique_valid_ips": 0,
+        "top_coldkeys": [
+          {
+            "coldkey": "5FyBy1yBnm1ZLoLGEskzXWLbsCuC9961fkLG1ZTs9DbcnpMB",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 13.98,
+            "uids_sample": [
+              207
+            ]
+          },
+          {
+            "coldkey": "5FEjCm9dy1k9DKSq2Ui3jW12cQEYihYYDr4M2y8NT3f13p9S",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 13.81,
+            "uids_sample": [
+              194
+            ]
+          },
+          {
+            "coldkey": "5DRWsfiAvpyNrxDmZDU5ZiUCcZky3VA4WqqYN7qyAjpPJhma",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 11.4,
+            "uids_sample": [
+              21
+            ]
+          },
+          {
+            "coldkey": "5DqEWf4WN71Z5Aad8aKL8v8ZUmTikLWvMMvjhobyBHe3A9zm",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 10.74,
+            "uids_sample": [
+              52
+            ]
+          },
+          {
+            "coldkey": "5C8WW14SqWCoc468Pdu8tffzSm2bE9encRxT9uSHbVg4adej",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 9.96,
+            "uids_sample": [
+              254
+            ]
+          }
+        ],
+        "top_ips": [],
+        "top_miners": [
+          {
+            "uid": 207,
+            "coldkey": "5FyBy1yBnm1ZLoLGEskzXWLbsCuC9961fkLG1ZTs9DbcnpMB",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 13.98
+          },
+          {
+            "uid": 194,
+            "coldkey": "5FEjCm9dy1k9DKSq2Ui3jW12cQEYihYYDr4M2y8NT3f13p9S",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 13.81
+          },
+          {
+            "uid": 21,
+            "coldkey": "5DRWsfiAvpyNrxDmZDU5ZiUCcZky3VA4WqqYN7qyAjpPJhma",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 11.4
+          },
+          {
+            "uid": 52,
+            "coldkey": "5DqEWf4WN71Z5Aad8aKL8v8ZUmTikLWvMMvjhobyBHe3A9zm",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 10.74
+          },
+          {
+            "uid": 254,
+            "coldkey": "5C8WW14SqWCoc468Pdu8tffzSm2bE9encRxT9uSHbVg4adej",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 9.96
+          }
+        ]
+      }
+    },
+    {
+      "netuid": 80,
+      "name": "OpenRoboto",
+      "onchain_name": "OpenRoboto",
+      "group": "中长尾抽样",
+      "block": 9710961,
+      "total_uids": 256,
+      "active_miners": 26,
+      "top3_coldkey_pct": 35.52,
+      "unique_ip_rate_pct": 0.0,
+      "top5_miner_pct": 55.19,
+      "tao_in": 6036.93,
+      "risk_flags": [
+        "IP扎堆/空壳"
+      ],
+      "risk_str": "IP扎堆/空壳",
+      "status": "ok",
+      "error": null,
+      "forensics": {
+        "owner_coldkey": "5CG1eFiaZkWTCUEjD23i7Uiu6AjTkLkgkCu3EyXKFFAkkT2T",
+        "total_coldkeys": 25,
+        "valid_ip_miners": 0,
+        "invalid_ip_miners": 26,
+        "unique_valid_ips": 0,
+        "top_coldkeys": [
+          {
+            "coldkey": "5GmjvXkUdD6Rfdb6VLSbXgS14Gb6XKsoUpRoCvxs49bgV7PB",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 12.68,
+            "uids_sample": [
+              95
+            ]
+          },
+          {
+            "coldkey": "5F97ELWannAUbo6TdU1wgia7HbzN3AQa9PyUp7qC5RTwNiRn",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 11.64,
+            "uids_sample": [
+              174
+            ]
+          },
+          {
+            "coldkey": "5CoEyqR6c2VbD6GFa2tEGFBSwaX9K8ZBYQmnF6vPFxrt9nPb",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 11.2,
+            "uids_sample": [
+              171
+            ]
+          },
+          {
+            "coldkey": "5CywnzpBbR3z9FErEfP1SCQpRZXnJtgjz2BgKJg3i51fn422",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 9.84,
+            "uids_sample": [
+              22
+            ]
+          },
+          {
+            "coldkey": "5F4YohNBRnTfidHr8c9svBESfW2gaNwSyuywhdXQpweMWWZi",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 9.82,
+            "uids_sample": [
+              172
+            ]
+          }
+        ],
+        "top_ips": [],
+        "top_miners": [
+          {
+            "uid": 95,
+            "coldkey": "5GmjvXkUdD6Rfdb6VLSbXgS14Gb6XKsoUpRoCvxs49bgV7PB",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 12.68
+          },
+          {
+            "uid": 174,
+            "coldkey": "5F97ELWannAUbo6TdU1wgia7HbzN3AQa9PyUp7qC5RTwNiRn",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 11.64
+          },
+          {
+            "uid": 171,
+            "coldkey": "5CoEyqR6c2VbD6GFa2tEGFBSwaX9K8ZBYQmnF6vPFxrt9nPb",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 11.2
+          },
+          {
+            "uid": 22,
+            "coldkey": "5CywnzpBbR3z9FErEfP1SCQpRZXnJtgjz2BgKJg3i51fn422",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 9.84
+          },
+          {
+            "uid": 172,
+            "coldkey": "5F4YohNBRnTfidHr8c9svBESfW2gaNwSyuywhdXQpweMWWZi",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 9.82
+          }
+        ]
+      }
+    },
+    {
+      "netuid": 88,
+      "name": "Investing",
+      "onchain_name": "Investing",
+      "group": "中长尾抽样",
+      "block": 9710961,
+      "total_uids": 256,
+      "active_miners": 47,
+      "top3_coldkey_pct": 28.85,
+      "unique_ip_rate_pct": 4.26,
+      "top5_miner_pct": 42.66,
+      "tao_in": 5304.64,
+      "risk_flags": [
+        "IP扎堆/空壳"
+      ],
+      "risk_str": "IP扎堆/空壳",
+      "status": "ok",
+      "error": null,
+      "forensics": {
+        "owner_coldkey": "5FhMsGJS7WYdwBzcgsTWxEtY7UCYLZdmBVLcNPmCxr3ppiKS",
+        "total_coldkeys": 46,
+        "valid_ip_miners": 3,
+        "invalid_ip_miners": 44,
+        "unique_valid_ips": 2,
+        "top_coldkeys": [
+          {
+            "coldkey": "5Dr5rJt7J2pwbJ4i7zysEvfuLaSFRbHhgqDRuqP5XQj4NAp4",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 9.82,
+            "uids_sample": [
+              142
+            ]
+          },
+          {
+            "coldkey": "5EEydoNUyNYD2L2M3T5q3n3K39zNmMCXZZYwURWmKLUeW1iM",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 9.55,
+            "uids_sample": [
+              85
+            ]
+          },
+          {
+            "coldkey": "5Dxu2emEj81b8YGRe77NsXE8SHpLxu2qHi1sH1E7sZRXMtWL",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 9.48,
+            "uids_sample": [
+              43
+            ]
+          },
+          {
+            "coldkey": "5H8a1icrDrRyaxpAu7xGhkUoiWUaQ7UTnwp86er7jdpCpXR2",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 7.54,
+            "uids_sample": [
+              123
+            ]
+          },
+          {
+            "coldkey": "5D33fVYSLHfv2eVjebaa1oqKtMs3dTSHcd5DK1YZk6WEVqLb",
+            "is_subnet_owner": false,
+            "miner_count": 1,
+            "incentive_pct": 6.26,
+            "uids_sample": [
+              106
+            ]
+          }
+        ],
+        "top_ips": [
+          {
+            "ip": "65.108.75.117",
+            "miner_count": 2,
+            "miner_share_pct": 4.26,
+            "incentive_pct": 5.0
+          },
+          {
+            "ip": "65.108.226.44",
+            "miner_count": 1,
+            "miner_share_pct": 2.13,
+            "incentive_pct": 0.14
+          }
+        ],
+        "top_miners": [
+          {
+            "uid": 142,
+            "coldkey": "5Dr5rJt7J2pwbJ4i7zysEvfuLaSFRbHhgqDRuqP5XQj4NAp4",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 9.82
+          },
+          {
+            "uid": 85,
+            "coldkey": "5EEydoNUyNYD2L2M3T5q3n3K39zNmMCXZZYwURWmKLUeW1iM",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 9.55
+          },
+          {
+            "uid": 43,
+            "coldkey": "5Dxu2emEj81b8YGRe77NsXE8SHpLxu2qHi1sH1E7sZRXMtWL",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 9.48
+          },
+          {
+            "uid": 123,
+            "coldkey": "5H8a1icrDrRyaxpAu7xGhkUoiWUaQ7UTnwp86er7jdpCpXR2",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 7.54
+          },
+          {
+            "uid": 106,
+            "coldkey": "5D33fVYSLHfv2eVjebaa1oqKtMs3dTSHcd5DK1YZk6WEVqLb",
+            "ip": "0.0.0.0/None",
+            "incentive_pct": 6.26
+          }
+        ]
+      }
+    }
+  ]
+}
